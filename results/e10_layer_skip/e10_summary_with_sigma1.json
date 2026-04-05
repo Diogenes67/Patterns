@@ -1,0 +1,103 @@
+{
+  "experiment": "E10 Layer-Skip Importance with Hook-Based sigma1 Profiling",
+  "description": "For each Pythia model, skip each layer via forward hook and measure delta-perplexity. Compute Spearman correlation between sigma1 profile and delta-Ppl profile (all layers incl. layer 0) to test whether layers with higher sigma1 are more functionally important.",
+  "R_ex0_threshold": 0.8,
+  "note": "Spearman computed on ALL layers (incl layer 0). R_ex0 computed excluding layer 0.",
+  "models": [
+    {
+      "model": "pythia-70m",
+      "n_layers": 6,
+      "baseline_ppl": 65.4740130128794,
+      "R_ex0": 0.3515,
+      "hourglass": true,
+      "spearman_rho": 0.5429,
+      "spearman_p": 0.2657,
+      "spearman_rho_ex0": 0.3,
+      "spearman_p_ex0": 0.6238
+    },
+    {
+      "model": "pythia-160m",
+      "n_layers": 12,
+      "baseline_ppl": 38.12897222913895,
+      "R_ex0": 0.5309,
+      "hourglass": true,
+      "spearman_rho": 0.2378,
+      "spearman_p": 0.4568,
+      "spearman_rho_ex0": 0.0091,
+      "spearman_p_ex0": 0.9788
+    },
+    {
+      "model": "pythia-410m",
+      "n_layers": 24,
+      "baseline_ppl": 23.57324861781471,
+      "R_ex0": 0.8513,
+      "hourglass": false,
+      "spearman_rho": 0.4391,
+      "spearman_p": 0.0318,
+      "spearman_rho_ex0": 0.3626,
+      "spearman_p_ex0": 0.089
+    },
+    {
+      "model": "pythia-1b",
+      "n_layers": 16,
+      "baseline_ppl": 19.78744513951476,
+      "R_ex0": 0.7773,
+      "hourglass": true,
+      "spearman_rho": 0.5941,
+      "spearman_p": 0.0152,
+      "spearman_rho_ex0": 0.5071,
+      "spearman_p_ex0": 0.0537
+    },
+    {
+      "model": "pythia-1.4b",
+      "n_layers": 24,
+      "baseline_ppl": 17.53818038071686,
+      "R_ex0": 0.6983,
+      "hourglass": true,
+      "spearman_rho": 0.2348,
+      "spearman_p": 0.2695,
+      "spearman_rho_ex0": 0.1304,
+      "spearman_p_ex0": 0.553
+    },
+    {
+      "model": "pythia-2.8b",
+      "n_layers": 32,
+      "baseline_ppl": 15.141192365171019,
+      "R_ex0": 0.7825,
+      "hourglass": true,
+      "spearman_rho": 0.3189,
+      "spearman_p": 0.0752,
+      "spearman_rho_ex0": 0.2508,
+      "spearman_p_ex0": 0.1735
+    },
+    {
+      "model": "pythia-6.9b",
+      "n_layers": 32,
+      "baseline_ppl": 13.724702025731064,
+      "R_ex0": 0.7722,
+      "hourglass": true,
+      "spearman_rho": 0.1316,
+      "spearman_p": 0.4728,
+      "spearman_rho_ex0": 0.0448,
+      "spearman_p_ex0": 0.811
+    },
+    {
+      "model": "pythia-12b",
+      "n_layers": 36,
+      "baseline_ppl": 12.581645026550143,
+      "R_ex0": 0.8239,
+      "hourglass": false,
+      "spearman_rho": -0.0391,
+      "spearman_p": 0.8208,
+      "spearman_rho_ex0": -0.1308,
+      "spearman_p_ex0": 0.4538
+    }
+  ],
+  "aggregate": {
+    "hourglass_count": "6/8",
+    "significant_p05": "2/8",
+    "marginal_p10": "3/8",
+    "size_vs_R_ex0_spearman": 0.5238,
+    "size_vs_R_ex0_p": 0.1827
+  }
+}

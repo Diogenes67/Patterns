@@ -1,0 +1,33 @@
+{
+  "experiment": "C1 Scale Ladder - Shard 0 (tiny)",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "scale": "tiny",
+  "params": "30.0M",
+  "n_layers": 6,
+  "d_model": 384,
+  "n_steps": 10000,
+  "n_seeds": 3,
+  "profiles_run": ["natural", "flat"],
+  "runs": {
+    "natural": {
+      "seed0": {"R_ex0": 0.6165, "val_loss": 5.1659, "hourglass": true, "final_profile": [27.17, 3.36, 2.31, 2.37, 4.07, 3.95]},
+      "seed1": {"R_ex0": 0.5892, "val_loss": 5.1643, "hourglass": true, "final_profile": [26.12, 2.73, 2.22, 2.57, 5.26, 4.18]},
+      "seed2": {"R_ex0": 0.6323, "val_loss": 5.1745, "hourglass": true, "final_profile": [26.67, 3.28, 2.28, 2.79, 5.28, 3.46]}
+    },
+    "flat": {
+      "seed0": {"R_ex0": 0.6182, "val_loss": 5.1839, "pen_loss": 0.0732, "hourglass": true, "final_profile": [24.16, 3.30, 2.29, 2.19, 3.47, 4.10]},
+      "seed1": {"R_ex0": 0.5899, "val_loss": 5.1858, "pen_loss": 0.0642, "hourglass": true, "final_profile": [23.33, 3.23, 2.05, 2.23, 3.81, 3.82]},
+      "seed2": {"R_ex0": 0.5826, "val_loss": 5.1987, "pen_loss": 0.0656, "hourglass": true, "final_profile": [23.15, 3.62, 2.11, 2.51, 4.36, 3.93]}
+    }
+  },
+  "aggregated": {
+    "natural": {"R_ex0_mean": 0.6127, "R_ex0_std": 0.0218, "val_loss_mean": 5.1682, "val_loss_std": 0.0055, "hourglass_rate": "3/3"},
+    "flat": {"R_ex0_mean": 0.5969, "R_ex0_std": 0.0188, "val_loss_mean": 5.1895, "val_loss_std": 0.0081, "hourglass_rate": "3/3"}
+  },
+  "analysis": {
+    "flat_vs_natural_val_delta": 0.0212,
+    "cohens_d_val_loss": 3.08,
+    "flat_penalty_suppressed_hourglass": false,
+    "note": "Flat penalty completely failed to suppress hourglass at tiny scale. Model converges to hourglass regardless of penalty."
+  }
+}

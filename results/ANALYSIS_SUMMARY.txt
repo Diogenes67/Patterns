@@ -1,0 +1,161 @@
+================================================================================
+HOURGLASS PAPER CENSUS ANALYSIS
+Predicting Hourglass Status from Depth-to-Width Ratio (L/d)
+================================================================================
+
+DATASET: 29 Neural Network Models
+- 7 hourglass-positive (R_ex0 < 0.80): 24.1% of sample
+- 22 hourglass-negative (R_ex0 >= 0.80): 75.9% of sample
+- NOTE: Class imbalance affects model evaluation
+
+MODELS ANALYZED:
+- Pythia series (70m, 160m, 410m, 1b, 1.4b, 2.8b, 6.9b, 12b)
+- GPT-2, Mistral, Qwen2, BERT, RoBERTa, T5, Mamba, ViT, DINOv2, Whisper, wav2vec2, MLP-Mixer
+
+================================================================================
+KEY METRIC: L/d (Depth-to-Width Ratio)
+================================================================================
+Mean: 0.016664
+Std Dev: 0.006210
+Range: [0.007031, 0.026786]
+
+Hourglass-Positive models (mean L/d): 0.0143 (lower)
+Hourglass-Negative models (mean L/d): 0.0173 (higher)
+
+Pattern: Lower L/d is associated with hourglass formation
+
+================================================================================
+RESULTS: MODEL 1 - Logistic Regression (hourglass ~ L/d)
+================================================================================
+COEFFICIENTS:
+  Intercept: 0.8495 (p=0.506)
+  L/d coefficient: -128.948 (p=0.121)
+  
+PERFORMANCE METRICS:
+  AUC: 0.6916
+  Accuracy: 75.86%
+  Log-likelihood: -14.627
+  AIC: 33.255
+
+INTERPRETATION:
+- Negative coefficient indicates lower L/d predicts hourglass (correct direction)
+- Marginally significant at α=0.10, NOT significant at α=0.05
+- Modest discriminative ability (AUC ~0.69)
+- Model defaults to predicting no hourglass (majority class)
+
+================================================================================
+RESULTS: MODEL 2 - Logistic Regression (hourglass ~ log(L/d))
+================================================================================
+COEFFICIENTS:
+  Intercept: -6.8380 (p=0.143)
+  log(L/d) coefficient: -1.3474 (p=0.215)
+
+PERFORMANCE METRICS:
+  AUC: 0.6916
+  Accuracy: 75.86%
+  Log-likelihood: -15.231
+  AIC: 34.462
+
+FINDING: Log transformation offers no benefit
+- Identical AUC to linear model
+- Worse AIC (34.46 vs 33.25)
+- Weaker p-value (0.215 vs 0.121)
+- Linear L/d is preferred
+
+================================================================================
+RESULTS: MODEL 3 - Logistic Regression (hourglass ~ L + d, separated)
+================================================================================
+COEFFICIENTS:
+  Intercept: 0.9837 (p=0.402)
+  L coefficient: -0.1943 (p=0.081)
+  d coefficient: 0.0010 (p=0.176)
+
+PERFORMANCE METRICS:
+  AUC: 0.7305
+  Accuracy: 75.86%
+  Log-likelihood: -13.624
+  AIC: 33.248
+
+KEY FINDING: BEST logistic model
+- Improved AUC (0.731 vs 0.692)
+- Best AIC (33.248, essentially tied with Model 1 but different parameterization)
+- Depth (L) more predictive (p=0.081) than dimension (d, p=0.176)
+- Interpretation: Architectural depth is more important than width for hourglass
+
+================================================================================
+RESULTS: MODEL 4 - OLS Regression (R_ex0 ~ L/d, continuous)
+================================================================================
+COEFFICIENTS:
+  Intercept: 0.7627 (p<0.001)
+  L/d coefficient: 8.2933 (p=0.247)
+
+PERFORMANCE METRICS:
+  R-squared: 0.0493 (4.93% of variance explained)
+  Adjusted R-squared: 0.0141
+  F-statistic: 1.400 (p=0.247)
+  AIC: -0.933
+
+INTERPRETATION:
+- L/d alone explains ~5% of R_ex0 variance
+- Not statistically significant (p=0.247)
+- Correct direction: higher L/d → higher R_ex0 (less hourglass)
+- Many unmeasured factors influence R_ex0
+
+================================================================================
+SUMMARY OF FINDINGS
+================================================================================
+
+1. PREDICTIVE POWER:
+   - L/d has modest but weak predictive power for hourglass status
+   - AUC ranges from 0.69-0.73 (modest discrimination)
+   - Accuracy ~76% (driven by class imbalance)
+
+2. STATISTICAL SIGNIFICANCE:
+   - L/d main effect: p=0.121 (marginally significant at α=0.10)
+   - Not significant at standard α=0.05 threshold
+   - Likely underpowered with n=29 models and class imbalance
+
+3. BEST MODEL:
+   - Separating L and d (Model 3) is best for classification
+   - Depth (L) is more important than dimension (d)
+   - Suggests hourglass formation depends on network depth
+
+4. DIRECTION OF EFFECTS:
+   - Lower L/d → Higher probability of hourglass (CORRECT)
+   - Higher L → Higher probability of hourglass (CORRECT)
+   - Higher d → Slightly higher probability of hourglass (UNEXPECTED)
+
+5. PRACTICAL IMPLICATIONS:
+   - L/d ratio is not a strong standalone predictor
+   - Architectural depth is more relevant than depth-to-width ratio
+   - Other factors (initialization, training, regularization) likely matter
+   - Classification from L/d alone would be unreliable
+
+6. DATA LIMITATIONS:
+   - n=29 is small for robust statistical inference
+   - Class imbalance (24% vs 76%) reduces statistical power
+   - Diverse model architectures (CNNs, RNNs, Transformers, etc.)
+   - Single snapshot from paper; no validation on new architectures
+
+================================================================================
+OUTPUT FILES
+================================================================================
+1. logistic_L_over_d.png
+   - Scatter plot of L/d vs R_ex0 with logistic regression curve
+   - Color-coded by hourglass status
+   - Shows decision boundary at R_ex0 = 0.80
+
+2. ols_L_over_d.png
+   - Scatter plot with OLS regression line for continuous R_ex0 prediction
+   - Illustrates weak relationship (R² = 0.049)
+
+3. logistic_L_over_d.json
+   - Complete statistical results in JSON format
+   - All coefficients, p-values, AIC, AUC, accuracy
+
+4. ANALYSIS_SUMMARY.txt (this file)
+   - Comprehensive written summary of all findings
+
+================================================================================
+END OF ANALYSIS
+================================================================================

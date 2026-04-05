@@ -1,0 +1,73 @@
+======================================================================
+B1 5-SEED FACTORIAL RESULTS
+======================================================================
+GPU: NVIDIA B200
+Date: 2026-03-14
+Setup: 12L, d=512, 63.6M params, WikiText-103, 10K steps, 5 seeds
+
+======================================================================
+SUMMARY TABLE
+======================================================================
+  Condition      Seeds R_ex0 mean   +/- std HG count     Val Loss
+  ────────────────────────────────────────────────────────────────
+  AR                 5     0.6570  0.0878   5/5          5.3863
+  Causal_MLM         5     0.7112  0.0475   5/5          6.0723
+  MLM                5     0.9205  0.0205   0/5          5.4121
+  Prefix_LM          5     1.0823  0.1228   0/5          0.5284
+
+======================================================================
+FACTORIAL DECOMPOSITION (n=5 seeds)
+======================================================================
+  Total AR -> MLM:  +0.264
+  Mask effect:     +0.209 (79%)  d = 4.1
+  Loss effect:     +0.054 (21%)
+  AR vs Causal_MLM: t = -1.21, p = 0.259
+
+======================================================================
+COMPARISON WITH 3-SEED (seeds 0-2 only)
+======================================================================
+  3-seed results (from b1_factorial_3seed.txt):
+    AR:  0.6986 +/- 0.0825
+    MLM: 0.8812 +/- 0.0465
+    Mask effect: 94% (d=3.2)
+    Loss effect: 6%  (d=0.1)
+
+  5-seed results:
+    AR:  0.6570 +/- 0.0878
+    MLM: 0.9205 +/- 0.0205
+    Mask effect: 79% (d=4.1)
+    Loss effect: 21%
+
+  Changes:
+    - AR mean dropped 0.70 -> 0.66 (seeds 3,4 both lower: 0.56, 0.63)
+    - MLM mean rose 0.88 -> 0.92 (tighter, all 5 seeds in 0.90-0.95)
+    - Mask/loss split shifted from 94/6 to 79/21
+    - Cohen's d INCREASED from 3.2 to 4.1 (stronger effect)
+    - AR-MLM separation remains binary: 10/10 AR+CausalMLM hourglass, 10/10 MLM+Prefix not
+    - Qualitative conclusion unchanged
+
+======================================================================
+ALL INDIVIDUAL RUNS
+======================================================================
+  Condition      Seed   R_ex0  HG?   Val Loss
+  ─────────────────────────────────────────────
+  AR                0  0.7806    Y     5.3709
+  AR                1  0.6080    Y     5.3911
+  AR                2  0.7101    Y     5.3859
+  AR                3  0.5602    Y     5.3920
+  AR                4  0.6259    Y     5.3915
+  Causal_MLM        0  0.7810    Y     6.0896
+  Causal_MLM        1  0.6733    Y     6.0787
+  Causal_MLM        2  0.7212    Y     6.0386
+  Causal_MLM        3  0.7195    Y     6.0549
+  Causal_MLM        4  0.6607    Y     6.0998
+  MLM               0  0.9303    N     5.4045
+  MLM               1  0.9124    N     5.4220
+  MLM               2  0.9077    N     5.4309
+  MLM               3  0.9516    N     5.4071
+  MLM               4  0.9007    N     5.3962
+  Prefix_LM         0  0.9492    N     0.4618
+  Prefix_LM         1  1.0910    N     0.6091
+  Prefix_LM         2  1.1638    N     0.5453
+  Prefix_LM         3  0.9714    N     0.5017
+  Prefix_LM         4  1.2360    N     0.5241

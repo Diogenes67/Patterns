@@ -1,0 +1,27 @@
+{
+  "model": "gpt2",
+  "variant": "untrained",
+  "n_layers": 12,
+  "per_layer": {
+    "0":  {"input": 0.728, "next": 0.120, "shuffled": 0.031, "PR": 80.0},
+    "1":  {"input": 0.679, "next": 0.110, "shuffled": 0.031, "PR": 62.8},
+    "2":  {"input": 0.658, "next": 0.094, "shuffled": 0.029, "PR": 55.7},
+    "3":  {"input": 0.648, "next": 0.110, "shuffled": 0.019, "PR": 54.1},
+    "4":  {"input": 0.640, "next": 0.088, "shuffled": 0.030, "PR": 51.4},
+    "5":  {"input": 0.634, "next": 0.081, "shuffled": 0.025, "PR": 48.3},
+    "6":  {"input": 0.620, "next": 0.085, "shuffled": 0.021, "PR": 48.5},
+    "7":  {"input": 0.609, "next": 0.084, "shuffled": 0.029, "PR": 47.9},
+    "8":  {"input": 0.610, "next": 0.080, "shuffled": 0.014, "PR": 47.2},
+    "9":  {"input": 0.602, "next": 0.071, "shuffled": 0.020, "PR": 46.7},
+    "10": {"input": 0.590, "next": 0.071, "shuffled": 0.016, "PR": 46.0},
+    "11": {"input": 0.583, "next": 0.061, "shuffled": 0.017, "PR": 45.0}
+  },
+  "summary": {
+    "R_ex0_input": 1.003,
+    "R_ex0_next": 0.992,
+    "R_ex0_PR": 0.960,
+    "R_ex0_selectivity": 0.998,
+    "R_ex0_margin": 0.993,
+    "verdict": "consistent_with_feature_abstraction"
+  }
+}

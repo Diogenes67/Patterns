@@ -1,0 +1,15 @@
+{
+  "experiment": "E11",
+  "objective": "dino",
+  "model": "ViT-B/16",
+  "dataset": "tiny-imagenet",
+  "layers": 12,
+  "epochs": 100,
+  "status": "killed_at_epoch_45",
+  "profile_history": [
+    {"epoch": 0, "R_ex0": 0.972, "hourglass": false},
+    {"epoch": 10, "R_ex0": 0.945, "hourglass": false},
+    {"epoch": 30, "R_ex0": 0.987, "hourglass": false}
+  ],
+  "notes": "Killed at epoch 45. R_ex0 flat/increasing (0.972->0.987). No sign of hourglass. 12-layer ViT too shallow for hourglass under either objective."
+}

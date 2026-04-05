@@ -1,0 +1,25 @@
+E9: Hourglass as Model Health Diagnostic
+GPU: NVIDIA H100 80GB HBM3
+Model: EleutherAI/pythia-410m (24 layers, float32)
+Settings: 3 sigma inputs, 100 PPL eval sequences, 256 tokens
+
+RESULTS:
+  Condition                     PPL          R_ex0   Uptick  L0_σ1
+  Baseline                      28.35       0.4717   1.3788   47.05
+  Weight noise σ=0.01       42,933          0.5372   1.3755   46.96
+  Weight noise σ=0.05       89,027,624,262  0.1044   1.4897  351.67
+  Weight noise σ=0.10       1.42e21         0.0549   1.4242 2224.05
+  Weight prune 20%              39.48       0.4804   1.3700   46.70
+  Weight prune 50%           2,747.67       0.4166   1.5918   41.35
+  Layer shuffle            221,982.81       0.0139   1.4086 1539.65
+  Unlearning (50 steps GA)     205.77       0.4915   1.3445   47.02
+  Unlearning (200 steps GA)    [RUNNING]
+
+KEY FINDINGS:
+  1. R_ex0 is NOT a reliable health diagnostic for weight noise.
+     Noise makes R_ex0 LOWER (stronger apparent hourglass) because L0 sigma1 explodes.
+  2. Uptick ratio is remarkably invariant (~1.37-1.49) across ALL conditions.
+  3. Pruning 20% barely affects anything (PPL 28→39, R_ex0 stable).
+  4. Layer shuffle destroys R_ex0 (0.014) because it puts L0-like layers in wrong positions.
+  5. Unlearning 50 steps: PPL 28→206 but R_ex0 barely moves (0.47→0.49).
+     The hourglass survives mild unlearning — structurally robust.

@@ -1,0 +1,34 @@
+{
+  "experiment": "C1 Scale Ladder - Shard 1 (tiny inverted+deepened)",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "scale": "tiny",
+  "params": "30.0M",
+  "n_layers": 6,
+  "d_model": 384,
+  "n_steps": 10000,
+  "n_seeds": 3,
+  "profiles_run": ["inverted", "deepened"],
+  "runs": {
+    "inverted": {
+      "seed0": {"R_ex0": 0.7540, "val_loss": 5.1849, "pen_loss": 0.0547, "hourglass": true, "final_profile": [24.20, 3.36, 2.67, 3.00, 3.94, 3.99]},
+      "seed1": {"R_ex0": 0.7370, "val_loss": 5.1863, "pen_loss": 0.0448, "hourglass": true, "final_profile": [23.43, 3.20, 2.36, 3.16, 4.31, 3.73]},
+      "seed2": {"R_ex0": 0.8037, "val_loss": 5.1986, "pen_loss": 0.0443, "hourglass": false, "final_profile": [23.21, 3.41, 2.78, 3.45, 4.47, 3.75]}
+    },
+    "deepened": {
+      "seed0": {"R_ex0": 0.4334, "val_loss": 5.1840, "pen_loss": 0.0002, "hourglass": true, "final_profile": [24.16, 4.42, 2.18, 2.20, 4.93, 5.82]},
+      "seed1": {"R_ex0": 0.4693, "val_loss": 5.1863, "pen_loss": 0.0001, "hourglass": true, "final_profile": [23.63, 3.98, 2.12, 2.51, 5.61, 5.19]},
+      "seed2": {"R_ex0": 0.4748, "val_loss": 5.1987, "pen_loss": 0.0002, "hourglass": true, "final_profile": [23.72, 4.09, 2.17, 2.56, 5.80, 5.07]}
+    }
+  },
+  "aggregated": {
+    "inverted": {"R_ex0_mean": 0.7649, "R_ex0_std": 0.0346, "val_loss_mean": 5.1899, "val_loss_std": 0.0075, "hourglass_rate": "2/3"},
+    "deepened": {"R_ex0_mean": 0.4592, "R_ex0_std": 0.0225, "val_loss_mean": 5.1896, "val_loss_std": 0.0079, "hourglass_rate": "3/3"}
+  },
+  "analysis": {
+    "inverted_partially_worked": true,
+    "inverted_correlation_with_target": -0.779,
+    "deepened_correlation_with_target": 0.955,
+    "deepened_penalty_near_zero": true,
+    "note": "Inverted penalty partially resisted hourglass (R_ex0=0.76, one seed crossed 0.80 threshold). Deepened penalty worked WITH the natural tendency — penalty dropped to near-zero because model wanted to go that direction anyway. Deepened R_ex0=0.46, much deeper hourglass than natural (0.61)."
+  }
+}

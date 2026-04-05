@@ -1,0 +1,32 @@
+{
+  "experiment": "E8",
+  "model": "EleutherAI/pythia-1b",
+  "n_layers": 16,
+  "n_params_B": 1.0,
+  "architecture": "GPT-NeoX",
+  "method": "hook-based JVP/VJP power iteration",
+  "settings": {
+    "N_INPUTS": 5,
+    "PI_ITERS": 50,
+    "PROBE_DIM": 16
+  },
+  "machine": "Vast.ai H200",
+  "trajectory": [
+    {"step": 0, "R_ex0": 0.873, "hourglass": false},
+    {"step": 1, "R_ex0": 0.873, "hourglass": false},
+    {"step": 8, "R_ex0": 0.872, "hourglass": false},
+    {"step": 64, "R_ex0": 0.868, "hourglass": false},
+    {"step": 512, "R_ex0": 0.721, "hourglass": true},
+    {"step": 2000, "R_ex0": 0.965, "hourglass": false},
+    {"step": 8000, "R_ex0": 0.903, "hourglass": false},
+    {"step": 32000, "R_ex0": 0.892, "hourglass": false},
+    {"step": 64000, "R_ex0": 0.817, "hourglass": false},
+    {"step": 143000, "R_ex0": 0.777, "hourglass": true}
+  ],
+  "summary": {
+    "final_R_ex0": 0.777,
+    "final_hourglass": true,
+    "pattern": "three-phase: flat init (0.87) -> transient HG dip at step 512 (0.721) -> rebound to 0.965 -> gradual descent to HG (0.777)",
+    "notes": "Unlike 6.9b (which starts HG and peaks during disruption), 1b shows a transient early hourglass at step 512 that gets disrupted then gradually re-emerges. The step-512 dip precedes the main training disruption phase."
+  }
+}

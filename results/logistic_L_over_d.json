@@ -1,0 +1,71 @@
+{
+  "dataset_info": {
+    "n_models": 29,
+    "hourglass_positive": 7,
+    "hourglass_negative": 22,
+    "class_imbalance_ratio": "7/29"
+  },
+  "descriptive_stats": {
+    "L_over_d": {
+      "mean": 0.016664100985221676,
+      "std": 0.006209518321891926,
+      "min": 0.00703125,
+      "max": 0.026785714285714284
+    },
+    "R_ex0": {
+      "mean": 0.9008965517241381,
+      "std": 0.2319649519135513,
+      "min": 0.384,
+      "max": 1.503
+    }
+  },
+  "models": [
+    {
+      "model": "hourglass ~ L/d",
+      "intercept": 0.8495115120733047,
+      "intercept_pvalue": 0.5064039588179235,
+      "L_over_d_coef": -128.94820474333363,
+      "L_over_d_pvalue": 0.12091182371961542,
+      "log_likelihood": -14.627343831752677,
+      "aic": 33.25468766350535,
+      "auc": 0.6915584415584416,
+      "accuracy": 0.7586206896551724
+    },
+    {
+      "model": "hourglass ~ log(L/d)",
+      "intercept": -6.837988291660166,
+      "intercept_pvalue": 0.14287293364995762,
+      "log_L_over_d_coef": -1.34740820709503,
+      "log_L_over_d_pvalue": 0.21491603784202573,
+      "log_likelihood": -15.230831516780885,
+      "aic": 34.46166303356177,
+      "auc": 0.6915584415584416,
+      "accuracy": 0.7586206896551724
+    },
+    {
+      "model": "hourglass ~ L + d",
+      "intercept": 0.9837123191873236,
+      "intercept_pvalue": 0.4021784788210282,
+      "L_coef": -0.19432507562176785,
+      "L_pvalue": 0.0812145666559395,
+      "d_coef": 0.00099161338427836,
+      "d_pvalue": 0.17559220068331083,
+      "log_likelihood": -13.623884459480939,
+      "aic": 33.24776891896188,
+      "auc": 0.7305194805194805,
+      "accuracy": 0.7586206896551724
+    },
+    {
+      "model": "R_ex0 ~ L/d (OLS)",
+      "intercept": 0.7626961280291791,
+      "intercept_pvalue": 1.4984694399942175e-06,
+      "L_over_d_coef": 8.293302099976463,
+      "L_over_d_pvalue": 0.24708417034556335,
+      "r_squared": 0.04928628163922322,
+      "adjusted_r_squared": 0.014074662440676011,
+      "f_statistic": 1.3997164220512934,
+      "f_pvalue": 0.24708417034556335,
+      "aic": -0.9327411817333129
+    }
+  ]
+}

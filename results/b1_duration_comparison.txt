@@ -1,0 +1,43 @@
+B1 Duration Comparison: 354M/24L AR vs MLM
+============================================
+Same architecture, same seed, same data (C4, 50K sequences)
+
+AR (16K steps):
+  Step    R_ex0   HG?
+  2000   0.9760    N
+  4000   0.9733    N
+  6000   0.9838    N
+  8000   0.9509    N
+  10000  0.8355    N
+  12000  0.8517    N
+  14000  0.7795    Y  ← hourglass emerges
+  16000  0.7862    Y
+
+MLM (20K steps):
+  Step    R_ex0   HG?
+  2000   1.0632    N
+  4000   0.9909    N
+  6000   0.9722    N
+  8000   0.9160    N
+  10000  0.9400    N
+  12000  0.9814    N
+  14000  0.9775    N
+  16000  0.9757    N
+  18000  0.9698    N
+  20000  0.9720    N  ← still flat, no hourglass
+
+Key findings:
+  AR at 14K:  R_ex0 = 0.780 (hourglass)
+  MLM at 20K: R_ex0 = 0.972 (flat)
+  Separation: 0.192
+
+  At matched 16K steps:
+  AR:  R_ex0 = 0.786
+  MLM: R_ex0 = 0.976
+  Separation: 0.190
+
+MLM profile is remarkably flat throughout — all layers ~1.3-1.4 at 20K.
+AR develops clear early-layer spikes (layers 2,4,5) with mid/late compression.
+
+This confirms: training objective (AR vs MLM) determines hourglass formation
+at 354M scale, and the null result at 8K was a duration artefact.

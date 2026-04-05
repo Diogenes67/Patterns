@@ -1,0 +1,19 @@
+{
+  "experiment": "E8",
+  "model": "EleutherAI/pythia-160m",
+  "layers": 12,
+  "checkpoints": [
+    {"step": 0, "R_ex0": 0.911, "hourglass": false},
+    {"step": 1, "R_ex0": 0.911, "hourglass": false},
+    {"step": 8, "R_ex0": 0.909, "hourglass": false},
+    {"step": 64, "R_ex0": 0.920, "hourglass": false},
+    {"step": 512, "R_ex0": 0.831, "hourglass": false},
+    {"step": 2000, "R_ex0": 0.892, "hourglass": false},
+    {"step": 8000, "R_ex0": 0.922, "hourglass": false},
+    {"step": 32000, "R_ex0": 0.892, "hourglass": false},
+    {"step": 64000, "R_ex0": 0.822, "hourglass": false},
+    {"step": 143000, "R_ex0": 0.530, "hourglass": true}
+  ],
+  "pattern": "late_emergence",
+  "notes": "Flat R_ex0 ~0.9 for 99% of training, sharp drop to 0.530 at final checkpoint only"
+}

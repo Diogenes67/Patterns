@@ -1,0 +1,70 @@
+E5: Jacobian Block Decomposition — Same-Token vs Cross-Token Transport
+Device: cuda
+GPU: NVIDIA A100-SXM4-80GB (85.1 GB)
+Loading EleutherAI/pythia-410m...
+  Parameters: 405.3M
+  Layers: 24
+Loading evaluation data...
+  Sequences: 5 x 128
+
+  Seq length: 128
+  Inputs: 5
+  Probe positions: all
+
+============================================================
+STEP 1: Measure influence matrices
+============================================================
+  L 0: same=0.3474  cross=0.6526  diag/offdiag=  67.6  bandwidth= 13.9  row_H=2.953  causal=1.000  (11s)
+  L 1: same=0.5070  cross=0.4930  diag/offdiag= 130.6  bandwidth= 10.5  row_H=2.314  causal=1.000  (11s)
+  L 2: same=0.5890  cross=0.4110  diag/offdiag= 182.0  bandwidth= 10.4  row_H=2.153  causal=1.000  (12s)
+  L 3: same=0.5356  cross=0.4644  diag/offdiag= 146.5  bandwidth= 10.9  row_H=2.284  causal=1.000  (12s)
+  L 4: same=0.5532  cross=0.4468  diag/offdiag= 157.3  bandwidth= 12.1  row_H=2.284  causal=1.000  (12s)
+  L 5: same=0.4990  cross=0.5010  diag/offdiag= 126.5  bandwidth=  7.5  row_H=2.210  causal=1.000  (12s)
+  L 6: same=0.6230  cross=0.3770  diag/offdiag= 209.9  bandwidth=  9.1  row_H=1.959  causal=1.000  (12s)
+  L 7: same=0.6002  cross=0.3998  diag/offdiag= 190.6  bandwidth=  9.3  row_H=2.003  causal=1.000  (11s)
+  L 8: same=0.5407  cross=0.4593  diag/offdiag= 149.5  bandwidth= 11.3  row_H=2.269  causal=1.000  (11s)
+  L 9: same=0.5799  cross=0.4201  diag/offdiag= 175.3  bandwidth= 10.0  row_H=2.106  causal=1.000  (12s)
+  L10: same=0.6013  cross=0.3987  diag/offdiag= 191.6  bandwidth=  9.5  row_H=2.030  causal=1.000  (12s)
+  L11: same=0.6060  cross=0.3940  diag/offdiag= 195.3  bandwidth= 10.7  row_H=2.017  causal=1.000  (11s)
+  L12: same=0.5846  cross=0.4154  diag/offdiag= 178.7  bandwidth=  9.9  row_H=2.105  causal=1.000  (11s)
+  L13: same=0.6015  cross=0.3985  diag/offdiag= 191.7  bandwidth=  9.3  row_H=2.042  causal=1.000  (11s)
+  L14: same=0.6907  cross=0.3093  diag/offdiag= 283.6  bandwidth=  8.4  row_H=1.714  causal=1.000  (12s)
+  L15: same=0.6730  cross=0.3270  diag/offdiag= 261.4  bandwidth=  7.0  row_H=1.702  causal=1.000  (12s)
+  L16: same=0.6004  cross=0.3996  diag/offdiag= 190.8  bandwidth= 11.2  row_H=2.076  causal=1.000  (11s)
+  L17: same=0.6377  cross=0.3623  diag/offdiag= 223.6  bandwidth=  9.9  row_H=1.910  causal=1.000  (12s)
+  L18: same=0.6779  cross=0.3221  diag/offdiag= 267.3  bandwidth= 11.8  row_H=1.730  causal=1.000  (12s)
+  L19: same=0.7012  cross=0.2988  diag/offdiag= 298.0  bandwidth=  8.9  row_H=1.648  causal=1.000  (11s)
+  L20: same=0.7055  cross=0.2945  diag/offdiag= 304.3  bandwidth=  9.5  row_H=1.627  causal=1.000  (11s)
+  L21: same=0.7191  cross=0.2809  diag/offdiag= 325.1  bandwidth=  8.3  row_H=1.528  causal=1.000  (11s)
+  L22: same=0.8045  cross=0.1955  diag/offdiag= 522.7  bandwidth=  4.3  row_H=1.052  causal=1.000  (11s)
+  L23: same=0.8411  cross=0.1589  diag/offdiag= 672.2  bandwidth=  2.8  row_H=0.820  causal=1.000  (11s)
+
+============================================================
+STEP 2: Depth-profile analysis
+============================================================
+
+  Tertile analysis (inner layers 1-22):
+  Metric                         Early     Middle       Late  Mid<Edge?
+  --------------------------------------------------------------------
+  cross_token_frac              0.4419     0.3993     0.3101       FLAT
+  same_token_frac               0.5581     0.6007     0.6899       FLAT
+  bandwidth                     9.9657     9.8829     8.8738       FLAT
+  row_entropy                   2.1726     2.0405     1.6591       FLAT
+  diag/offdiag ratio          163.3400   195.0886   299.1375       FLAT
+
+======================================================================
+RESULTS SUMMARY
+======================================================================
+
+  Model: EleutherAI/pythia-410m
+  Seq length: 128
+
+  Cross-token transport R_ex0: 1.0621
+    Early: 0.4419  Middle: 0.3993  Late: 0.3101
+  -> Cross-token transport is FLAT across depth
+  -> The sigma1 valley may be driven by within-token channel mixing
+
+Saved: results/e5_jacobian_decomp/e5_results.json
+Saved: results/e5_jacobian_decomp/influence_matrices.npz
+Total time: 4.9 min
+Done.

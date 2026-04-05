@@ -1,0 +1,124 @@
+E4: Layer Pruning Guided by sigma1 Profile
+Device: cuda
+GPU: NVIDIA H200 (150.1 GB)
+Loading EleutherAI/pythia-410m...
+  Parameters: 405.3M
+  Layers: 24
+Loading evaluation data (wikitext-103 test)...
+  Eval sequences: 1 x 512
+
+============================================================
+STEP 1: Measure sigma1 profile
+============================================================
+Measuring sigma1 profile...
+  Input 5/20 done
+  Input 10/20 done
+  Input 15/20 done
+  Input 20/20 done
+
+sigma1 profile (471s):
+  L 0: sigma1 = 64.7265
+  L 1: sigma1 = 4.4436
+  L 2: sigma1 = 3.1186
+  L 3: sigma1 = 3.1306
+  L 4: sigma1 = 2.9048
+  L 5: sigma1 = 2.6605
+  L 6: sigma1 = 3.6358
+  L 7: sigma1 = 3.9254
+  L 8: sigma1 = 3.4679
+  L 9: sigma1 = 3.5730
+  L10: sigma1 = 2.7825
+  L11: sigma1 = 3.1083
+  L12: sigma1 = 3.2412
+  L13: sigma1 = 3.4383
+  L14: sigma1 = 2.5089
+  L15: sigma1 = 2.6458
+  L16: sigma1 = 4.0822
+  L17: sigma1 = 4.0368
+  L18: sigma1 = 3.8458
+  L19: sigma1 = 5.6374
+  L20: sigma1 = 4.7961
+  L21: sigma1 = 9.2417
+  L22: sigma1 = 5.1560
+  L23: sigma1 = 6.1444
+
+R_ex0 = 0.6956 (HOURGLASS)
+
+============================================================
+STEP 2: Baseline perplexity (no pruning)
+============================================================
+  Baseline perplexity: 22.72 (0s)
+
+============================================================
+STEP 3: Pruning strategies
+============================================================
+  sigma1-guided order (lowest first): [14, 15, 5, 10, 4, 11, 2, 3, 12, 13, 8, 9, 6, 18, 7, 17, 16, 1, 20, 22, 19, 21]
+  Reverse order (highest first):  [21, 19, 22, 20, 1, 16, 17, 7, 18, 6, 9, 8, 13, 12, 3, 2, 11, 4, 10, 5, 15, 14]
+  Random orderings: 5
+
+============================================================
+STEP 4: Evaluate pruning
+============================================================
+
+  Pruning 1 layers:
+    sigma1-guided (skip [14]): PPL = 25.61 (0s)
+    Reverse   (skip [21]): PPL = 27.22 (0s)
+    Random    (avg 5 orderings): PPL = 31.83 +/- 3.73
+
+  Pruning 2 layers:
+    sigma1-guided (skip [14, 15]): PPL = 30.60 (0s)
+    Reverse   (skip [21, 19]): PPL = 33.60 (0s)
+    Random    (avg 5 orderings): PPL = 46.23 +/- 6.73
+
+  Pruning 3 layers:
+    sigma1-guided (skip [14, 15, 5]): PPL = 135.65 (0s)
+    Reverse   (skip [21, 19, 22]): PPL = 60.84 (0s)
+    Random    (avg 5 orderings): PPL = 136.81 +/- 144.58
+
+  Pruning 4 layers:
+    sigma1-guided (skip [14, 15, 5, 10, 4]): PPL = 210.90 (0s)
+    Reverse   (skip [21, 19, 22, 20]): PPL = 95.00 (0s)
+    Random    (avg 5 orderings): PPL = 197.29 +/- 152.02
+
+  Pruning 5 layers:
+    sigma1-guided (skip [14, 15, 5, 10, 4]): PPL = 448.04 (0s)
+    Reverse   (skip [21, 19, 22, 20, 1]): PPL = 180.42 (0s)
+    Random    (avg 5 orderings): PPL = 320.92 +/- 239.77
+
+  Pruning 6 layers:
+    sigma1-guided (skip [14, 15, 5, 10, 4, 11]): PPL = 446.21 (0s)
+    Reverse   (skip [21, 19, 22, 20, 1, 16]): PPL = 373.74 (0s)
+    Random    (avg 5 orderings): PPL = 515.28 +/- 272.39
+
+======================================================================
+RESULTS SUMMARY
+======================================================================
+
+  Model: EleutherAI/pythia-410m
+  Baseline perplexity: 22.72
+  R_ex0: 0.6956
+
+   Layers    s1-guided           Random      Reverse   s1 wins?
+   pruned          PPL     PPL (+/-std)          PPL
+  --------------------------------------------------------------
+        1        25.61      31.83 +/-3.73        27.22        YES
+        2        30.60      46.23 +/-6.73        33.60        YES
+        3       135.65     136.81 +/-144.58        60.84        YES
+        4       210.90     197.29 +/-152.02        95.00         no
+        5       448.04     320.92 +/-239.77       180.42         no
+        6       446.21     515.28 +/-272.39       373.74        YES
+
+  sigma1-guided wins: 4/6
+  -> sigma1 profile is a GOOD predictor of pruning order
+
+  Prediction: sigma1-guided < random < reverse
+    n=1: 25.6 < 31.8 < 27.2 -> VIOLATED
+    n=2: 30.6 < 46.2 < 33.6 -> VIOLATED
+    n=3: 135.7 < 136.8 < 60.8 -> VIOLATED
+    n=4: 210.9 < 197.3 < 95.0 -> VIOLATED
+    n=5: 448.0 < 320.9 < 180.4 -> VIOLATED
+    n=6: 446.2 < 515.3 < 373.7 -> VIOLATED
+
+Saved: results/e4_pruning/e4_results.json
+Total time: 7.9 min
+Done.

@@ -1,0 +1,827 @@
+Working directory: /root
+
+======================================================================
+
+C4: MEDIATION / RESCUE EXPERIMENT
+
+======================================================================
+
+GPU: NVIDIA A100-SXM4-80GB
+
+Memory: 85.1 GB
+
+Conditions: ['baseline_natural', 'baseline_inverted',
+'baseline_deepened', 'mhwy_natural', 'mhwy_deepened', 'unet_natural',
+'unet_deepened']
+
+Seeds: [0, 1, 2]
+
+Architecture: 12L, d=512, 10000 steps
+
+Total runs: 21
+
+/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_auth.py:94:
+UserWarning:
+
+The secret `HF_TOKEN` does not exist in your Colab secrets.
+
+To authenticate with the Hugging Face Hub, create a token in your
+settings tab (https://huggingface.co/settings/tokens), set it as secret
+in your Google Colab and restart your session.
+
+You will be able to reuse this secret in all of your notebooks.
+
+Please note that authentication is recommended but still optional to
+access public models or datasets.
+
+warnings.warn(
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please
+set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+WARNING:huggingface_hub.utils._http:Warning: You are sending
+unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable
+higher rate limits and faster downloads.
+
+config.json: 100%
+
+ 665/665 [00:00<00:00, 63.1kB/s]
+
+tokenizer_config.json: 100%
+
+ 26.0/26.0 [00:00<00:00, 3.57kB/s]
+
+vocab.json: 
+
+ 1.04M/? [00:00<00:00, 2.17MB/s]
+
+merges.txt: 
+
+ 456k/? [00:00<00:00, 26.4MB/s]
+
+tokenizer.json: 
+
+ 1.36M/? [00:00<00:00, 7.71MB/s]
+
+Loading wikitext-103...
+
+README.md: 
+
+ 10.5k/? [00:00<00:00, 1.16MB/s]
+
+wikitext-103-raw-v1/test-00000-of-00001.(…): 100%
+
+ 733k/733k [00:01<00:00, 622kB/s]
+
+wikitext-103-raw-v1/train-00000-of-00002(…): 100%
+
+ 157M/157M [00:05<00:00, 30.4MB/s]
+
+wikitext-103-raw-v1/train-00001-of-00002(…): 100%
+
+ 157M/157M [00:02<00:00, 167MB/s]
+
+wikitext-103-raw-v1/validation-00000-of-(…): 100%
+
+ 657k/657k [00:00<00:00, 1.56MB/s]
+
+Generating test split: 100%
+
+ 4358/4358 [00:00<00:00, 112091.60 examples/s]
+
+Generating train split: 100%
+
+ 1801350/1801350 [00:02<00:00, 898425.10 examples/s]
+
+Generating validation split: 100%
+
+ 3760/3760 [00:00<00:00, 241528.19 examples/s]
+
+Train: 20000 sequences of length 128
+
+wikitext-2-raw-v1/train-00000-of-00001.p(…): 100%
+
+ 6.36M/6.36M [00:01<00:00, 4.82MB/s]
+
+Generating test split: 100%
+
+ 4358/4358 [00:00<00:00, 257487.45 examples/s]
+
+Generating train split: 100%
+
+ 36718/36718 [00:00<00:00, 676282.60 examples/s]
+
+Generating validation split: 100%
+
+ 3760/3760 [00:00<00:00, 225816.65 examples/s]
+
+Val: 888 sequences
+
+============================================================
+
+baseline_natural | seed 0
+
+topology=baseline, profile=natural
+
+Standard topology + no penalty (B2 baseline / B1 AR equivalent)
+
+12L, d=512, 10000 steps
+
+============================================================
+
+Parameters: 63.6M
+
+Profiling at init...
+
+Init: R=0.1531 R_ex0=0.8559
+
+profile: ['66.13', '3.12', '2.20', '1.88', '1.65', '1.55', '1.44',
+'1.36', '1.31', '1.29', '1.24', '1.23']
+
+step 500 | loss=7.0931 lr=3.00e-04 [33s, ~620s left]
+
+Profiling at step 1000...
+
+step 1000 | task=6.7821 val=6.4924 R=0.0338 R_ex0=0.8613 [105s]
+
+profile: ['243.98', '1.90', '1.50', '1.23', '1.12', '1.06', '1.04',
+'1.05', '1.01', '1.01', '1.01', '1.00']
+
+step 1500 | loss=6.0708 lr=2.92e-04 [137s, ~776s left]
+
+Profiling at step 2000...
+
+step 2000 | task=6.0412 val=6.1445 R=0.0291 R_ex0=0.8563 [209s]
+
+profile: ['311.88', '2.71', '1.47', '1.19', '1.23', '1.13', '1.18',
+'1.14', '1.10', '1.05', '1.04', '1.01']
+
+step 2500 | loss=6.4459 lr=2.68e-04 [241s, ~723s left]
+
+Profiling at step 3000...
+
+step 3000 | task=6.0383 val=5.9630 R=0.0393 R_ex0=0.7784 [313s]
+
+profile: ['216.18', '3.34', '1.20', '1.12', '1.13', '1.09', '1.11',
+'1.11', '1.11', '1.11', '1.08', '1.02']
+
+step 3500 | loss=5.8984 lr=2.32e-04 [345s, ~641s left]
+
+Profiling at step 4000...
+
+step 4000 | task=5.3289 val=5.8271 R=0.0519 R_ex0=0.8147 [417s]
+
+profile: ['168.97', '2.96', '1.27', '1.19', '1.25', '1.18', '1.11',
+'1.10', '1.09', '1.11', '1.15', '1.20']
+
+step 4500 | loss=5.3141 lr=1.87e-04 [449s, ~549s left]
+
+Profiling at step 5000...
+
+step 5000 | task=5.8973 val=5.7239 R=0.0642 R_ex0=0.7184 [522s]
+
+profile: ['131.96', '3.39', '1.25', '1.15', '1.21', '1.17', '1.10',
+'1.11', '1.61', '1.06', '1.58', '1.15']
+
+step 5500 | loss=5.5180 lr=1.38e-04 [555s, ~454s left]
+
+Profiling at step 6000...
+
+step 6000 | task=5.4256 val=5.6048 R=0.0705 R_ex0=0.6090 [627s]
+
+profile: ['119.70', '3.28', '1.28', '1.20', '1.20', '1.22', '1.13',
+'1.15', '1.78', '1.79', '1.44', '2.73']
+
+step 6500 | loss=4.8400 lr=8.97e-05 [659s, ~355s left]
+
+Profiling at step 7000...
+
+step 7000 | task=4.8510 val=5.5363 R=0.0907 R_ex0=0.6781 [731s]
+
+profile: ['91.68', '2.92', '1.22', '1.22', '1.20', '1.22', '1.14',
+'1.16', '1.57', '1.16', '1.51', '2.56']
+
+step 7500 | loss=5.5433 lr=4.84e-05 [763s, ~254s left]
+
+Profiling at step 8000...
+
+step 8000 | task=5.1627 val=5.5087 R=0.0947 R_ex0=0.6596 [835s]
+
+profile: ['87.33', '2.96', '1.26', '1.21', '1.21', '1.23', '1.14',
+'1.16', '1.75', '1.17', '1.95', '2.23']
+
+step 8500 | loss=5.1550 lr=1.81e-05 [868s, ~153s left]
+
+Profiling at step 9000...
+
+step 9000 | task=4.5358 val=5.4604 R=0.1077 R_ex0=0.5701 [940s]
+
+profile: ['74.76', '3.08', '1.31', '1.23', '1.22', '1.25', '1.17',
+'1.18', '2.20', '1.17', '2.72', '3.10']
+
+step 9500 | loss=4.7064 lr=2.05e-06 [972s, ~51s left]
+
+Profiling at step 10000...
+
+step 10000 | task=5.8670 val=5.3772 R=0.1072 R_ex0=0.5740 [1044s]
+
+profile: ['76.85', '3.05', '1.29', '1.23', '1.24', '1.25', '1.18',
+'1.26', '2.28', '1.24', '2.68', '3.23']
+
+Saved: baseline_natural_seed0.json
+
+RESULT: baseline_natural R_ex0=0.5740 (HOURGLASS) val_loss=5.3772
+
+Progress: 1/21 runs complete
+
+============================================================
+
+baseline_natural | seed 1
+
+topology=baseline, profile=natural
+
+Standard topology + no penalty (B2 baseline / B1 AR equivalent)
+
+12L, d=512, 10000 steps
+
+============================================================
+
+Parameters: 63.6M
+
+Profiling at init...
+
+Init: R=0.1514 R_ex0=0.8500
+
+profile: ['66.45', '3.19', '2.19', '1.85', '1.67', '1.54', '1.40',
+'1.35', '1.30', '1.26', '1.26', '1.22']
+
+step 500 | loss=7.0673 lr=3.00e-04 [32s, ~611s left]
+
+Profiling at step 1000...
+
+step 1000 | task=6.7949 val=6.4861 R=0.0347 R_ex0=0.8814 [104s]
+
+profile: ['242.25', '1.86', '1.44', '1.30', '1.19', '1.09', '1.05',
+'1.03', '1.02', '1.01', '1.01', '1.00']
+
+step 1500 | loss=6.0879 lr=2.92e-04 [137s, ~774s left]
+
+Profiling at step 2000...
+
+step 2000 | task=6.0029 val=6.1360 R=0.0246 R_ex0=0.9715 [209s]
+
+profile: ['361.81', '1.45', '1.36', '1.22', '1.17', '1.16', '1.13',
+'1.10', '1.09', '1.05', '1.02', '1.01']
+
+step 2500 | loss=6.4639 lr=2.68e-04 [242s, ~725s left]
+
+Profiling at step 3000...
+
+step 3000 | task=6.0076 val=5.9487 R=0.0350 R_ex0=0.9483 [318s]
+
+profile: ['256.42', '1.33', '1.56', '1.23', '1.17', '1.16', '1.13',
+'1.17', '1.15', '1.13', '1.11', '1.04']
+
+step 3500 | loss=5.8989 lr=2.32e-04 [350s, ~651s left]
+
+Profiling at step 4000...
+
+step 4000 | task=5.2966 val=5.8355 R=0.0420 R_ex0=0.9655 [424s]
+
+profile: ['204.81', '1.22', '1.38', '1.18', '1.11', '1.16', '1.09',
+'1.11', '1.10', '1.09', '1.10', '1.04']
+
+step 4500 | loss=5.2681 lr=1.87e-04 [456s, ~558s left]
+
+Profiling at step 5000...
+
+step 5000 | task=5.8895 val=5.7009 R=0.0631 R_ex0=0.9926 [528s]
+
+profile: ['139.30', '1.21', '1.36', '1.20', '1.15', '1.23', '1.14',
+'1.14', '1.12', '1.13', '1.13', '1.05']
+
+step 5500 | loss=5.5432 lr=1.38e-04 [561s, ~459s left]
+
+Profiling at step 6000...
+
+step 6000 | task=5.4217 val=5.6182 R=0.0559 R_ex0=0.8895 [633s]
+
+profile: ['158.81', '1.17', '1.26', '1.21', '1.17', '1.24', '1.14',
+'1.14', '1.23', '1.26', '1.22', '1.89']
+
+step 6500 | loss=4.7894 lr=8.97e-05 [665s, ~358s left]
+
+Profiling at step 7000...
+
+step 7000 | task=4.8020 val=5.5344 R=0.0659 R_ex0=0.7822 [739s]
+
+profile: ['131.13', '1.21', '1.19', '1.22', '1.14', '1.23', '1.15',
+'1.14', '1.19', '1.84', '1.20', '2.60']
+
+step 7500 | loss=5.5824 lr=4.84e-05 [771s, ~257s left]
+
+Profiling at step 8000...
+
+step 8000 | task=5.1885 val=5.5095 R=0.0804 R_ex0=0.7938 [844s]
+
+profile: ['108.07', '1.21', '1.20', '1.29', '1.18', '1.22', '1.18',
+'1.18', '1.56', '1.22', '1.38', '2.65']
+
+step 8500 | loss=5.1572 lr=1.81e-05 [876s, ~155s left]
+
+Profiling at step 9000...
+
+step 9000 | task=4.5074 val=5.4853 R=0.1003 R_ex0=0.6711 [949s]
+
+profile: ['94.84', '1.32', '1.31', '1.32', '1.21', '1.32', '1.22',
+'1.73', '2.40', '1.68', '1.80', '4.42']
+
+step 9500 | loss=4.6565 lr=2.05e-06 [981s, ~52s left]
+
+Profiling at step 10000...
+
+step 10000 | task=5.8810 val=5.3902 R=0.0902 R_ex0=0.6463 [1053s]
+
+profile: ['99.34', '1.21', '1.20', '1.29', '1.18', '1.24', '1.22',
+'1.46', '2.50', '1.75', '2.05', '3.81']
+
+Saved: baseline_natural_seed1.json
+
+RESULT: baseline_natural R_ex0=0.6463 (HOURGLASS) val_loss=5.3902
+
+Progress: 2/21 runs complete
+
+============================================================
+
+baseline_natural | seed 2
+
+topology=baseline, profile=natural
+
+Standard topology + no penalty (B2 baseline / B1 AR equivalent)
+
+12L, d=512, 10000 steps
+
+============================================================
+
+Parameters: 63.6M
+
+Profiling at init...
+
+Init: R=0.1621 R_ex0=0.8460
+
+profile: ['62.72', '3.38', '2.25', '1.90', '1.74', '1.54', '1.44',
+'1.39', '1.32', '1.29', '1.26', '1.23']
+
+step 500 | loss=7.0684 lr=3.00e-04 [32s, ~617s left]
+
+Profiling at step 1000...
+
+step 1000 | task=6.7981 val=6.5031 R=0.0248 R_ex0=0.8878 [106s]
+
+profile: ['339.30', '1.83', '1.42', '1.22', '1.14', '1.10', '1.05',
+'1.03', '1.02', '1.01', '1.01', '1.00']
+
+step 1500 | loss=6.0726 lr=2.92e-04 [138s, ~784s left]
+
+Profiling at step 2000...
+
+step 2000 | task=6.0204 val=6.1352 R=0.0235 R_ex0=0.8560 [212s]
+
+profile: ['368.49', '2.03', '1.26', '1.57', '1.10', '1.11', '1.12',
+'1.10', '1.10', '1.05', '1.03', '1.01']
+
+step 2500 | loss=6.4484 lr=2.68e-04 [244s, ~733s left]
+
+Profiling at step 3000...
+
+step 3000 | task=6.0098 val=5.9550 R=0.0335 R_ex0=0.8343 [318s]
+
+profile: ['258.40', '2.06', '1.15', '1.92', '1.22', '1.12', '1.08',
+'1.07', '1.09', '1.08', '1.09', '1.02']
+
+step 3500 | loss=5.9015 lr=2.32e-04 [350s, ~650s left]
+
+Profiling at step 4000...
+
+step 4000 | task=5.3180 val=5.8375 R=0.0470 R_ex0=0.8152 [424s]
+
+profile: ['181.01', '2.08', '1.11', '2.05', '1.18', '1.12', '1.10',
+'1.08', '1.08', '1.09', '1.14', '1.05']
+
+step 4500 | loss=5.2728 lr=1.87e-04 [456s, ~558s left]
+
+Profiling at step 5000...
+
+step 5000 | task=5.8948 val=5.7079 R=0.0634 R_ex0=0.7731 [529s]
+
+profile: ['143.36', '2.18', '1.17', '2.19', '1.32', '1.22', '1.20',
+'1.15', '1.14', '1.44', '1.25', '1.71']
+
+step 5500 | loss=5.5353 lr=1.38e-04 [562s, ~460s left]
+
+Profiling at step 6000...
+
+step 6000 | task=5.4546 val=5.6255 R=0.0710 R_ex0=0.7403 [635s]
+
+profile: ['122.93', '1.94', '1.21', '2.05', '1.26', '1.22', '1.15',
+'1.14', '1.15', '1.68', '1.18', '2.06']
+
+step 6500 | loss=4.8472 lr=8.97e-05 [667s, ~359s left]
+
+Profiling at step 7000...
+
+step 7000 | task=4.8021 val=5.5496 R=0.0873 R_ex0=0.7667 [739s]
+
+profile: ['100.35', '1.92', '1.21', '2.06', '1.26', '1.27', '1.15',
+'1.18', '1.17', '1.16', '1.22', '2.37']
+
+step 7500 | loss=5.5671 lr=4.84e-05 [771s, ~257s left]
+
+Profiling at step 8000...
+
+step 8000 | task=5.1500 val=5.5213 R=0.0906 R_ex0=0.7171 [844s]
+
+profile: ['93.78', '1.94', '1.30', '2.13', '1.25', '1.26', '1.13',
+'1.14', '1.14', '1.24', '1.17', '2.74']
+
+step 8500 | loss=5.1486 lr=1.81e-05 [876s, ~155s left]
+
+Profiling at step 9000...
+
+step 9000 | task=4.5518 val=5.4708 R=0.1272 R_ex0=0.6765 [949s]
+
+profile: ['77.37', '2.09', '2.07', '2.32', '1.32', '1.50', '1.26',
+'1.81', '1.32', '1.79', '2.14', '3.51']
+
+step 9500 | loss=4.6430 lr=2.05e-06 [981s, ~52s left]
+
+Profiling at step 10000...
+
+step 10000 | task=5.8538 val=5.3846 R=0.1234 R_ex0=0.6712 [1053s]
+
+profile: ['79.14', '2.03', '1.77', '2.28', '1.32', '1.45', '1.22',
+'1.83', '1.21', '2.05', '2.05', '3.78']
+
+Saved: baseline_natural_seed2.json
+
+RESULT: baseline_natural R_ex0=0.6712 (HOURGLASS) val_loss=5.3846
+
+Progress: 3/21 runs complete
+
+============================================================
+
+baseline_inverted | seed 0
+
+topology=baseline, profile=inverted
+
+Standard topology + inverted penalty (break profile, keep topology)
+
+12L, d=512, 10000 steps
+
+Target σ₁: [1.01, 1.04, 1.16, 1.48, 1.99, 2.43, 2.43, 1.99, 1.48, 1.16,
+1.04, 1.01]
+
+============================================================
+
+Parameters: 63.6M
+
+Profiling at init...
+
+Init: R=0.1531 R_ex0=0.8559
+
+profile: ['66.13', '3.12', '2.20', '1.88', '1.65', '1.55', '1.44',
+'1.36', '1.31', '1.29', '1.24', '1.23']
+
+step 500 | loss=7.0931 lr=3.00e-04 [32s, ~611s left]
+
+Profiling at step 1000...
+
+step 1000 | task=6.7821 val=6.4924 pen=0.0000 R=0.0338 R_ex0=0.8613
+[104s]
+
+profile: ['243.98', '1.90', '1.50', '1.23', '1.12', '1.06', '1.04',
+'1.05', '1.01', '1.01', '1.01', '1.00']
+
+step 1500 | loss=6.0465 pen=2.2767 lr=2.92e-04 [163s, ~926s left]
+
+Profiling at step 2000...
+
+step 2000 | task=6.0406 val=6.1606 pen=1.7199 R=0.0713 R_ex0=1.0192
+[264s]
+
+profile: ['148.85', '2.25', '1.73', '1.62', '1.71', '1.53', '1.30',
+'1.12', '1.06', '1.03', '1.02', '1.00']
+
+step 2500 | loss=6.4984 pen=1.8561 lr=2.68e-04 [323s, ~970s left]
+
+Profiling at step 3000...
+
+step 3000 | task=6.0786 val=5.9749 pen=1.4314 R=0.1019 R_ex0=1.2469
+[424s]
+
+profile: ['131.30', '2.85', '1.42', '1.54', '1.99', '2.45', '1.62',
+'1.15', '1.09', '1.10', '1.08', '1.03']
+
+step 3500 | loss=5.9818 pen=1.2367 lr=2.32e-04 [483s, ~897s left]
+
+Profiling at step 4000...
+
+step 4000 | task=5.4161 val=5.8426 pen=1.0965 R=0.1115 R_ex0=1.1653
+[584s]
+
+profile: ['102.22', '2.13', '1.37', '1.43', '1.74', '1.82', '1.55',
+'1.11', '1.10', '1.12', '1.12', '1.06']
+
+step 4500 | loss=5.4751 pen=0.7248 lr=1.87e-04 [643s, ~786s left]
+
+Profiling at step 5000...
+
+step 5000 | task=6.1125 val=5.7401 pen=0.5840 R=0.1546 R_ex0=1.1727
+[743s]
+
+profile: ['78.42', '2.81', '1.35', '1.52', '1.98', '2.09', '1.66',
+'1.13', '1.18', '1.13', '1.15', '1.09']
+
+step 5500 | loss=5.6794 pen=0.6278 lr=1.38e-04 [802s, ~656s left]
+
+Profiling at step 6000...
+
+step 6000 | task=5.6572 val=5.6400 pen=0.5434 R=0.1878 R_ex0=1.0961
+[902s]
+
+profile: ['66.96', '2.90', '1.41', '1.63', '1.90', '2.16', '2.15',
+'1.19', '1.29', '1.33', '1.21', '2.03']
+
+step 6500 | loss=5.0566 pen=0.5073 lr=8.97e-05 [961s, ~518s left]
+
+Profiling at step 7000...
+
+step 7000 | task=5.1035 val=5.5653 pen=0.1848 R=0.2854 R_ex0=1.4782
+[1061s]
+
+profile: ['54.28', '2.62', '1.37', '1.75', '2.29', '2.81', '2.73',
+'1.50', '1.30', '1.17', '1.09', '1.73']
+
+step 7500 | loss=5.8739 pen=0.1275 lr=4.84e-05 [1120s, ~373s left]
+
+Profiling at step 8000...
+
+step 8000 | task=5.4599 val=5.5410 pen=0.0392 R=0.2796 R_ex0=1.3145
+[1221s]
+
+profile: ['49.69', '2.76', '1.45', '1.69', '2.09', '2.41', '2.37',
+'1.67', '1.30', '1.24', '1.12', '1.80']
+
+step 8500 | loss=5.4333 pen=0.0314 lr=1.81e-05 [1280s, ~226s left]
+
+Profiling at step 9000...
+
+step 9000 | task=4.7942 val=5.5037 pen=0.0014 R=0.2846 R_ex0=1.1506
+[1381s]
+
+profile: ['45.72', '2.66', '1.44', '1.64', '2.06', '2.21', '2.23',
+'1.80', '1.29', '1.61', '1.31', '2.68']
+
+step 9500 | loss=4.9691 pen=0.0015 lr=2.05e-06 [1440s, ~76s left]
+
+Profiling at step 10000...
+
+step 10000 | task=6.0767 val=5.4133 pen=0.0014 R=0.2888 R_ex0=1.1695
+[1541s]
+
+profile: ['45.69', '2.73', '1.42', '1.62', '2.07', '2.28', '2.26',
+'1.80', '1.34', '1.47', '1.37', '2.64']
+
+Saved: baseline_inverted_seed0.json
+
+RESULT: baseline_inverted R_ex0=1.1695 (NO hourglass) val_loss=5.4133
+
+Progress: 4/21 runs complete
+
+============================================================
+
+baseline_inverted | seed 1
+
+topology=baseline, profile=inverted
+
+Standard topology + inverted penalty (break profile, keep topology)
+
+12L, d=512, 10000 steps
+
+Target σ₁: [1.01, 1.04, 1.16, 1.48, 1.99, 2.43, 2.43, 1.99, 1.48, 1.16,
+1.04, 1.01]
+
+============================================================
+
+Parameters: 63.6M
+
+Profiling at init...
+
+Init: R=0.1514 R_ex0=0.8500
+
+profile: ['66.45', '3.19', '2.19', '1.85', '1.67', '1.54', '1.40',
+'1.35', '1.30', '1.26', '1.26', '1.22']
+
+step 500 | loss=7.0673 lr=3.00e-04 [32s, ~612s left]
+
+Profiling at step 1000...
+
+step 1000 | task=6.7949 val=6.4861 pen=0.0000 R=0.0347 R_ex0=0.8814
+[105s]
+
+profile: ['242.25', '1.86', '1.44', '1.30', '1.19', '1.09', '1.05',
+'1.03', '1.02', '1.01', '1.01', '1.00']
+
+step 1500 | loss=6.0860 pen=1.8412 lr=2.92e-04 [164s, ~930s left]
+
+Profiling at step 2000...
+
+step 2000 | task=6.0174 val=6.1496 pen=1.6804 R=0.1213 R_ex0=1.1907
+[265s]
+
+profile: ['89.51', '1.35', '1.47', '1.57', '1.72', '1.65', '1.35',
+'1.23', '1.23', '1.09', '1.03', '1.01']
+
+step 2500 | loss=6.4866 pen=1.0824 lr=2.68e-04 [324s, ~972s left]
+
+Profiling at step 3000...
+
+step 3000 | task=6.1471 val=5.9574 pen=1.5343 R=0.1308 R_ex0=1.2725
+[425s]
+
+profile: ['91.88', '1.50', '1.59', '1.55', '1.65', '1.78', '1.93',
+'1.24', '1.19', '1.10', '1.11', '1.03']
+
+step 3500 | loss=6.0462 pen=1.5917 lr=2.32e-04 [485s, ~900s left]
+
+Profiling at step 4000...
+
+step 4000 | task=5.3957 val=5.8363 pen=0.8052 R=0.1218 R_ex0=1.2753
+[586s]
+
+profile: ['94.35', '1.43', '1.31', '1.34', '1.52', '1.72', '1.71',
+'1.32', '1.20', '1.11', '1.15', '1.05']
+
+step 4500 | loss=5.4565 pen=0.8390 lr=1.87e-04 [645s, ~788s left]
+
+Profiling at step 5000...
+
+step 5000 | task=6.1031 val=5.7231 pen=0.5139 R=0.1867 R_ex0=1.3600
+[746s]
+
+profile: ['60.66', '1.33', '1.22', '1.31', '1.50', '1.73', '1.84',
+'1.36', '1.11', '1.09', '1.16', '1.06']
+
+step 5500 | loss=5.7499 pen=0.4577 lr=1.38e-04 [805s, ~658s left]
+
+Profiling at step 6000...
+
+step 6000 | task=5.6513 val=5.6373 pen=0.7332 R=0.1512 R_ex0=1.1463
+[906s]
+
+profile: ['71.04', '1.26', '1.17', '1.24', '1.37', '1.83', '1.57',
+'1.30', '1.15', '1.45', '1.12', '1.89']
+
+step 6500 | loss=4.9772 pen=0.3191 lr=8.97e-05 [965s, ~520s left]
+
+Profiling at step 7000...
+
+step 7000 | task=5.0960 val=5.5775 pen=0.4803 R=0.1482 R_ex0=1.0019
+[1066s]
+
+profile: ['69.78', '1.33', '1.18', '1.24', '1.27', '1.81', '1.55',
+'1.32', '1.17', '1.77', '1.13', '2.57']
+
+step 7500 | loss=5.9027 pen=0.3309 lr=4.84e-05 [1125s, ~375s left]
+
+Profiling at step 8000...
+
+step 8000 | task=5.5290 val=5.5453 pen=0.1993 R=0.2069 R_ex0=1.1275
+[1226s]
+
+profile: ['53.88', '1.27', '1.20', '1.33', '1.49', '1.85', '1.92',
+'1.38', '1.19', '1.30', '1.12', '2.89']
+
+step 8500 | loss=5.4650 pen=0.1161 lr=1.81e-05 [1285s, ~227s left]
+
+Profiling at step 9000...
+
+step 9000 | task=4.7791 val=5.5129 pen=0.0217 R=0.2626 R_ex0=1.1329
+[1386s]
+
+profile: ['48.66', '1.42', '1.25', '1.33', '1.55', '2.29', '2.05',
+'2.13', '1.24', '1.66', '1.62', '3.86']
+
+step 9500 | loss=4.9668 pen=0.0025 lr=2.05e-06 [1445s, ~76s left]
+
+Profiling at step 10000...
+
+step 10000 | task=6.0537 val=5.4281 pen=0.0024 R=0.2272 R_ex0=1.0494
+[1546s]
+
+profile: ['53.61', '1.31', '1.24', '1.31', '1.39', '2.11', '1.81',
+'2.21', '1.23', '2.08', '1.77', '3.60']
+
+Saved: baseline_inverted_seed1.json
+
+RESULT: baseline_inverted R_ex0=1.0494 (NO hourglass) val_loss=5.4281
+
+Progress: 5/21 runs complete
+
+============================================================
+
+baseline_inverted | seed 2
+
+topology=baseline, profile=inverted
+
+Standard topology + inverted penalty (break profile, keep topology)
+
+12L, d=512, 10000 steps
+
+Target σ₁: [1.01, 1.04, 1.16, 1.48, 1.99, 2.43, 2.43, 1.99, 1.48, 1.16,
+1.04, 1.01]
+
+============================================================
+
+Parameters: 63.6M
+
+Profiling at init...
+
+Init: R=0.1621 R_ex0=0.8460
+
+profile: ['62.72', '3.38', '2.25', '1.90', '1.74', '1.54', '1.44',
+'1.39', '1.32', '1.29', '1.26', '1.23']
+
+step 500 | loss=7.0684 lr=3.00e-04 [32s, ~611s left]
+
+Profiling at step 1000...
+
+step 1000 | task=6.7981 val=6.5031 pen=0.0000 R=0.0248 R_ex0=0.8878
+[105s]
+
+profile: ['339.30', '1.83', '1.42', '1.22', '1.14', '1.10', '1.05',
+'1.03', '1.02', '1.01', '1.01', '1.00']
+
+step 1500 | loss=6.0750 pen=1.4607 lr=2.92e-04 [164s, ~927s left]
+
+Profiling at step 2000...
+
+step 2000 | task=6.0204 val=6.1460 pen=1.8122 R=0.0894 R_ex0=0.9968
+[264s]
+
+profile: ['119.69', '2.37', '1.48', '2.09', '1.64', '1.62', '1.39',
+'1.15', '1.18', '1.04', '1.03', '1.01']
+
+step 2500 | loss=6.4805 pen=0.9659 lr=2.68e-04 [323s, ~969s left]
+
+Profiling at step 3000...
+
+step 3000 | task=6.0370 val=5.9683 pen=1.3398 R=0.1020 R_ex0=1.2426
+[423s]
+
+profile: ['123.92', '1.99', '1.25', '2.13', '1.90', '1.76', '2.04',
+'1.11', '1.07', '1.06', '1.07', '1.02']
+
+step 3500 | loss=6.0232 pen=0.9263 lr=2.32e-04 [482s, ~896s left]
+
+Profiling at step 4000...
+
+step 4000 | task=5.4213 val=5.8540 pen=1.2068 R=0.1447 R_ex0=1.3154
+[583s]
+
+profile: ['93.37', '2.12', '1.21', '2.23', '1.98', '2.11', '2.24',
+'1.15', '1.08', '1.11', '1.13', '1.05']
+
+step 4500 | loss=5.4073 pen=0.7935 lr=1.87e-04 [642s, ~784s left]
+
+Profiling at step 5000...
+
+step 5000 | task=6.0704 val=5.7236 pen=0.6503 R=0.1579 R_ex0=1.0476
+[743s]
+
+profile: ['74.62', '2.18', '1.30', '2.26', '1.84', '1.90', '1.84',
+'1.21', '1.13', '1.61', '1.40', '1.46']
+
+step 5500 | loss=5.6530 pen=0.5313 lr=1.38e-04 [801s, ~656s left]
+
+Profiling at step 6000...
+
+step 6000 | task=5.6270 val=5.6518 pen=0.3378 R=0.1627 R_ex0=0.9379
+[902s]
+
+profile: ['67.68', '2.10', '1.54', '2.25', '1.56', '1.80', '1.83',
+'1.31', '1.13', '1.42', '1.43', '2.23']
+
+step 6500 | loss=5.0222 pen=0.3458 lr=8.97e-05 [961s, ~518s left]
+
+Profiling at step 7000...
+
+step 7000 | task=5.0093 val=5.5803 pen=0.2864 R=0.1891 R_ex0=0.9343
+[1062s]
+
+profile: ['56.84', '2.09', '1.94', '2.32', '1.53', '1.69', '1.49',
+'1.82', '1.14', '1.13', '1.23', '2.38']
+
+step 7500 | loss=5.8415 pen=0.1685 lr=4.84e-05 [1121s, ~374s left]
+
+Profiling at step 8000...

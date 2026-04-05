@@ -1,0 +1,47 @@
+{
+  "experiment": "e5_cross_token_decomposition",
+  "description": "Decomposes token-local Jacobian into within-token (J_tt) and cross-token (J_st) components",
+  "models": [
+    {
+      "hf_id": "EleutherAI/pythia-160m",
+      "n_layers": 12,
+      "census_r_ex0": 0.602,
+      "hourglass": true,
+      "r_ex0_self": 156.6148,
+      "r_ex0_cross": 70.3642,
+      "ratio_cross_self": 0.4133,
+      "note": "R_ex0 values use old mean/min formula — not comparable to census"
+    },
+    {
+      "hf_id": "EleutherAI/pythia-1.4b",
+      "n_layers": 24,
+      "census_r_ex0": 0.776,
+      "hourglass": true,
+      "r_ex0_self": 838.5523,
+      "r_ex0_cross": 360.5918,
+      "ratio_cross_self": 0.5664,
+      "note": "R_ex0 values use old mean/min formula — not comparable to census"
+    },
+    {
+      "hf_id": "EleutherAI/pythia-410m",
+      "n_layers": 24,
+      "census_r_ex0": 0.857,
+      "hourglass": false,
+      "r_ex0_self": 173.3196,
+      "r_ex0_cross": 150.6180,
+      "ratio_cross_self": 0.9126,
+      "note": "R_ex0 values use old mean/min formula — not comparable to census"
+    },
+    {
+      "hf_id": "gpt2",
+      "n_layers": 12,
+      "census_r_ex0": 1.082,
+      "hourglass": false,
+      "r_ex0_self": 5325.8066,
+      "r_ex0_cross": 8394.5646,
+      "ratio_cross_self": 1.3283,
+      "note": "R_ex0 values use old mean/min formula — not comparable to census"
+    }
+  ],
+  "key_finding": "Cross/self ratio separates HG+ from HG-: HG+ models (0.41, 0.57) have cross << self; HG- models (0.91, 1.33) have cross ≈ self or cross > self. Hourglass models process information more locally (within-token) in middle layers."
+}

@@ -1,0 +1,43 @@
+{
+  "experiment": "E14: Vision model profiles with natural images",
+  "image_source": "cifar100_test",
+  "n_inputs": 10,
+  "models": {
+    "google/vit-base-patch16-224": {
+      "R_ex0_natural": 0.802208891567586,
+      "R_ex0_random": 0.703,
+      "hourglass_natural": false,
+      "classification_changed": true
+    },
+    "facebook/dinov2-base": {
+      "R_ex0_natural": 0.7642856177558685,
+      "R_ex0_random": 1.036,
+      "hourglass_natural": true,
+      "classification_changed": true
+    },
+    "facebook/convnext-tiny-224": {
+      "R_ex0_natural": 0.23151566086612105,
+      "R_ex0_random": 0.573,
+      "hourglass_natural": true,
+      "classification_changed": false
+    },
+    "facebook/convnext-small-224": {
+      "R_ex0_natural": 0.56928172444216,
+      "R_ex0_random": 0.545,
+      "hourglass_natural": true,
+      "classification_changed": false
+    },
+    "facebook/convnext-base-224": {
+      "R_ex0_natural": 0.557183842323342,
+      "R_ex0_random": 0.607,
+      "hourglass_natural": true,
+      "classification_changed": false
+    },
+    "facebook/convnext-large-224": {
+      "R_ex0_natural": 0.6807584175223736,
+      "R_ex0_random": 0.493,
+      "hourglass_natural": true,
+      "classification_changed": false
+    }
+  }
+}

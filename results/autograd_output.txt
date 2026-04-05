@@ -1,0 +1,100 @@
+======================================================================
+AUTOGRAD GOLD-STANDARD BENCHMARK
+======================================================================
+GPU: NVIDIA A100-SXM4-80GB
+Memory: 85.1 GB
+
+============================================================
+CONVERGENCE LADDER: GPT-2 Layer 2
+Autograd JVP vs Finite-Diff Power Iteration
+============================================================
+
+  AUTOGRAD JVP:
+  Setting             mean σ₁     std σ₁     time
+  ────────────────────────────────────────────────
+  16p/10i                2.24       0.10     1.5s
+  32p/15i                2.30       0.06     1.8s
+  64p/20i                2.29       0.07     2.5s
+  128p/30i               2.24       0.10     6.8s
+
+  FINITE-DIFF (reference):
+  Setting             mean σ₁     std σ₁     time
+  ────────────────────────────────────────────────
+  32p/10i               12.13       5.66     0.5s
+  128p/30i              33.25      11.64     5.0s
+  512p/80i              33.25      11.64    51.7s
+
+  FULL GPT-2 PROFILE (first input, 64p/20i):
+  Layer        Autograd    FD-512/80    Ratio
+  ────────────────────────────────────────────
+  L0            14.51        14.82     0.98
+  L1             1.74         9.64     0.18
+  L2             2.24        27.13     0.08
+  L3             2.94         6.34     0.46
+  L4             1.86         4.83     0.39
+  L5             2.12         5.78     0.37
+  L6             2.09         5.92     0.35
+  L7             2.43         6.48     0.37
+  L8             2.16         7.93     0.27
+  L9             2.20         9.23     0.24
+  L10            2.60        12.66     0.21
+  L11            9.03        21.85     0.41
+
+============================================================
+GPT-2 FULL BENCHMARK (autograd JVP, 64p, 20i, 100 inputs)
+============================================================
+  PA: R=0.4527 σ₁=[1.72, 14.20] (294.7s)
+  PA_stripped: R=0.3818 σ₁=[1.35, 13.16] (295.7s)
+
+============================================================
+GPT-2-medium FULL BENCHMARK (autograd JVP, 64p, 20i, 100 inputs)
+============================================================
+  PA: R=0.5645 σ₁=[1.62, 23.95] (893.1s)
+  PA_stripped: R=0.4783 σ₁=[0.97, 23.02] (896.4s)
+
+============================================================
+Pythia-160m FULL BENCHMARK (autograd JVP + vmap, 64p, 20i, 100 inputs)
+============================================================
+  PA: R=0.7577 σ₁=[2.25, 14.78] (301.1s)
+  PA_stripped: R=0.6319 σ₁=[2.11, 14.42] (301.1s)
+
+  PER-LAYER PROFILE (PA):
+    L 0: σ₁=14.78
+    L 1: σ₁= 2.25
+    L 2: σ₁= 5.35
+    L 3: σ₁= 4.27
+    L 4: σ₁= 2.65
+    L 5: σ₁= 4.36
+    L 6: σ₁= 3.45
+    L 7: σ₁= 4.91
+    L 8: σ₁= 4.88
+    L 9: σ₁= 3.87
+    L10: σ₁= 2.57
+    L11: σ₁= 2.61
+
+======================================================================
+SUMMARY: ALL 3 AR MODELS (autograd gold-standard)
+======================================================================
+
+  Model            PA R     PA_str R   σ₁ range       Hourglass?
+  ──────────────────────────────────────────────────────────────
+  GPT-2            0.4527   0.3818     [1.72, 14.20]  YES (strong)
+  GPT-2-medium     0.5645   0.4783     [1.62, 23.95]  YES (moderate)
+  Pythia-160m      0.7577   0.6319     [2.25, 14.78]  YES (mild)
+
+  Threshold: R < 0.80 = hourglass
+
+  Observations:
+  1. All 3 AR models show hourglass with gold-standard measurement
+  2. Stripping residual connection strengthens the hourglass in all cases
+     (PA_stripped R < PA R), confirming the skip connection masks the effect
+  3. Hourglass strength varies: GPT-2 > GPT-2-medium > Pythia-160m
+  4. Pythia is borderline (R=0.76) — the weakest hourglass of the three
+  5. Edge amplification dominated by L0 in all models (embedding → first block)
+
+  Comparison with finite-diff R:
+  Model            Autograd R    FD P2 R    Δ
+  ────────────────────────────────────────────
+  GPT-2            0.4527        ~0.453     0.000
+  GPT-2-medium     0.5645        ~0.607     0.043
+  Pythia-160m      0.7577        (pending)  —

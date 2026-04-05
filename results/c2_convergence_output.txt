@@ -1,0 +1,106 @@
+C2: Convergence Test (Pilot Runs) — H200 NVL, 150GB VRAM
+=========================================================
+Run date: March 2026
+GPU: NVIDIA H200 NVL
+Total steps: 100,000 per run
+Profile every: 5,000 steps
+Checkpoints at: 25k, 50k, 75k, 100k
+
+Model: small (12L, d=512, 63.6M params)
+Data: wikitext-103, 20k train seqs, 888 val seqs, seq_len=128
+
+═══════════════════════════════════════════════════════════
+RUN 1: small / natural / seed 0
+═══════════════════════════════════════════════════════════
+Resumed from C2 checkpoint at step 2500.
+No penalty applied (free profile emergence).
+
+Profile trajectory (R_ex0):
+  Step   5000: R_ex0=0.8505  val=5.7543
+  Step  10000: R_ex0=0.8856  val=5.4963
+  Step  15000: R_ex0=0.8174  val=5.5976
+  Step  20000: R_ex0=0.7938  val=5.7892
+  Step  25000: R_ex0=0.8117  val=6.0938
+  Step  30000: R_ex0=0.7435  val=6.4763
+  Step  35000: R_ex0=0.8011  val=6.7806
+  Step  40000: R_ex0=0.8053  val=7.0588
+  Step  45000: R_ex0=0.8140  val=7.2109
+  Step  50000: R_ex0=0.8118  val=7.3688
+  Step  55000: R_ex0=0.8099  val=7.4514
+  Step  60000: R_ex0=0.8152  val=7.6400
+  Step  65000: R_ex0=0.8121  val=7.8191
+  Step  70000: R_ex0=0.8193  val=8.0090
+  Step  75000: R_ex0=0.8397  val=8.1887
+  Step  80000: R_ex0=0.8325  val=8.2741
+  Step  85000: R_ex0=0.8456  val=8.3335
+  Step  90000: R_ex0=0.8413  val=8.3881
+  Step  95000: R_ex0=0.8426  val=8.3326
+  Step 100000: R_ex0=0.8371  val=8.2794
+
+Final profile: [30.10, 3.26, 1.38, 1.57, 1.74, 1.40, 1.43, 1.60, 1.71, 1.53, 1.57, 1.88]
+Final R_ex0=0.8371 (borderline, not hourglass by <0.80 threshold)
+Convergence: NOT detected (val_loss still drifting up)
+Time: 3416s (~57 min)
+
+═══════════════════════════════════════════════════════════
+RUN 2: small / inverted / seed 0
+═══════════════════════════════════════════════════════════
+Trained from scratch (no checkpoint).
+Target σ₁: [1.01, 1.04, 1.16, 1.48, 1.99, 2.43, 2.43, 1.99, 1.48, 1.16, 1.04, 1.01]
+Penalty: λ=1.0, ramp start=1000, warmup=500
+
+Profile trajectory (R_ex0):
+  Step   5000: R_ex0=1.3446  val=5.7735  pen=0.7781
+  Step  10000: R_ex0=0.8521  val=5.5720  pen=0.2094
+  Step  15000: R_ex0=1.0976  val=5.7470  pen=0.1306
+  Step  20000: R_ex0=1.3781  val=6.0010  pen=0.0897
+  Step  25000: R_ex0=0.9696  val=6.3137  pen=0.0097
+  Step  30000: R_ex0=1.0535  val=6.7198  pen=0.0393
+  Step  35000: R_ex0=1.4101  val=7.0688  pen=0.0349
+  Step  40000: R_ex0=1.0807  val=7.2986  pen=0.0305
+  Step  45000: R_ex0=1.1285  val=7.5150  pen=0.0244
+  Step  50000: R_ex0=1.2151  val=7.6222  pen=0.0357
+  Step  55000: R_ex0=1.1240  val=7.7991  pen=0.0177
+  Step  60000: R_ex0=1.1660  val=7.9123  pen=0.0036
+  Step  65000: R_ex0=1.1498  val=8.0807  pen=0.0035
+  Step  70000: R_ex0=1.1847  val=8.3181  pen=0.0046
+  Step  75000: R_ex0=1.2379  val=8.5289  pen=0.0036
+  Step  80000: R_ex0=1.3170  val=8.8119  pen=0.0022
+  Step  85000: R_ex0=1.3552  val=9.0298  pen=0.0023
+  Step  90000: R_ex0=1.3007  val=9.1552  pen=0.0021
+  Step  95000: R_ex0=1.2717  val=9.0977  pen=0.0020
+  Step 100000: R_ex0=1.2606  val=9.0173  pen=0.0018
+
+Final profile: [32.19, 2.70, 1.42, 1.66, 2.00, 2.43, 2.31, 2.47, 1.58, 1.50, 1.92, 2.00]
+Final R_ex0=1.2606 (anti-hourglass, inverted profile held)
+Convergence: NOT detected
+Time: 5014s (~84 min)
+
+═══════════════════════════════════════════════════════════
+HEAD-TO-HEAD COMPARISON
+═══════════════════════════════════════════════════════════
+
+Metric                   Natural     Inverted      Delta
+─────────────────────────────────────────────────────────
+Final val_loss            8.2794       9.0173     +0.7379
+Final R_ex0               0.8371       1.2606     +0.4235
+Hourglass (<0.80)?            NO           NO
+Converged?                    NO           NO
+Time (s)                    3416         5014
+
+Val loss gap over time (inverted - natural):
+  Step   5000: Δ = +0.019 nats
+  Step  10000: Δ = +0.076 nats
+  Step  20000: Δ = +0.212 nats
+  Step  30000: Δ = +0.244 nats
+  Step  40000: Δ = +0.240 nats
+  Step  50000: Δ = +0.254 nats
+  Step  60000: Δ = +0.272 nats
+  Step  70000: Δ = +0.309 nats
+  Step  80000: Δ = +0.538 nats
+  Step  90000: Δ = +0.767 nats
+  Step 100000: Δ = +0.738 nats
+
+KEY FINDING: The inverted penalty GROWS over training, not shrinks.
+The inverted model is 0.74 nats worse at 100k steps vs 0.08 nats at 10k.
+The hourglass profile's functional advantage is not transient — it amplifies.

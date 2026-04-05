@@ -1,0 +1,17 @@
+{
+  "experiment": "E11",
+  "objective": "supervised",
+  "model": "ViT-B/16",
+  "dataset": "tiny-imagenet",
+  "layers": 12,
+  "epochs": 100,
+  "status": "complete",
+  "profile_history": [
+    {"epoch": 0, "R_ex0": 0.964, "hourglass": false},
+    {"epoch": 10, "R_ex0": 1.036, "hourglass": false},
+    {"epoch": 30, "R_ex0": 1.005, "hourglass": false},
+    {"epoch": 50, "R_ex0": 0.902, "hourglass": false},
+    {"epoch": 100, "R_ex0": 0.860, "hourglass": false}
+  ],
+  "notes": "No hourglass under supervised training. R_ex0 declined slightly from 0.964 to 0.860 but stayed well above 0.80 threshold."
+}

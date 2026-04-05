@@ -1,0 +1,19 @@
+RESULT: small/natural R_ex0=0.5740 (HOURGLASS) val_loss=5.3772
+RESULT: small/natural R_ex0=0.6463 (HOURGLASS) val_loss=5.3902
+RESULT: small/natural R_ex0=0.6712 (HOURGLASS) val_loss=5.3846
+RESULT: small/flat R_ex0=0.7598 (HOURGLASS) val_loss=5.4117
+RESULT: small/flat R_ex0=0.8155 (NO hourglass) val_loss=5.4335
+RESULT: small/flat R_ex0=0.6941 (HOURGLASS) val_loss=5.4197
+RESULT: small/inverted R_ex0=1.1695 (NO hourglass) val_loss=5.4133
+RESULT: small/inverted R_ex0=1.0494 (NO hourglass) val_loss=5.4281
+RESULT: small/inverted R_ex0=0.9990 (NO hourglass) val_loss=5.4220
+RESULT: small/deepened R_ex0=0.5313 (HOURGLASS) val_loss=5.4107
+RESULT: small/deepened R_ex0=0.5680 (HOURGLASS) val_loss=5.4338
+RESULT: small/deepened R_ex0=0.5722 (HOURGLASS) val_loss=5.4206
+RESULT: medium/natural R_ex0=0.6899 (HOURGLASS) val_loss=5.5183
+RESULT: medium/natural R_ex0=0.6487 (HOURGLASS) val_loss=5.5115
+RESULT: medium/natural R_ex0=0.7164 (HOURGLASS) val_loss=5.5099
+RESULT: medium/flat R_ex0=0.6880 (HOURGLASS) val_loss=5.5827
+RESULT: medium/flat R_ex0=0.7056 (HOURGLASS) val_loss=5.5549
+RESULT: medium/flat R_ex0=0.7309 (HOURGLASS) val_loss=5.5603
+RESULT: medium/inverted R_ex0=0.7472 (HOURGLASS) val_loss=5.5843

@@ -1,0 +1,52 @@
+E4b: Single-Layer Ablation Sweep
+Device: cuda
+GPU: NVIDIA H100 80GB HBM3 (85.0 GB)
+Model: EleutherAI/pythia-410m (405.3M params, 24 layers, float32)
+Eval: 200 sequences x 512 tokens (wikitext-103 test)
+
+Baseline PPL: 21.82
+
+Single-layer ablation (skip each layer one at a time):
+  L 0: PPL=30343.73  delta=30321.92  ratio=1390.7129  sigma1=64.7265
+  L 1: PPL=   38.89  delta=   17.08  ratio=1.7826  sigma1=4.4436
+  L 2: PPL=   28.39  delta=    6.57  ratio=1.3010  sigma1=3.1186
+  L 3: PPL=   33.35  delta=   11.53  ratio=1.5283  sigma1=3.1306
+  L 4: PPL=   28.35  delta=    6.53  ratio=1.2992  sigma1=2.9048
+  L 5: PPL=   53.83  delta=   32.01  ratio=2.4671  sigma1=2.6605
+  L 6: PPL=   27.97  delta=    6.15  ratio=1.2819  sigma1=3.6358
+  L 7: PPL=   26.21  delta=    4.39  ratio=1.2012  sigma1=3.9254
+  L 8: PPL=   26.45  delta=    4.64  ratio=1.2125  sigma1=3.4679
+  L 9: PPL=   24.41  delta=    2.60  ratio=1.1189  sigma1=3.5730
+  L10: PPL=   25.32  delta=    3.50  ratio=1.1602  sigma1=2.7825
+  L11: PPL=   25.55  delta=    3.73  ratio=1.1710  sigma1=3.1083
+  L12: PPL=   25.08  delta=    3.26  ratio=1.1493  sigma1=3.2412
+  L13: PPL=   26.62  delta=    4.80  ratio=1.2201  sigma1=3.4383
+  L14: PPL=   24.96  delta=    3.14  ratio=1.1440  sigma1=2.5089
+  L15: PPL=   25.39  delta=    3.57  ratio=1.1638  sigma1=2.6458
+  L16: PPL=   29.05  delta=    7.23  ratio=1.3314  sigma1=4.0822
+  L17: PPL=   28.57  delta=    6.75  ratio=1.3093  sigma1=4.0368
+  L18: PPL=   27.65  delta=    5.83  ratio=1.2672  sigma1=3.8458
+  L19: PPL=   26.46  delta=    4.64  ratio=1.2127  sigma1=5.6374
+  L20: PPL=   25.64  delta=    3.82  ratio=1.1753  sigma1=4.7961
+  L21: PPL=   25.72  delta=    3.90  ratio=1.1787  sigma1=9.2417
+  L22: PPL=   28.45  delta=    6.63  ratio=1.3038  sigma1=5.1560
+  L23: PPL=   34.99  delta=   13.17  ratio=1.6036  sigma1=6.1444
+
+Correlation analysis (inner layers 1-22):
+  Spearman(sigma1, delta_PPL): r=0.2254, p=0.3133
+  Pearson(sigma1, delta_PPL):  r=-0.1515, p=0.5010
+  Spearman(sigma1, log(delta_PPL)): r=0.2254, p=0.3133
+
+Tertile analysis (mean delta_PPL by depth region):
+  Early  (L1-L7):   12.04  (mean sigma1=3.40)
+  Middle (L8-L14):    3.67  (mean sigma1=3.16)
+  Late   (L15-L22):   5.30  (mean sigma1=4.93)
+  Middle least damaging to skip? YES — matches hourglass prediction
+
+Most expendable: L9 (2.60), L14 (3.14), L12 (3.26), L10 (3.50), L15 (3.57)
+Most critical:   L5 (32.01), L1 (17.08), L3 (11.53), L16 (7.23), L17 (6.75)
+
+SUMMARY:
+  sigma1 does NOT predict individual layer importance (r=0.23, p=0.31)
+  But depth-region analysis DOES match hourglass: middle third is most expendable
+  The hourglass is a regional/structural property, not a per-layer functional predictor

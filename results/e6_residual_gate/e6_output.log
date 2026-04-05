@@ -1,0 +1,242 @@
+E6: Residual Gate Sweep
+Device: cuda
+GPU: NVIDIA H200 (150.1 GB)
+Loading EleutherAI/pythia-410m...
+  Parameters: 405.3M
+  Layers: 24
+
+============================================================
+STEP 1: Branch-only sigma1 profile (J_branch, no skip)
+============================================================
+
+  Measuring sigma1 of J_branch (branch only, no skip)...
+    Input 5/10 done
+    Input 10/10 done
+
+  Branch-only sigma1 (172s):
+    L 0: sigma1(branch) = 65.5181
+    L 1: sigma1(branch) = 4.0405
+    L 2: sigma1(branch) = 2.7597
+    L 3: sigma1(branch) = 2.9298
+    L 4: sigma1(branch) = 2.7550
+    L 5: sigma1(branch) = 2.6732
+    L 6: sigma1(branch) = 3.4588
+    L 7: sigma1(branch) = 3.8394
+    L 8: sigma1(branch) = 3.2986
+    L 9: sigma1(branch) = 3.2741
+    L10: sigma1(branch) = 2.6991
+    L11: sigma1(branch) = 3.0206
+    L12: sigma1(branch) = 3.2049
+    L13: sigma1(branch) = 2.9880
+    L14: sigma1(branch) = 2.8032
+    L15: sigma1(branch) = 2.3903
+    L16: sigma1(branch) = 3.7151
+    L17: sigma1(branch) = 3.6744
+    L18: sigma1(branch) = 4.1781
+    L19: sigma1(branch) = 4.8247
+    L20: sigma1(branch) = 4.9068
+    L21: sigma1(branch) = 8.7472
+    L22: sigma1(branch) = 4.4826
+    L23: sigma1(branch) = 6.7810
+  Branch R_ex0 = 0.6963 (HOURGLASS)
+
+============================================================
+STEP 2: Alpha sweep — sigma1(I + alpha * J_branch)
+============================================================
+
+  alpha=0.00: R_ex0=1.0000 (FLAT)  (173s)
+    L 0-23: sigma1 = 1.0000 (all layers)
+
+  alpha=0.25: R_ex0=0.8582 (FLAT)  (172s)
+    L 0: sigma1 = 16.4879
+    L 1: sigma1 = 1.5930
+    L 2: sigma1 = 1.3510
+    L 3: sigma1 = 1.3248
+    L 4: sigma1 = 1.3507
+    L 5: sigma1 = 1.2535
+    L 6: sigma1 = 1.5013
+    L 7: sigma1 = 1.4547
+    L 8: sigma1 = 1.3536
+    L 9: sigma1 = 1.3692
+    L10: sigma1 = 1.2580
+    L11: sigma1 = 1.3467
+    L12: sigma1 = 1.4771
+    L13: sigma1 = 1.4816
+    L14: sigma1 = 1.3114
+    L15: sigma1 = 1.2323
+    L16: sigma1 = 1.5343
+    L17: sigma1 = 1.5909
+    L18: sigma1 = 1.5130
+    L19: sigma1 = 1.8719
+    L20: sigma1 = 1.5391
+    L21: sigma1 = 2.3688
+    L22: sigma1 = 1.4557
+    L23: sigma1 = 1.9600
+
+  alpha=0.50: R_ex0=0.7551 (HG)  (171s)
+    L 0: sigma1 = 32.8370
+    L 1: sigma1 = 2.3802
+    L 2: sigma1 = 1.8266
+    L 3: sigma1 = 1.8103
+    L 4: sigma1 = 1.8311
+    L 5: sigma1 = 1.6345
+    L 6: sigma1 = 2.1431
+    L 7: sigma1 = 2.1381
+    L 8: sigma1 = 1.9059
+    L 9: sigma1 = 1.9219
+    L10: sigma1 = 1.6677
+    L11: sigma1 = 1.8298
+    L12: sigma1 = 2.0753
+    L13: sigma1 = 2.0687
+    L14: sigma1 = 1.7009
+    L15: sigma1 = 1.6214
+    L16: sigma1 = 2.2363
+    L17: sigma1 = 2.3030
+    L18: sigma1 = 2.5370
+    L19: sigma1 = 2.8700
+    L20: sigma1 = 2.5597
+    L21: sigma1 = 4.3811
+    L22: sigma1 = 2.6456
+    L23: sigma1 = 3.4335
+
+  alpha=0.75: R_ex0=0.7277 (HG)  (171s)
+    L 0: sigma1 = 49.2035
+    L 1: sigma1 = 3.2528
+    L 2: sigma1 = 2.3647
+    L 3: sigma1 = 2.3787
+    L 4: sigma1 = 2.3701
+    L 5: sigma1 = 2.0957
+    L 6: sigma1 = 2.8728
+    L 7: sigma1 = 2.9352
+    L 8: sigma1 = 2.5654
+    L 9: sigma1 = 2.5831
+    L10: sigma1 = 2.1521
+    L11: sigma1 = 2.4138
+    L12: sigma1 = 2.7409
+    L13: sigma1 = 2.7057
+    L14: sigma1 = 2.1393
+    L15: sigma1 = 2.1012
+    L16: sigma1 = 3.0379
+    L17: sigma1 = 3.1042
+    L18: sigma1 = 3.2689
+    L19: sigma1 = 3.9198
+    L20: sigma1 = 3.7719
+    L21: sigma1 = 6.4605
+    L22: sigma1 = 3.4080
+    L23: sigma1 = 4.7479
+
+  alpha=1.00: R_ex0=0.7004 (HG)  (171s)
+    L 0: sigma1 = 65.5828
+    L 1: sigma1 = 4.1894
+    L 2: sigma1 = 2.9610
+    L 3: sigma1 = 3.0078
+    L 4: sigma1 = 2.9617
+    L 5: sigma1 = 2.6289
+    L 6: sigma1 = 3.6512
+    L 7: sigma1 = 3.7971
+    L 8: sigma1 = 3.2788
+    L 9: sigma1 = 3.2983
+    L10: sigma1 = 2.7081
+    L11: sigma1 = 3.0664
+    L12: sigma1 = 3.4528
+    L13: sigma1 = 3.3886
+    L14: sigma1 = 2.8861
+    L15: sigma1 = 2.5862
+    L16: sigma1 = 3.8908
+    L17: sigma1 = 4.1538
+    L18: sigma1 = 4.1324
+    L19: sigma1 = 5.1165
+    L20: sigma1 = 5.4594
+    L21: sigma1 = 8.6920
+    L22: sigma1 = 4.9416
+    L23: sigma1 = 6.4472
+
+  alpha=1.50: R_ex0=0.7043 (HG)  (173s)
+    L 0: sigma1 = 98.3302
+    L 1: sigma1 = 6.1333
+    L 2: sigma1 = 4.2430
+    L 3: sigma1 = 4.3281
+    L 4: sigma1 = 4.2162
+    L 5: sigma1 = 3.8147
+    L 6: sigma1 = 5.2769
+    L 7: sigma1 = 5.6119
+    L 8: sigma1 = 4.8196
+    L 9: sigma1 = 4.8271
+    L10: sigma1 = 3.9281
+    L11: sigma1 = 4.4669
+    L12: sigma1 = 4.9599
+    L13: sigma1 = 4.8047
+    L14: sigma1 = 3.9372
+    L15: sigma1 = 3.6257
+    L16: sigma1 = 5.6537
+    L17: sigma1 = 5.9588
+    L18: sigma1 = 5.1782
+    L19: sigma1 = 7.7684
+    L20: sigma1 = 6.1174
+    L21: sigma1 = 13.0036
+    L22: sigma1 = 6.8883
+    L23: sigma1 = 9.9670
+
+  alpha=2.00: R_ex0=0.6791 (HG)  (171s)
+    L 0: sigma1 = 131.0847
+    L 1: sigma1 = 8.1116
+    L 2: sigma1 = 5.5571
+    L 3: sigma1 = 5.7080
+    L 4: sigma1 = 5.5249
+    L 5: sigma1 = 5.0750
+    L 6: sigma1 = 6.9591
+    L 7: sigma1 = 7.4765
+    L 8: sigma1 = 6.4164
+    L 9: sigma1 = 6.4157
+    L10: sigma1 = 5.1985
+    L11: sigma1 = 5.9289
+    L12: sigma1 = 6.4913
+    L13: sigma1 = 6.2183
+    L14: sigma1 = 4.9458
+    L15: sigma1 = 4.8883
+    L16: sigma1 = 7.4653
+    L17: sigma1 = 7.4724
+    L18: sigma1 = 8.2838
+    L19: sigma1 = 9.9554
+    L20: sigma1 = 8.5392
+    L21: sigma1 = 19.5958
+    L22: sigma1 = 9.7726
+    L23: sigma1 = 12.8912
+
+============================================================
+STEP 3: Analysis
+============================================================
+
+  R_ex0 vs alpha:
+     alpha      R_ex0        Shape
+  --------------------------------
+      0.00     1.0000         FLAT
+      0.25     0.8582         FLAT
+      0.50     0.7551    HOURGLASS
+      0.75     0.7277    HOURGLASS
+      1.00     0.7004    HOURGLASS
+      1.50     0.7043    HOURGLASS
+      2.00     0.6791    HOURGLASS
+
+  Hourglass first appears at alpha=0.50
+
+  Branch vs full model comparison:
+    Branch-only R_ex0:   0.6963
+    Full model R_ex0:    0.7004
+    -> Branch itself has hourglass — the shape is intrinsic to f_l
+    dR/dalpha at alpha=1: -0.1093
+
+======================================================================
+RESULTS SUMMARY
+======================================================================
+
+  Model: EleutherAI/pythia-410m
+  Branch-only R_ex0: 0.6963
+  Full model R_ex0:  0.7004
+
+  CONCLUSION: The hourglass is intrinsic to the branch computation.
+  The residual skip connection does not create the shape.
+
+Saved: results/e6_residual_gate/e6_results.json
+Total time: 23.0 min
+Done.

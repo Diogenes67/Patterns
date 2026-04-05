@@ -1,0 +1,5133 @@
+{
+  "meta": {
+    "description": "Comprehensive census of all profiled models for hourglass gain structure paper",
+    "metric": "R_ex0 = mean(sigma1 middle third) / mean(sigma1 edge thirds), excluding layer 0",
+    "threshold": "R_ex0 < 0.80 => hourglass",
+    "profiling_method": "Per-layer token-local Jacobian sigma1 via hook-based JVP/VJP power iteration",
+    "parameters": {
+      "N_INPUTS": "5-10",
+      "PROBE_DIM": 16,
+      "PI_ITERS": 50
+    },
+    "gold_standard": "census_stocktake.json \u2014 all values from hook-based d1 profiling unless noted",
+    "created": "2026-03-29",
+    "last_rebuilt": "2026-03-30",
+    "last_updated": "2026-04-03",
+    "rebuild_reason": "Census had old rho metric values mixed with sigma1 R_ex0. Rebuilt from stocktake.json gold standard.",
+    "update_notes": "E-TOPO-CONV-v2: 15 runs (5 conditions x 3 seeds). All HG. Bypassing 9-block core has no effect. Redistributing blocks intensifies hourglass.",
+    "total_models": 49,
+    "hourglass_count": 15,
+    "non_hourglass_count": 34
+  },
+  "verified_models": [
+    {
+      "model_id": "EleutherAI/pythia-70m",
+      "label": "Pythia-70M",
+      "n_layers": 6,
+      "arch_type": "AR decoder",
+      "R_ex0": 0.318,
+      "hourglass": true,
+      "source": "colab_verification_test",
+      "sigma1_profile": [
+        56.369,
+        4.396,
+        2.909,
+        4.31,
+        7.192,
+        22.496
+      ],
+      "notes": "Confirmed HG. Stocktake=0.384, Colab=0.318 (N_INPUTS variance). Both HG."
+    },
+    {
+      "model_id": "EleutherAI/pythia-160m",
+      "label": "Pythia-160M",
+      "n_layers": 12,
+      "arch_type": "AR decoder",
+      "R_ex0": 0.602,
+      "hourglass": true,
+      "source": "d1_stocktake + colab_verification",
+      "sigma1_profile": [
+        64.259,
+        7.492,
+        3.86,
+        2.885,
+        3.066,
+        4.8,
+        4.379,
+        5.091,
+        6.633,
+        5.592,
+        5.623,
+        18.274
+      ],
+      "notes": "Confirmed HG. Stocktake=0.602, Colab=0.602. Exact match."
+    },
+    {
+      "model_id": "EleutherAI/pythia-410m",
+      "label": "Pythia-410M",
+      "n_layers": 24,
+      "arch_type": "AR decoder",
+      "R_ex0": 0.883,
+      "hourglass": false,
+      "source": "d1_stocktake + colab_verification",
+      "sigma1_profile": [
+        54.003,
+        6.595,
+        3.177,
+        3.353,
+        3.76,
+        3.356,
+        3.68,
+        5.013,
+        4.274,
+        3.069,
+        3.223,
+        2.838,
+        4.074,
+        3.7,
+        2.816,
+        3.059,
+        4.163,
+        3.087,
+        2.934,
+        2.898,
+        2.827,
+        3.979,
+        3.673,
+        4.944
+      ],
+      "notes": "NOT HG. Old census had 0.460 (wrong \u2014 was rho not sigma1). Stocktake=0.857, Colab=0.883."
+    },
+    {
+      "model_id": "EleutherAI/pythia-1b",
+      "label": "Pythia-1B",
+      "n_layers": 16,
+      "arch_type": "AR decoder",
+      "R_ex0": 0.81,
+      "hourglass": false,
+      "source": "H200 d1_pythia_small.py (stocktake)",
+      "sigma1_profile": [
+        110.55,
+        7.95,
+        4.32,
+        4.22,
+        5.61,
+        5.93,
+        4.56,
+        4.0,
+        4.69,
+        4.65,
+        4.23,
+        6.22,
+        4.41,
+        3.8,
+        5.29,
+        6.86
+      ],
+      "notes": "Added from stocktake. NOT hourglass (R=0.81 > 0.80). 16L, flat profile with slight edge uptick."
+    },
+    {
+      "model_id": "EleutherAI/pythia-1.4b",
+      "label": "Pythia-1.4B",
+      "n_layers": 24,
+      "arch_type": "AR decoder",
+      "R_ex0": 0.776,
+      "hourglass": true,
+      "source": "d1_stocktake",
+      "sigma1_profile": [
+        76.82,
+        4.98,
+        3.88,
+        3.78,
+        4.69,
+        5.29,
+        3.88,
+        4.89,
+        3.35,
+        3.55,
+        5.39,
+        3.98,
+        3.04,
+        3.45,
+        3.54,
+        3.42,
+        3.35,
+        3.65,
+        2.85,
+        3.46,
+        5.25,
+        4.65,
+        6.85,
+        10.43
+      ],
+      "notes": "Borderline HG (0.776). Source: RTX PRO 6000 Blackwell."
+    },
+    {
+      "model_id": "EleutherAI/pythia-2.8b",
+      "label": "Pythia-2.8B",
+      "n_layers": 32,
+      "arch_type": "AR decoder",
+      "R_ex0": 0.837,
+      "hourglass": false,
+      "source": "d1_stocktake",
+      "sigma1_profile": [
+        90.03,
+        3.97,
+        4.48,
+        4.63,
+        4.26,
+        4.99,
+        4.79,
+        4.43,
+        3.79,
+        3.69,
+        3.29,
+        3.27,
+        3.38,
+        3.65,
+        3.12,
+        3.06,
+        2.76,
+        2.98,
+        3.2,
+        2.7,
+        2.84,
+        2.97,
+        2.88,
+        2.93,
+        3.16,
+        2.72,
+        2.75,
+        2.14,
+        3.01,
+        2.61,
+        5.33,
+        4.91
+      ],
+      "notes": "NOT HG. Old census had 0.580 (wrong \u2014 was rho). Source: RTX PRO 6000 Blackwell."
+    },
+    {
+      "model_id": "EleutherAI/pythia-6.9b",
+      "label": "Pythia-6.9B",
+      "n_layers": 32,
+      "arch_type": "AR decoder",
+      "R_ex0": 0.724,
+      "hourglass": true,
+      "source": "d1_stocktake",
+      "sigma1_profile": [
+        153.77,
+        5.27,
+        4.36,
+        4.67,
+        5.44,
+        5.22,
+        4.87,
+        5.89,
+        4.79,
+        4.42,
+        4.17,
+        3.93,
+        3.87,
+        3.41,
+        3.19,
+        3.35,
+        3.14,
+        3.6,
+        3.44,
+        3.43,
+        3.16,
+        4.53,
+        4.16,
+        2.98,
+        3.57,
+        3.68,
+        4.38,
+        3.88,
+        4.85,
+        4.3,
+        4.3,
+        10.44
+      ],
+      "notes": "HG. Source: RTX PRO 6000 Blackwell."
+    },
+    {
+      "model_id": "EleutherAI/pythia-12b",
+      "label": "Pythia-12B",
+      "n_layers": 36,
+      "arch_type": "AR decoder",
+      "R_ex0": 0.871,
+      "hourglass": false,
+      "source": "d1_stocktake",
+      "notes": "NOT HG. Source: A100. Not in old census."
+    },
+    {
+      "model_id": "openai-community/gpt2",
+      "label": "GPT-2 124M",
+      "n_layers": 12,
+      "arch_type": "AR decoder",
+      "R_ex0": 1.082,
+      "hourglass": false,
+      "source": "d1_stocktake",
+      "sigma1_profile": [
+        29.66,
+        3.41,
+        4.08,
+        4.48,
+        5.64,
+        5.72,
+        4.17,
+        4.49,
+        3.41,
+        3.36,
+        5.77,
+        7.87
+      ],
+      "notes": "NOT HG. Old census had 0.593 (wrong \u2014 was rho). Source: RTX PRO 6000 Blackwell."
+    },
+    {
+      "model_id": "mistralai/Mistral-7B-v0.1",
+      "label": "Mistral-7B",
+      "n_layers": 32,
+      "arch_type": "AR decoder",
+      "R_ex0": 0.91,
+      "hourglass": false,
+      "source": "d1_stocktake",
+      "sigma1_profile": [
+        5.64,
+        5.57,
+        7.92,
+        6.74,
+        8.16,
+        6.73,
+        6.61,
+        5.19,
+        4.78,
+        4.33,
+        3.76,
+        3.67,
+        5.83,
+        3.97,
+        3.55,
+        4.25,
+        3.89,
+        4.23,
+        4.25,
+        5.47,
+        4.06,
+        3.86,
+        3.29,
+        3.32,
+        3.1,
+        3.16,
+        3.03,
+        3.31,
+        3.09,
+        3.38,
+        3.53,
+        6.67
+      ],
+      "notes": "NOT HG. Source: RTX PRO 6000 Blackwell."
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-0.5B",
+      "label": "Qwen2.5-0.5B",
+      "n_layers": 24,
+      "arch_type": "AR decoder",
+      "R_ex0": 0.865,
+      "hourglass": false,
+      "source": "d1_stocktake",
+      "sigma1_profile": [
+        59.13,
+        5.4,
+        4.62,
+        6.13,
+        5.22,
+        5.09,
+        3.84,
+        3.77,
+        4.37,
+        4.68,
+        3.5,
+        3.61,
+        3.6,
+        3.33,
+        3.69,
+        3.02,
+        4.53,
+        2.98,
+        2.79,
+        2.79,
+        3.57,
+        3.34,
+        2.9,
+        7.6
+      ],
+      "notes": "NOT HG. Old census had 0.320 (wrong \u2014 was rho). Source: RTX PRO 6000 Blackwell."
+    },
+    {
+      "model_id": "google/vit-base-patch16-224",
+      "label": "ViT-base",
+      "n_layers": 12,
+      "arch_type": "Vision supervised",
+      "R_ex0": 0.802,
+      "hourglass": false,
+      "source": "d1_stocktake",
+      "sigma1_profile": [
+        5.34,
+        2.46,
+        2.71,
+        3.46,
+        3.36,
+        3.62,
+        3.69,
+        3.54,
+        3.98,
+        6.44,
+        10.91,
+        5.42
+      ],
+      "notes": "HG. Old census had 1.301 (wrong \u2014 was rho). Flipped direction! Source: A100. E14: natural-image R_ex0=0.802 (was 0.703 on random pixels).",
+      "R_ex0_random_pixels": 0.703
+    },
+    {
+      "model_id": "openai/whisper-small",
+      "label": "Whisper-small",
+      "n_layers": 12,
+      "arch_type": "Audio encoder",
+      "R_ex0": 0.742,
+      "hourglass": true,
+      "source": "d1_stocktake",
+      "notes": "HG. Stocktake RTX PRO 6000 Jacobian \u03c3\u2081. Colab activation-\u03c3\u2081 gave 0.816 (different metric). No Jacobian profile stored yet \u2014 needs re-profiling with proper method."
+    },
+    {
+      "model_id": "state-spaces/mamba-1.4b-hf",
+      "label": "Mamba-1.4B",
+      "n_layers": 48,
+      "arch_type": "SSM",
+      "R_ex0": 0.956,
+      "hourglass": false,
+      "source": "d1_stocktake",
+      "sigma1_profile": [
+        3.21,
+        2.16,
+        3.27,
+        2.71,
+        3.14,
+        2.33,
+        2.26,
+        2.35,
+        4.52,
+        4.63,
+        4.61,
+        8.77,
+        2.98,
+        3.15,
+        3.16,
+        3.4,
+        3.11,
+        5.51,
+        3.4,
+        7.7,
+        3.66,
+        3.79,
+        2.76,
+        3.52,
+        3.07,
+        3.42,
+        3.26,
+        1.9,
+        2.69,
+        2.74,
+        3.55,
+        3.03,
+        4.49,
+        3.57,
+        3.9,
+        3.24,
+        3.04,
+        3.26,
+        2.56,
+        2.75,
+        3.28,
+        3.16,
+        2.65,
+        2.73,
+        2.56,
+        3.83,
+        4.7,
+        12.51
+      ],
+      "notes": "NOT HG. E12 gave 0.054 \u2014 now explained by E13b: random token inputs + possible CUDA kernel issues inflate Mamba final layers. WikiText inputs give correct flat profile. Source: RTX PRO 6000 Blackwell."
+    },
+    {
+      "model_id": "openai-community/gpt2-large",
+      "label": "GPT-2 Large",
+      "n_layers": 36,
+      "arch_type": "AR decoder",
+      "R_ex0": 0.89,
+      "hourglass": false,
+      "source": "d1_gap_decoders",
+      "sigma1_profile": [
+        38.56,
+        6.7,
+        4.63,
+        3.18,
+        2.75,
+        2.83,
+        2.5,
+        2.85,
+        3.11,
+        3.26,
+        3.1,
+        3.9,
+        2.73,
+        2.99,
+        2.81,
+        3.18,
+        3.36,
+        3.32,
+        2.95,
+        2.81,
+        2.73,
+        2.59,
+        2.71,
+        2.33,
+        2.56,
+        2.79,
+        2.81,
+        2.16,
+        2.23,
+        2.01,
+        2.53,
+        2.71,
+        3.89,
+        4.21,
+        3.83,
+        3.75
+      ],
+      "notes": "NOT HG. Old census had 0.966 (old rho metric). Source: d1_gap_decoders.py, hook-based JVP+VJP, WikiText."
+    },
+    {
+      "model_id": "openai-community/gpt2-xl",
+      "label": "GPT-2 XL",
+      "n_layers": 48,
+      "arch_type": "AR decoder",
+      "R_ex0": 0.951,
+      "hourglass": false,
+      "source": "d1_gap_decoders",
+      "sigma1_profile": [
+        53.65,
+        6.73,
+        4.65,
+        4.12,
+        2.93,
+        2.57,
+        2.54,
+        2.89,
+        2.78,
+        2.76,
+        2.66,
+        2.37,
+        2.64,
+        2.92,
+        2.72,
+        2.71,
+        2.91,
+        3.22,
+        3.1,
+        3.29,
+        2.73,
+        2.91,
+        2.58,
+        2.68,
+        2.41,
+        3.17,
+        2.88,
+        2.95,
+        2.86,
+        4.88,
+        2.43,
+        2.56,
+        2.8,
+        2.63,
+        2.54,
+        2.9,
+        3.12,
+        2.85,
+        2.72,
+        3.62,
+        2.39,
+        3.41,
+        4.12,
+        3.02,
+        2.92,
+        3.2,
+        3.25,
+        3.47
+      ],
+      "notes": "NOT HG. Old census had 0.848 (old rho metric). Source: d1_gap_decoders.py, hook-based JVP+VJP, WikiText."
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-1.5B",
+      "label": "Qwen2.5-1.5B",
+      "n_layers": 28,
+      "arch_type": "AR decoder",
+      "R_ex0": 0.821,
+      "hourglass": false,
+      "source": "d1_gap_decoders",
+      "sigma1_profile": [
+        166.53,
+        10.29,
+        7.84,
+        10.18,
+        6.35,
+        5.04,
+        4.4,
+        4.43,
+        6.67,
+        4.44,
+        4.47,
+        5.01,
+        5.14,
+        4.16,
+        4.53,
+        4.49,
+        4.6,
+        4.61,
+        3.32,
+        4.1,
+        4.55,
+        4.06,
+        3.12,
+        3.53,
+        4.13,
+        3.36,
+        3.71,
+        8.09
+      ],
+      "notes": "NOT HG. Old census had 0.490 (old rho metric). Source: d1_gap_decoders.py."
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-3B",
+      "label": "Qwen2.5-3B",
+      "n_layers": 36,
+      "arch_type": "AR decoder",
+      "R_ex0": 0.863,
+      "hourglass": false,
+      "source": "d1_gap_decoders",
+      "sigma1_profile": [
+        133.76,
+        2.88,
+        3.96,
+        5.96,
+        4.91,
+        5.76,
+        4.98,
+        11.1,
+        8.26,
+        6.02,
+        5.5,
+        6.38,
+        4.9,
+        4.58,
+        4.1,
+        4.3,
+        4.31,
+        4.4,
+        5.22,
+        4.04,
+        4.54,
+        5.11,
+        4.6,
+        3.99,
+        4.05,
+        3.8,
+        4.23,
+        4.53,
+        3.98,
+        3.12,
+        7.5,
+        5.28,
+        4.52,
+        3.46,
+        3.37,
+        6.57
+      ],
+      "notes": "NOT HG. Qwen scale series: 0.5B=0.865, 1.5B=0.821, 3B=0.863, 7B=0.676 (HG), 14B=0.913 \u2014 HG appears at 7B, reverses at 14B."
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-7B",
+      "label": "Qwen2.5-7B",
+      "n_layers": 28,
+      "arch_type": "AR decoder",
+      "R_ex0": 0.676,
+      "hourglass": true,
+      "source": "d1_gap_decoders",
+      "sigma1_profile": [
+        67.32,
+        6.42,
+        11.13,
+        9.81,
+        11.36,
+        6.01,
+        7.87,
+        7.64,
+        4.86,
+        7.75,
+        4.88,
+        5.18,
+        4.67,
+        5.33,
+        4.57,
+        4.67,
+        4.82,
+        4.33,
+        4.75,
+        4.88,
+        5.84,
+        4.47,
+        4.88,
+        5.13,
+        4.45,
+        3.93,
+        5.46,
+        15.93
+      ],
+      "notes": "HOURGLASS. Qwen scale series: 0.5B, 1.5B, 3B non-HG \u2192 7B HG \u2192 14B non-HG. Mid-scale peak, same pattern as Pythia."
+    },
+    {
+      "model_id": "microsoft/phi-2",
+      "label": "Phi-2",
+      "n_layers": 32,
+      "arch_type": "AR decoder",
+      "R_ex0": 0.404,
+      "hourglass": true,
+      "source": "d1_gap_decoders",
+      "sigma1_profile": [
+        98.39,
+        36.91,
+        10.83,
+        6.27,
+        6.43,
+        3.4,
+        3.5,
+        2.92,
+        2.98,
+        3.02,
+        2.78,
+        2.6,
+        2.49,
+        2.16,
+        2.28,
+        2.08,
+        2.11,
+        2.05,
+        1.97,
+        2.2,
+        2.05,
+        2,
+        2.03,
+        1.88,
+        1.99,
+        1.98,
+        1.9,
+        2.76,
+        2.53,
+        2.75,
+        3.57,
+        11.94
+      ],
+      "notes": "STRONG HOURGLASS. Old E12 had 0.657. Source: d1_gap_decoders.py, hook-based JVP+VJP, WikiText."
+    },
+    {
+      "model_id": "state-spaces/mamba-130m-hf",
+      "label": "Mamba-130M",
+      "n_layers": 24,
+      "arch_type": "SSM",
+      "R_ex0": 0.613,
+      "hourglass": true,
+      "source": "d1_gap_mamba",
+      "sigma1_profile": [
+        13.07,
+        3.15,
+        4.49,
+        4.32,
+        4.09,
+        4.05,
+        2.82,
+        3.32,
+        4.27,
+        3.06,
+        3.71,
+        4.66,
+        2.47,
+        3.06,
+        3.01,
+        2.66,
+        2.46,
+        2.77,
+        5.19,
+        3.13,
+        5.09,
+        5.46,
+        9.24,
+        22.74
+      ],
+      "notes": "HOURGLASS with WikiText inputs (full 5/5 inputs, A100). Reverse scale pattern: 130m IS HG (0.613), but 790m (0.835), 1.4b (0.956), 2.8b (1.045) are NOT. HG disappears with scale in Mamba. Source: d1_gap_mamba.py, pure-PyTorch (CUDA blocked), WikiText."
+    },
+    {
+      "model_id": "state-spaces/mamba-2.8b-hf",
+      "label": "Mamba-2.8B",
+      "n_layers": 64,
+      "arch_type": "SSM",
+      "R_ex0": 1.045,
+      "hourglass": false,
+      "source": "d1_gap_mamba",
+      "sigma1_profile": [
+        2.23,
+        2.96,
+        2.41,
+        3.02,
+        5.2,
+        4.44,
+        2.3,
+        2.64,
+        2.3,
+        2.31,
+        2.58,
+        4.5,
+        2.81,
+        2.68,
+        2.1,
+        5.17,
+        2.55,
+        5.45,
+        4.25,
+        2.98,
+        4.84,
+        4.13,
+        3.31,
+        2.7,
+        4.67,
+        6.21,
+        4.37,
+        4.06,
+        2.21,
+        3.7,
+        2.14,
+        4.47,
+        3.7,
+        2.53,
+        6.41,
+        2.74,
+        3.38,
+        3.62,
+        3.09,
+        3.07,
+        2.74,
+        1.83,
+        3.83,
+        3.55,
+        2.93,
+        3.66,
+        3.09,
+        3.6,
+        2.36,
+        2.4,
+        3.02,
+        2.09,
+        2.2,
+        2.87,
+        2.41,
+        2.75,
+        1.87,
+        2.32,
+        2.23,
+        2.01,
+        1.94,
+        2.65,
+        4.6,
+        16.99
+      ],
+      "notes": "NOT HG. R_ex0=1.045 (slightly inverse). Old E12 had 0.034 (random tokens \u2014 invalid). Mamba scale series complete: only 130m is HG. Source: A100 Colab, reduced params (probe_dim=4, pi_iters=20, n_inputs=3)."
+    },
+    {
+      "model_id": "facebook/convnext-tiny-224",
+      "label": "ConvNeXt-tiny",
+      "n_layers": 18,
+      "arch_type": "ConvNet (vision)",
+      "R_ex0": 0.232,
+      "hourglass": true,
+      "source": "d1_gap_special",
+      "notes": "STRONGEST HOURGLASS in census. Pure ConvNet \u2014 no attention. Source: d1_gap_special.py. E14: natural-image R_ex0=0.232 (was 0.143 on random pixels).",
+      "R_ex0_random_pixels": 0.143
+    },
+    {
+      "model_id": "facebook/convnext-small-224",
+      "label": "ConvNeXt-small",
+      "n_layers": 36,
+      "arch_type": "ConvNet (vision)",
+      "R_ex0": 0.569,
+      "hourglass": true,
+      "source": "d1_convnext_scale",
+      "sigma1_profile": [
+        5.1,
+        3.24,
+        8.38,
+        3.66,
+        10.99,
+        15.51,
+        2.74,
+        1.96,
+        2.36,
+        1.71,
+        1.98,
+        1.55,
+        2.3,
+        2.06,
+        2.09,
+        2.09,
+        1.8,
+        4.75,
+        5.82,
+        1.76,
+        12.06,
+        3.6,
+        3.89,
+        2.98,
+        7.26,
+        9.45,
+        4.34,
+        9.45,
+        8.2,
+        10.4,
+        19.28,
+        16.92,
+        24.46,
+        1.84,
+        2.02,
+        1.89
+      ],
+      "notes": "HOURGLASS. ConvNeXt scale series: all sizes HG. Pure ConvNet. Source: Blackwell. E14: natural-image R_ex0=0.569 (was 0.511 on random pixels).",
+      "R_ex0_random_pixels": 0.511
+    },
+    {
+      "model_id": "facebook/convnext-base-224",
+      "label": "ConvNeXt-base",
+      "n_layers": 36,
+      "arch_type": "ConvNet (vision)",
+      "R_ex0": 0.557,
+      "hourglass": true,
+      "source": "d1_convnext_scale",
+      "sigma1_profile": [
+        3.41,
+        8.91,
+        29.37,
+        5.69,
+        13.96,
+        5.38,
+        2.47,
+        2.22,
+        2.9,
+        2.03,
+        1.99,
+        3.08,
+        1.49,
+        2.32,
+        2.68,
+        1.64,
+        1.78,
+        2.02,
+        9.17,
+        4.57,
+        4.45,
+        6.72,
+        2.39,
+        9.79,
+        5.4,
+        8.83,
+        12.91,
+        16.86,
+        18.81,
+        7.12,
+        16.23,
+        25.19,
+        31.62,
+        1.77,
+        1.8,
+        1.66
+      ],
+      "notes": "HOURGLASS. ConvNeXt scale series: all sizes HG. Pure ConvNet. Source: Blackwell. E14: natural-image R_ex0=0.557 (was 0.415 on random pixels).",
+      "R_ex0_random_pixels": 0.415
+    },
+    {
+      "model_id": "facebook/convnext-large-224",
+      "label": "ConvNeXt-large",
+      "n_layers": 36,
+      "arch_type": "ConvNet (vision)",
+      "R_ex0": 0.681,
+      "hourglass": true,
+      "source": "d1_convnext_scale",
+      "sigma1_profile": [
+        5.75,
+        11.53,
+        34.3,
+        10.12,
+        6.33,
+        36.33,
+        3.06,
+        2.06,
+        4.02,
+        2.66,
+        2.51,
+        1.86,
+        2.03,
+        2.64,
+        2.52,
+        2,
+        1.71,
+        1.81,
+        2.06,
+        7.01,
+        15.61,
+        11.81,
+        2.84,
+        8.26,
+        12.58,
+        12.41,
+        12.36,
+        13.39,
+        12.24,
+        16.28,
+        11.55,
+        22.25,
+        30.38,
+        1.6,
+        1.19,
+        1.47
+      ],
+      "notes": "HOURGLASS. ConvNeXt scale series: all sizes HG. Pure ConvNet. Source: Blackwell. E14: natural-image R_ex0=0.681 (was 0.440 on random pixels).",
+      "R_ex0_random_pixels": 0.44
+    },
+    {
+      "model_id": "meta-llama/Llama-3.2-1B",
+      "label": "Llama-3.2-1B",
+      "n_layers": 16,
+      "arch_type": "AR decoder (gated)",
+      "R_ex0": 0.72,
+      "hourglass": true,
+      "source": "d1_gap_gated",
+      "notes": "HOURGLASS. Old E12 had 0.789 (borderline). Llama scale: 1B is HG (0.720), 3B is NOT (0.947). HG disappears at larger scale."
+    },
+    {
+      "model_id": "meta-llama/Llama-3.2-3B",
+      "label": "Llama-3.2-3B",
+      "n_layers": 28,
+      "arch_type": "AR decoder (gated)",
+      "R_ex0": 0.947,
+      "hourglass": false,
+      "source": "d1_gap_gated",
+      "notes": "NOT HG. Old E12 had 1.058. Llama scale: 1B is HG, 3B is NOT."
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-14B",
+      "label": "Qwen2.5-14B",
+      "n_layers": 48,
+      "arch_type": "AR decoder",
+      "R_ex0": 0.913,
+      "hourglass": false,
+      "source": "d1_qwen_scale",
+      "sigma1_profile": [
+        67.98,
+        3.2,
+        5.78,
+        7.51,
+        8.19,
+        7.21,
+        9.17,
+        9.48,
+        7.41,
+        6.55,
+        5.37,
+        3.96,
+        4.88,
+        5.18,
+        4.66,
+        5.93,
+        6.02,
+        3.8,
+        4.45,
+        4.64,
+        4.29,
+        5.71,
+        5.2,
+        4.75,
+        5.18,
+        4.31,
+        4.37,
+        4.73,
+        4.23,
+        4.42,
+        4.27,
+        3.9,
+        3.57,
+        4.07,
+        4.75,
+        3.51,
+        3.5,
+        3.21,
+        3.19,
+        3.36,
+        3.15,
+        2.71,
+        2.87,
+        2.44,
+        2.52,
+        3.33,
+        5.39,
+        11.52
+      ],
+      "notes": "NOT HG. Qwen scale: 7B is HG (0.676) but 14B reverts to non-HG (0.913). Mid-scale peak pattern. Source: H100."
+    },
+    {
+      "model_id": "google/gemma-2-2b",
+      "label": "Gemma-2-2B",
+      "n_layers": 26,
+      "arch_type": "AR decoder (gated)",
+      "R_ex0": 0.883,
+      "hourglass": false,
+      "source": "restored",
+      "sigma1_profile": [],
+      "notes": "Re-added per user request."
+    },
+    {
+      "model_id": "facebook/dinov2-base",
+      "label": "DINOv2-base",
+      "n_layers": 12,
+      "arch_type": "Vision SSL",
+      "R_ex0": 0.764,
+      "hourglass": true,
+      "source": "restored for ViT/DINOv2 natural experiment",
+      "sigma1_profile": [
+        3.83,
+        2.16,
+        2.35,
+        4.83,
+        5.62,
+        4.83,
+        7.41,
+        5.95,
+        6.99,
+        6.65,
+        9.54,
+        7.7
+      ],
+      "notes": "NOT hourglass. Self-supervised ViT. Stocktake A100 Jacobian \u03c3\u2081 profile. Colab activation-\u03c3\u2081 gave 0.432 (different metric). Stocktake Jacobian value is authoritative. E14: natural-image R_ex0=0.764 (was 1.036 on random pixels).",
+      "R_ex0_random_pixels": 1.036
+    },
+    {
+      "model_id": "google-bert/bert-base-uncased",
+      "label": "BERT-base",
+      "n_layers": 12,
+      "arch_type": "Masked encoder",
+      "R_ex0": 0.986,
+      "hourglass": false,
+      "source": "e12_masked_encoders",
+      "sigma1_profile": [
+        2.38,
+        3.91,
+        2.46,
+        3.38,
+        3.38,
+        3.89,
+        3.54,
+        3.08,
+        3.83,
+        3.21,
+        3.04,
+        4.81
+      ],
+      "notes": "Non-HG. Flat profile, no valley. Confirms factorial prediction for masked encoders."
+    },
+    {
+      "model_id": "FacebookAI/roberta-base",
+      "label": "RoBERTa-base",
+      "n_layers": 12,
+      "arch_type": "Masked encoder",
+      "R_ex0": 1.373,
+      "hourglass": false,
+      "source": "e12_masked_encoders",
+      "sigma1_profile": [
+        3.78,
+        7.06,
+        5.21,
+        7.19,
+        8.49,
+        12.82,
+        3.84,
+        3.89,
+        4.52,
+        4.63,
+        5.64,
+        2.76
+      ],
+      "notes": "Non-HG. Inverted pattern: middle layers have highest sigma1. Confirms factorial prediction."
+    }
+  ],
+  "needs_remeasurement": {
+    "description": "Models from old census or E12 that were NOT in the stocktake. Need re-profiling with hook-based method before inclusion.",
+    "models": [],
+    "notes": "All cleared. Mamba-790m and 2.8b completed on A100 Colab 2026-03-30."
+  },
+  "b1v2_training_seeds": {
+    "description": "B1v2 1.3B model (24L, d=2048, 1312M params) trained from scratch on C4, profiled every 2K steps via hook-based JVP/VJP power iteration (PI=50, probe_dim=16). Same method as census profiling.",
+    "status": "verified",
+    "verification_note": "Profiling method confirmed identical to census standard: per_layer_token_local_jacobian_jvp_vjp, pi_iters=50, probe_dim=16",
+    "seeds": {
+      "seed42": {
+        "first_crossing": 26000,
+        "stable_onset": 32000,
+        "final_R_ex0": 0.7,
+        "final_val_loss": 5.99
+      },
+      "seed1042": {
+        "first_crossing": 32000,
+        "stable_onset": 32000,
+        "final_R_ex0": 0.667,
+        "final_val_loss": 6.058
+      },
+      "seed2042": {
+        "first_crossing": 20000,
+        "stable_onset": 34000,
+        "final_R_ex0": 0.612,
+        "final_val_loss": 5.681
+      }
+    },
+    "summary": {
+      "mean_final_R_ex0": 0.66,
+      "std_final_R_ex0": 0.044,
+      "onset_range_steps": "20K-34K",
+      "all_converge": true,
+      "contrast_8K": "Same arch at 8K steps: R_ex0 = 1.015 \u00b1 0.016 (no HG). 6\u00d7 more training reveals hourglass."
+    },
+    "result_files": [
+      "results/b1v2_seed42_trajectory.json",
+      "results/b1v2_seed1042_trajectory.json",
+      "results/b1v2_seed2042_trajectory.json"
+    ]
+  },
+  "e8_trajectories": {
+    "description": "Pythia checkpoint trajectories. E8 script uses hook-based method (PROBE_DIM=16, PI_ITERS=50, N_INPUTS=5) \u2014 same as stocktake methodology. Values should be trustworthy.",
+    "status": "in_progress",
+    "completed": {
+      "pythia-160m": {
+        "trajectory": [
+          {
+            "step": 0,
+            "R_ex0": 0.911
+          },
+          {
+            "step": 1,
+            "R_ex0": 0.911
+          },
+          {
+            "step": 8,
+            "R_ex0": 0.909
+          },
+          {
+            "step": 64,
+            "R_ex0": 0.92
+          },
+          {
+            "step": 512,
+            "R_ex0": 0.831
+          },
+          {
+            "step": 2000,
+            "R_ex0": 0.892
+          },
+          {
+            "step": 8000,
+            "R_ex0": 0.922
+          },
+          {
+            "step": 32000,
+            "R_ex0": 0.892
+          },
+          {
+            "step": 64000,
+            "R_ex0": 0.822
+          },
+          {
+            "step": 143000,
+            "R_ex0": 0.53
+          }
+        ],
+        "notes": "Final R_ex0=0.530 (HG). Pure late emergence."
+      },
+      "pythia-6.9b": {
+        "trajectory": [
+          {
+            "step": 0,
+            "R_ex0": 0.774
+          },
+          {
+            "step": 1,
+            "R_ex0": 0.774
+          },
+          {
+            "step": 8,
+            "R_ex0": 0.77
+          },
+          {
+            "step": 64,
+            "R_ex0": 0.689
+          },
+          {
+            "step": 512,
+            "R_ex0": 0.708
+          },
+          {
+            "step": 2000,
+            "R_ex0": 0.964
+          },
+          {
+            "step": 8000,
+            "R_ex0": 1.056
+          },
+          {
+            "step": 32000,
+            "R_ex0": 0.851
+          },
+          {
+            "step": 64000,
+            "R_ex0": 0.867
+          },
+          {
+            "step": 143000,
+            "R_ex0": 0.772
+          }
+        ],
+        "notes": "Starts near-HG, disruption peak at step 8K, recovers to 0.772 (HG)."
+      },
+      "pythia-410m": {
+        "trajectory": [
+          {
+            "step": 0,
+            "R_ex0": 0.895
+          },
+          {
+            "step": 1,
+            "R_ex0": 0.895
+          },
+          {
+            "step": 8,
+            "R_ex0": 0.892
+          },
+          {
+            "step": 64,
+            "R_ex0": 0.894
+          },
+          {
+            "step": 512,
+            "R_ex0": 0.832
+          },
+          {
+            "step": 2000,
+            "R_ex0": 0.848
+          },
+          {
+            "step": 8000,
+            "R_ex0": 0.981
+          },
+          {
+            "step": 32000,
+            "R_ex0": 0.987
+          },
+          {
+            "step": 64000,
+            "R_ex0": 0.937
+          },
+          {
+            "step": 143000,
+            "R_ex0": 0.851
+          }
+        ],
+        "notes": "NEVER reaches HG at any checkpoint. Consistent with stocktake (0.857) and Colab test (0.883)."
+      },
+      "pythia-1b": {
+        "trajectory": [
+          {
+            "step": 0,
+            "R_ex0": 0.873
+          },
+          {
+            "step": 1,
+            "R_ex0": 0.873
+          },
+          {
+            "step": 8,
+            "R_ex0": 0.872
+          },
+          {
+            "step": 64,
+            "R_ex0": 0.868
+          },
+          {
+            "step": 512,
+            "R_ex0": 0.721
+          },
+          {
+            "step": 2000,
+            "R_ex0": 0.965
+          },
+          {
+            "step": 8000,
+            "R_ex0": 0.903
+          },
+          {
+            "step": 32000,
+            "R_ex0": 0.892
+          },
+          {
+            "step": 64000,
+            "R_ex0": 0.817
+          },
+          {
+            "step": 143000,
+            "R_ex0": 0.777
+          }
+        ],
+        "notes": "Three-phase: flat init (0.87) \u2192 transient HG dip at step 512 (0.721) \u2192 rebound to 0.965 \u2192 gradual descent to HG (0.777). Source: e8_pythia-1b_trajectory.json, hook-based, H200."
+      }
+    },
+    "in_progress": []
+  },
+  "e13b_mamba_input_sensitivity": {
+    "description": "E13b demonstrated that Mamba sigma1 profiles are strongly input-dependent. Random tokens inflate layer 0 by 5.7x and create a fake hourglass shape. WikiText validation text gives the correct flat profile matching the stocktake.",
+    "model_tested": "state-spaces/mamba-370m-hf",
+    "results": {
+      "wikitext_R_ex0": 0.854,
+      "random_R_ex0": 0.618,
+      "delta": 0.236,
+      "wikitext_hourglass": false,
+      "random_hourglass": true
+    },
+    "svd_validation": "PI and SVD agree to <1% across all spot-checked layers for both input types. Measurement method is correct; input distribution is the variable.",
+    "implication": "All Mamba profiling must use WikiText (real text) inputs. Old E7/E12 results used random tokens and are invalid for Mamba. This does not affect transformer models where sigma1 profiles are input-invariant.",
+    "reproduced_on": [
+      "NVIDIA RTX PRO 6000 Blackwell (102GB)",
+      "Colab GPU"
+    ],
+    "result_file": "results/e13b_mamba_input_sensitivity.json"
+  },
+  "e13c_input_sensitivity_control": {
+    "description": "E13c tests whether transformers are input-invariant (as claimed in E13b). Profiles Pythia-160m and Pythia-410m with both random tokens and WikiText inputs.",
+    "run_on": "NVIDIA H100 80GB HBM3",
+    "results": {
+      "pythia-160m": {
+        "arch": "transformer",
+        "wikitext_R_ex0": 0.658,
+        "random_R_ex0": 0.59,
+        "delta": -0.068,
+        "hg_flip": false,
+        "census_R_ex0": 0.602
+      },
+      "pythia-410m": {
+        "arch": "transformer",
+        "wikitext_R_ex0": 0.911,
+        "random_R_ex0": 0.949,
+        "delta": 0.037,
+        "hg_flip": false,
+        "census_R_ex0": 0.883
+      }
+    },
+    "mamba_models": "Failed on H100 due to transformers version incompatibility with fake causal_conv1d blocking. E13b already covers Mamba-370m (delta=0.236, HG flip). Mamba sensitivity is 3-6x larger than transformer sensitivity.",
+    "finding": "Transformers show small input sensitivity (|delta| 0.04-0.07) vs Mamba (delta 0.24). No HG status flips for transformers. Direction is inconsistent (one +, one -), suggesting noise not systematic bias. Confirms E13b claim that input sensitivity is primarily a Mamba/SSM issue.",
+    "status": "complete (transformer portion)"
+  },
+  "ablation_experiments": {
+    "e10_pythia_6.9b": {
+      "description": "Block ablation on Pythia-6.9B, 32 layers. Ablation methodology is independent of profiling method \u2014 results should be valid.",
+      "result_file": "results/e10_6.9b_ablation.json",
+      "status": "valid \u2014 ablation uses perplexity, not sigma1"
+    },
+    "e10_gpt2_large": {
+      "description": "Block ablation on GPT-2 Large, 36 layers. R_ex0 for GPT-2 Large needs re-verification.",
+      "result_file": "results/e10_gpt2-large_ablation.json",
+      "status": "ablation valid, but GPT-2 Large R_ex0 needs re-measurement"
+    },
+    "e10_crossarch_ablation": {
+      "description": "Layer-skip ablation on Phi-2 and Qwen2.5-7B (both HG models). Tests whether low-sigma1 middle layers are also functionally dispensable.",
+      "method": "Skip each layer via forward hook (identity bypass), measure \u0394Ppl over 100 WikiText-2 sequences \u00d7 256 tokens",
+      "results": {
+        "phi-2": {
+          "baseline_ppl": 14.95,
+          "importance_mid_edge_ratio": 0.4163,
+          "middle_dispensable": true,
+          "sigma1_R_ex0": 0.404,
+          "delta_ppl_profile": [
+            8631.36,
+            1.37,
+            0.92,
+            1.02,
+            0.95,
+            0.68,
+            0.69,
+            0.52,
+            0.38,
+            0.34,
+            0.47,
+            0.47,
+            0.3,
+            0.27,
+            0.23,
+            0.63,
+            0.46,
+            0.25,
+            0.39,
+            0.25,
+            0.35,
+            0.4,
+            0.43,
+            0.52,
+            0.49,
+            0.81,
+            0.94,
+            1.53,
+            0.75,
+            0.67,
+            0.76,
+            3.52
+          ],
+          "result_file": "results/e10_layer_skip/microsoft_phi-2.json"
+        },
+        "qwen2.5-7b": {
+          "baseline_ppl": 9.14,
+          "importance_mid_edge_ratio": 0.1561,
+          "middle_dispensable": true,
+          "sigma1_R_ex0": 0.676,
+          "delta_ppl_profile": [
+            44695.05,
+            1.3,
+            1.48,
+            2.75,
+            5.57,
+            0.83,
+            1.49,
+            0.87,
+            0.88,
+            1.65,
+            0.67,
+            0.72,
+            0.56,
+            0.26,
+            0.38,
+            0.38,
+            0.31,
+            0.31,
+            0.39,
+            0.88,
+            0.89,
+            1.14,
+            1.62,
+            2.53,
+            1.86,
+            2.22,
+            3.32,
+            19.7
+          ],
+          "result_file": "results/e10_layer_skip/Qwen_Qwen2.5-7B.json"
+        }
+      },
+      "finding": "Both HG models show importance_mid_edge_ratio << 1.0, confirming that the sigma1 hourglass corresponds to functional redundancy \u2014 middle layers can be skipped with minimal PPL impact. Qwen2.5-7B ratio (0.156) even more extreme than Phi-2 (0.416).",
+      "run_on": "NVIDIA RTX PRO 6000 Blackwell (102GB)",
+      "status": "complete"
+    },
+    "e10_negative_control": {
+      "description": "Layer-skip ablation on Pythia-410M and Qwen2.5-3B (both NON-HG models). Tests whether non-HG models also show dispensable middle layers.",
+      "method": "Skip each layer via forward hook (identity bypass), measure \u0394Ppl over 100 WikiText-2 sequences \u00d7 256 tokens",
+      "results": {
+        "pythia-410m": {
+          "baseline_ppl": 22.97,
+          "importance_mid_edge_ratio": 0.3016,
+          "middle_dispensable": true,
+          "sigma1_R_ex0": 0.883,
+          "hourglass": false,
+          "delta_ppl_profile": [
+            31562.82,
+            69.94,
+            8.17,
+            14.29,
+            7.59,
+            45.68,
+            6.94,
+            4.3,
+            5.19,
+            2.69,
+            3.46,
+            4.02,
+            3.58,
+            5.92,
+            3.35,
+            3.78,
+            7.95,
+            6.6,
+            6.94,
+            5.33,
+            4.92,
+            4.45,
+            7.35,
+            13.53
+          ],
+          "result_file": "results/e10_layer_skip/EleutherAI_pythia-410m_negative_control.json"
+        },
+        "qwen2.5-3b": {
+          "baseline_ppl": 10.07,
+          "importance_mid_edge_ratio": 0.0081,
+          "middle_dispensable": true,
+          "sigma1_R_ex0": 0.863,
+          "hourglass": false,
+          "delta_ppl_profile": [
+            12266.4,
+            1826.75,
+            1.78,
+            0.99,
+            1.15,
+            1.25,
+            1.04,
+            0.96,
+            1.06,
+            0.78,
+            0.93,
+            0.7,
+            1.64,
+            0.92,
+            0.97,
+            0.6,
+            0.58,
+            0.27,
+            0.54,
+            0.51,
+            0.44,
+            0.53,
+            0.75,
+            0.64,
+            0.64,
+            1.1,
+            0.89,
+            2.04,
+            1.26,
+            1.35,
+            2.08,
+            4.07,
+            4.07,
+            4.51,
+            6.81,
+            13.19
+          ],
+          "result_file": "results/e10_layer_skip/Qwen_Qwen2.5-3B_negative_control.json"
+        }
+      },
+      "finding": "CRITICAL: Both NON-HG models ALSO show importance_mid_edge_ratio << 1.0. Pythia-410m ratio=0.302, Qwen2.5-3B ratio=0.008. Middle layers are dispensable even in non-HG models. This means the importance asymmetry is NOT specific to hourglass-positive models \u2014 it is a general property of deep transformers. The hourglass gain profile correlates with but does not exclusively predict layer dispensability.",
+      "run_on": "NVIDIA A100-SXM4-40GB (Colab)",
+      "status": "complete"
+    }
+  },
+  "base_vs_instruct": {
+    "description": "Does instruction tuning shift R_ex0? Profile instruct variants of models already in census.",
+    "method": "Hook-based JVP+VJP sigma1 profiling, WikiText inputs, N_INPUTS=5, PROBE_DIM=8, PI_ITERS=30",
+    "run_on": "NVIDIA H100 80GB HBM3",
+    "results": {
+      "llama-3.2-1b": {
+        "base_R_ex0": 0.72,
+        "instruct_R_ex0": 0.711,
+        "delta": -0.009,
+        "base_hg": true,
+        "instruct_hg": true,
+        "flip": false
+      },
+      "qwen2.5-3b": {
+        "base_R_ex0": 0.863,
+        "instruct_R_ex0": 0.873,
+        "delta": 0.01,
+        "base_hg": false,
+        "instruct_hg": false,
+        "flip": false
+      },
+      "qwen2.5-7b": {
+        "base_R_ex0": 0.676,
+        "instruct_R_ex0": 0.683,
+        "delta": 0.007,
+        "base_hg": true,
+        "instruct_hg": true,
+        "flip": false
+      },
+      "mistral-7b": {
+        "base_R_ex0": 0.91,
+        "instruct_R_ex0": 1.004,
+        "delta": 0.094,
+        "base_hg": false,
+        "instruct_hg": false,
+        "flip": false,
+        "source": "prior census data"
+      }
+    },
+    "finding": "Instruction tuning has negligible effect on R_ex0. Deltas range from -0.009 to +0.094. No HG status flips in any of the 4 pairs tested. The hourglass is a property of pretraining, not instruction tuning.",
+    "status": "complete"
+  },
+  "e10_negative_controls": {
+    "description": "Layer-skip ablation on non-HG models. Mid/edge importance ratio should be low if middle layers are dispensable.",
+    "date": "2026-03-31",
+    "device": "NVIDIA A100-SXM4-40GB",
+    "results": {
+      "Pythia-410M": {
+        "baseline_ppl": 22.97,
+        "layer_skip_ppl": [
+          31585.79,
+          92.91,
+          31.14,
+          37.26,
+          30.56,
+          68.65,
+          29.91,
+          27.27,
+          28.16,
+          25.66,
+          26.43,
+          26.99,
+          26.55,
+          28.89,
+          26.32,
+          26.75,
+          30.92,
+          29.57,
+          29.9,
+          28.29,
+          27.88,
+          27.42,
+          30.31,
+          36.5
+        ],
+        "layer_skip_delta": [
+          31562.82,
+          69.94,
+          8.17,
+          14.29,
+          7.59,
+          45.68,
+          6.94,
+          4.3,
+          5.19,
+          2.69,
+          3.46,
+          4.02,
+          3.58,
+          5.92,
+          3.35,
+          3.78,
+          7.95,
+          6.6,
+          6.94,
+          5.33,
+          4.92,
+          4.45,
+          7.35,
+          13.53
+        ],
+        "importance_mid_edge_ratio": 0.3016,
+        "middle_dispensable": true,
+        "census_R_ex0": 0.883,
+        "census_HG": false,
+        "n_seqs": 100,
+        "seq_len": 256,
+        "eval_data": "WikiText-2",
+        "runtime_s": 83
+      },
+      "Qwen2.5-3B": {
+        "baseline_ppl": 10.07,
+        "layer_skip_ppl": [
+          12276.47,
+          1836.82,
+          11.86,
+          11.06,
+          11.22,
+          11.32,
+          11.11,
+          11.03,
+          11.14,
+          10.86,
+          11.0,
+          10.77,
+          11.72,
+          11.0,
+          11.04,
+          10.68,
+          10.65,
+          10.34,
+          10.61,
+          10.58,
+          10.52,
+          10.61,
+          10.82,
+          10.72,
+          10.71,
+          11.18,
+          10.97,
+          12.12,
+          11.34,
+          11.42,
+          12.15,
+          14.15,
+          14.15,
+          14.58,
+          16.89,
+          23.27
+        ],
+        "layer_skip_delta": [
+          12266.4,
+          1826.75,
+          1.78,
+          0.99,
+          1.15,
+          1.25,
+          1.04,
+          0.96,
+          1.06,
+          0.78,
+          0.93,
+          0.7,
+          1.64,
+          0.92,
+          0.97,
+          0.6,
+          0.58,
+          0.27,
+          0.54,
+          0.51,
+          0.44,
+          0.53,
+          0.75,
+          0.64,
+          0.64,
+          1.1,
+          0.89,
+          2.04,
+          1.26,
+          1.35,
+          2.08,
+          4.07,
+          4.07,
+          4.51,
+          6.81,
+          13.19
+        ],
+        "importance_mid_edge_ratio": 0.0081,
+        "middle_dispensable": true,
+        "census_R_ex0": 0.863,
+        "census_HG": false,
+        "n_seqs": 100,
+        "seq_len": 256,
+        "eval_data": "WikiText-2",
+        "runtime_s": 461
+      }
+    }
+  },
+  "e10_pythia_layerskip_sweep": {
+    "description": "Layer-skip sweep across Pythia scale using mid/edge importance ratio",
+    "date": "2026-03-31",
+    "device": "NVIDIA A100-SXM4-40GB",
+    "eval": "100 seqs \u00d7 256 tokens, WikiText-2",
+    "metric": "mid/edge importance ratio (\u0394PPL)",
+    "results": {
+      "Pythia-70M": {
+        "n_layers": 6,
+        "baseline_ppl": 84.93,
+        "layer_skip_delta": [
+          35911.54,
+          413.33,
+          642.67,
+          379.33,
+          414.72,
+          797283.14
+        ],
+        "mid_edge_ratio": 0.001,
+        "edge_mean_delta": 398848.24,
+        "mid_mean_delta": 478.91,
+        "census_R_ex0": 0.318,
+        "census_HG": true
+      },
+      "Pythia-160M": {
+        "n_layers": 12,
+        "baseline_ppl": 48.35,
+        "layer_skip_delta": [
+          82054.25,
+          65.12,
+          92.88,
+          124.42,
+          33.62,
+          44.87,
+          21.44,
+          25.28,
+          32.93,
+          31.39,
+          96.75,
+          31934.09
+        ],
+        "mid_edge_ratio": 0.006,
+        "edge_mean_delta": 5390.77,
+        "mid_mean_delta": 31.63,
+        "census_R_ex0": 0.602,
+        "census_HG": true
+      },
+      "Pythia-410M": {
+        "n_layers": 24,
+        "baseline_ppl": 28.92,
+        "layer_skip_delta": [
+          30945.34,
+          28.97,
+          9.19,
+          15.41,
+          9.44,
+          40.14,
+          9.21,
+          5.65,
+          6.71,
+          3.65,
+          4.26,
+          5.15,
+          4.01,
+          7.14,
+          4.1,
+          4.49,
+          9.48,
+          8.82,
+          7.73,
+          6.49,
+          5.36,
+          5.33,
+          9.15,
+          17.4
+        ],
+        "mid_edge_ratio": 0.427,
+        "edge_mean_delta": 12.73,
+        "mid_mean_delta": 5.44,
+        "census_R_ex0": 0.883,
+        "census_HG": false
+      },
+      "Pythia-1.4B": {
+        "n_layers": 24,
+        "baseline_ppl": 20.61,
+        "layer_skip_delta": [
+          67481.93,
+          35.65,
+          6.46,
+          8.76,
+          5.83,
+          4.09,
+          3.96,
+          3.7,
+          3.26,
+          2.48,
+          3.17,
+          3.3,
+          3.76,
+          2.87,
+          3.29,
+          4.09,
+          3.54,
+          2.64,
+          3.04,
+          3.51,
+          2.76,
+          2.85,
+          3.29,
+          18.78
+        ],
+        "mid_edge_ratio": 0.439,
+        "edge_mean_delta": 7.52,
+        "mid_mean_delta": 3.31,
+        "census_R_ex0": 0.776,
+        "census_HG": true
+      },
+      "Pythia-2.8B": {
+        "n_layers": 32,
+        "baseline_ppl": 17.59,
+        "layer_skip_delta": [
+          31944.54,
+          26.52,
+          5.22,
+          3.78,
+          3.47,
+          4.06,
+          2.28,
+          1.64,
+          2.25,
+          1.28,
+          1.8,
+          1.52,
+          1.17,
+          2.58,
+          1.31,
+          1.35,
+          1.08,
+          2.13,
+          1.67,
+          2.57,
+          5.0,
+          7.06,
+          8.48,
+          6.78,
+          2.9,
+          1.94,
+          1.87,
+          1.67,
+          1.67,
+          1.58,
+          3.05,
+          7.65
+        ],
+        "mid_edge_ratio": 0.555,
+        "edge_mean_delta": 4.49,
+        "mid_mean_delta": 2.49,
+        "census_R_ex0": 0.837,
+        "census_HG": false
+      },
+      "Pythia-6.9B": {
+        "n_layers": 32,
+        "baseline_ppl": 15.65,
+        "layer_skip_delta": [
+          34190.72,
+          8.84,
+          2.96,
+          8.15,
+          5.32,
+          4.17,
+          2.38,
+          1.8,
+          1.39,
+          2.26,
+          2.07,
+          1.5,
+          1.61,
+          2.69,
+          2.35,
+          3.45,
+          2.17,
+          1.8,
+          1.1,
+          1.28,
+          1.31,
+          0.93,
+          0.99,
+          0.93,
+          1.08,
+          1.3,
+          1.25,
+          1.37,
+          1.14,
+          1.07,
+          2.18,
+          14.56
+        ],
+        "mid_edge_ratio": 0.563,
+        "edge_mean_delta": 3.26,
+        "mid_mean_delta": 1.84,
+        "census_R_ex0": 0.724,
+        "census_HG": true
+      },
+      "Pythia-12B": {
+        "n_layers": 36,
+        "baseline_ppl": null,
+        "layer_skip_delta": null,
+        "mid_edge_ratio": 0.648,
+        "edge_mean_delta": 2.52,
+        "mid_mean_delta": 1.63,
+        "census_R_ex0": 0.871,
+        "census_HG": false
+      }
+    },
+    "status": "complete \u2014 7/7 models",
+    "summary": {
+      "hg_positive_mean_ratio": 0.252,
+      "hg_positive_std": 0.253,
+      "hg_positive_n": 4,
+      "hg_negative_mean_ratio": 0.544,
+      "hg_negative_std": 0.091,
+      "hg_negative_n": 3,
+      "hg_pos_range": [
+        0.001,
+        0.563
+      ],
+      "hg_neg_range": [
+        0.427,
+        0.648
+      ],
+      "conclusion": "Overlapping ranges \u2014 mid/edge importance ratio does not cleanly separate HG from non-HG within the Pythia family"
+    }
+  },
+  "e10_layerskip_corrected": {
+    "description": "Layer-skip \u0394PPL with interior-only R_ex0 partition (excluding layer 0 and final layer from edge calculation)",
+    "date": "2026-03-31",
+    "method": "R_ex0-style thirds partition on \u0394PPL profile of layers 1..L-2 only. Layer 0 and final layer excluded because both have catastrophic \u0394PPL in all models regardless of HG status.",
+    "results": {
+      "Pythia-70M": {
+        "hg": true,
+        "interior_ratio": 1.234,
+        "mid_mean": 511.0,
+        "edge_mean": 414.02,
+        "n_interior": 4
+      },
+      "Pythia-160M": {
+        "hg": true,
+        "interior_ratio": 0.423,
+        "mid_mean": 31.3,
+        "edge_mean": 73.92,
+        "n_interior": 10
+      },
+      "Pythia-1.4B": {
+        "hg": true,
+        "interior_ratio": 0.509,
+        "mid_mean": 3.28,
+        "edge_mean": 6.43,
+        "n_interior": 22
+      },
+      "Pythia-6.9B": {
+        "hg": true,
+        "interior_ratio": 0.747,
+        "mid_mean": 1.93,
+        "edge_mean": 2.58,
+        "n_interior": 30
+      },
+      "Pythia-410M": {
+        "hg": false,
+        "interior_ratio": 0.406,
+        "mid_mean": 4.94,
+        "edge_mean": 12.17,
+        "n_interior": 22
+      },
+      "Pythia-2.8B": {
+        "hg": false,
+        "interior_ratio": 0.456,
+        "mid_mean": 2.04,
+        "edge_mean": 4.46,
+        "n_interior": 30
+      },
+      "Qwen2.5-3B": {
+        "hg": false,
+        "interior_ratio": 0.008,
+        "mid_mean": 0.7,
+        "edge_mean": 84.83,
+        "n_interior": 34
+      }
+    },
+    "separation": {
+      "hg_mean_ratio": 0.728,
+      "hg_std": 0.364,
+      "nhg_mean_ratio": 0.29,
+      "nhg_std": 0.245,
+      "cohens_d": 1.362,
+      "direction": "HG models have higher interior mid/edge ratio (more uniform interior importance)",
+      "interpretation": "In HG models, \u03c3\u2081 trough corresponds to more uniformly important interior layers. In non-HG models, interior importance is concentrated at near-edge layers with genuinely dispensable middles."
+    }
+  },
+  "v1_shape_stats": {
+    "description": "Partition-free shape statistics on 32 models (14 HG, 18 non-HG)",
+    "date": "2026-03-31",
+    "device": "NVIDIA A100-SXM4-40GB",
+    "n_models": 32,
+    "n_hg": 14,
+    "n_nhg": 18,
+    "gated_repos_failed": [
+      "Gemma-2-2B",
+      "Llama-3.2-1B",
+      "Llama-3.2-3B"
+    ],
+    "newly_profiled": [
+      "ConvNeXt-Tiny",
+      "DINOv2-base",
+      "GPT-2",
+      "GPT-2 Medium",
+      "Pythia-12B",
+      "ResNet-18",
+      "ResNet-50",
+      "VGG-16",
+      "Whisper-small"
+    ],
+    "separation": {
+      "CV": {
+        "cohens_d": 1.643,
+        "auc": 0.877,
+        "accuracy": 0.812
+      },
+      "Skewness": {
+        "cohens_d": 0.738,
+        "auc": 0.663,
+        "accuracy": 0.688
+      },
+      "Kurtosis": {
+        "cohens_d": 0.534,
+        "auc": 0.611,
+        "accuracy": 0.688
+      },
+      "Gini": {
+        "cohens_d": 1.446,
+        "auc": 0.859,
+        "accuracy": 0.812
+      },
+      "Range_Ratio": {
+        "cohens_d": 0.684,
+        "auc": 0.81,
+        "accuracy": 0.781
+      },
+      "Dip_pvalue": {
+        "cohens_d": -0.443,
+        "auc": 0.391,
+        "accuracy": 0.562
+      }
+    },
+    "summary": "3/6 statistics achieve \u226575% classification accuracy. CV (d=1.64) and Gini (d=1.45) are strongest discriminators.",
+    "discrepancies": [
+      {
+        "label": "DINOv2-base",
+        "old_R_ex0": 1.036,
+        "old_HG": false,
+        "new_R_ex0": 0.432,
+        "new_HG": true,
+        "note": "Classification changed under fresh activation-based profiling"
+      },
+      {
+        "label": "Whisper-small",
+        "old_R_ex0": 0.742,
+        "old_HG": true,
+        "new_R_ex0": 0.816,
+        "new_HG": false,
+        "note": "Classification changed under fresh activation-based profiling"
+      }
+    ],
+    "discrepancy_resolution": {
+      "DINOv2-base": "Colab used activation-space \u03c3\u2081 (R_ex0=0.432). Stocktake used Jacobian \u03c3\u2081 (R_ex0=1.036). Stocktake authoritative. DINOv2 remains non-HG.",
+      "Whisper-small": "Colab activation \u03c3\u2081 gave 0.816 (non-HG). Stocktake Jacobian \u03c3\u2081 gave 0.742 (HG). Stocktake authoritative. Whisper remains HG.",
+      "note": "Shape stats separation results valid only for 23 models with embedded Jacobian profiles. 9 newly profiled models used activation \u03c3\u2081 \u2014 different metric, results not directly comparable."
+    }
+  },
+  "b1_weight_decay": {
+    "description": "Weight decay regularisation experiment: 5 WD values \u00d7 3 seeds = 15 runs. 12-layer transformer, AR training, 10K steps, random data.",
+    "date": "2026-03-31",
+    "device": "cuda",
+    "data_note": "Random data (datasets not installed). Same setup as factorial.",
+    "status": "partial \u2014 12/15 complete, wd=0.5 still running",
+    "results": {
+      "wd=0.0": {
+        "seed42": {
+          "R_ex0": 0.866,
+          "HG": false,
+          "val_loss": 0.014
+        },
+        "seed137": {
+          "R_ex0": 0.857,
+          "HG": false,
+          "val_loss": 0.015
+        },
+        "seed256": {
+          "R_ex0": 0.859,
+          "HG": false,
+          "val_loss": 0.019
+        },
+        "mean_R_ex0": 0.861
+      },
+      "wd=0.01": {
+        "seed42": {
+          "R_ex0": 0.893,
+          "HG": false,
+          "val_loss": 0.014
+        },
+        "seed137": {
+          "R_ex0": 0.873,
+          "HG": false,
+          "val_loss": 0.022
+        },
+        "seed256": {
+          "R_ex0": 0.89,
+          "HG": false,
+          "val_loss": 0.303
+        },
+        "mean_R_ex0": 0.885
+      },
+      "wd=0.05": {
+        "seed42": {
+          "R_ex0": 0.877,
+          "HG": false,
+          "val_loss": 0.016
+        },
+        "seed137": {
+          "R_ex0": 0.864,
+          "HG": false,
+          "val_loss": 0.021
+        },
+        "seed256": {
+          "R_ex0": 0.84,
+          "HG": false,
+          "val_loss": 0.048
+        },
+        "mean_R_ex0": 0.86
+      },
+      "wd=0.1": {
+        "seed42": {
+          "R_ex0": 0.919,
+          "HG": false,
+          "val_loss": 0.36
+        },
+        "seed137": {
+          "R_ex0": 0.893,
+          "HG": false,
+          "val_loss": 0.022
+        },
+        "seed256": {
+          "R_ex0": 0.978,
+          "HG": false,
+          "val_loss": 0.02
+        },
+        "mean_R_ex0": 0.93
+      }
+    }
+  },
+  "b1_width_depth_grid": {
+    "description": "Width \u00d7 Depth onset-time grid: 3 depths \u00d7 3 widths \u00d7 2 seeds = 18 runs. 20K steps each. Profiled at 500, 1K, 2K, 4K, 6K, 8K, 10K, 12K, 16K, 20K steps.",
+    "date": "2026-03-31",
+    "device": "cuda",
+    "depths": [
+      6,
+      12,
+      24
+    ],
+    "widths": [
+      256,
+      512,
+      1024
+    ],
+    "seeds": [
+      42,
+      137
+    ],
+    "total_runs": 18,
+    "status": "18/18 complete",
+    "results": {
+      "d6_w256_s42": {
+        "depth": 6,
+        "width": 256,
+        "seed": 42,
+        "params_M": 30.5,
+        "final_r_ex0": 1.2544,
+        "final_hg": false,
+        "crossing_step": null,
+        "trajectory": {
+          "500": 1.2069,
+          "1000": 1.2951,
+          "2000": 1.3119,
+          "4000": 1.4148,
+          "6000": 1.505,
+          "8000": 1.3196,
+          "10000": 1.4553,
+          "12000": 1.4187,
+          "16000": 1.4158,
+          "20000": 1.2544
+        }
+      },
+      "d6_w256_s137": {
+        "depth": 6,
+        "width": 256,
+        "seed": 137,
+        "params_M": 30.5,
+        "final_r_ex0": 1.3035,
+        "final_hg": false,
+        "crossing_step": null,
+        "trajectory": {
+          "500": 1.3262,
+          "1000": 1.279,
+          "2000": 1.4091,
+          "4000": 1.453,
+          "6000": 1.1997,
+          "8000": 1.2174,
+          "10000": 1.3666,
+          "12000": 1.2231,
+          "16000": 1.3633,
+          "20000": 1.3035
+        }
+      },
+      "d6_w512_s42": {
+        "depth": 6,
+        "width": 512,
+        "seed": 42,
+        "params_M": 70.4,
+        "final_r_ex0": 1.1647,
+        "final_hg": false,
+        "crossing_step": null,
+        "trajectory": {
+          "500": 1.2045,
+          "1000": 1.2658,
+          "2000": 1.1596,
+          "4000": 1.1183,
+          "6000": 1.195,
+          "8000": 1.0159,
+          "10000": 1.0379,
+          "12000": 0.9937,
+          "16000": 0.9883,
+          "20000": 1.1647
+        }
+      },
+      "d6_w512_s137": {
+        "depth": 6,
+        "width": 512,
+        "seed": 137,
+        "params_M": 70.4,
+        "final_r_ex0": 1.1449,
+        "final_hg": false,
+        "crossing_step": null,
+        "trajectory": {
+          "500": 0.9959,
+          "1000": 1.1398,
+          "2000": 1.2794,
+          "4000": 1.251,
+          "6000": 1.2731,
+          "8000": 1.0964,
+          "10000": 1.1087,
+          "12000": 1.1996,
+          "16000": 1.0745,
+          "20000": 1.1449
+        }
+      },
+      "d6_w1024_s42": {
+        "depth": 6,
+        "width": 1024,
+        "seed": 42,
+        "params_M": 178.6,
+        "final_r_ex0": 0.8245,
+        "final_hg": false,
+        "crossing_step": 1000,
+        "trajectory": {
+          "500": 0.8803,
+          "1000": 0.7145,
+          "2000": 0.7498,
+          "4000": 0.7454,
+          "6000": 0.6854,
+          "8000": 0.7501,
+          "10000": 0.8665,
+          "12000": 0.7684,
+          "16000": 0.8193,
+          "20000": 0.8245
+        }
+      },
+      "d6_w1024_s137": {
+        "depth": 6,
+        "width": 1024,
+        "seed": 137,
+        "params_M": 178.6,
+        "final_r_ex0": 0.9972,
+        "final_hg": false,
+        "crossing_step": null,
+        "trajectory": {
+          "500": 1.049,
+          "1000": 0.9943,
+          "2000": 0.8651,
+          "4000": 0.8906,
+          "6000": 1.0049,
+          "8000": 1.1716,
+          "10000": 0.9592,
+          "12000": 0.9553,
+          "16000": 1.0719,
+          "20000": 0.9972
+        }
+      },
+      "d12_w256_s42": {
+        "depth": 12,
+        "width": 256,
+        "seed": 42,
+        "params_M": 35.2,
+        "final_r_ex0": 1.5498,
+        "final_hg": false,
+        "crossing_step": null,
+        "trajectory": {
+          "500": 1.1163,
+          "1000": 1.1855,
+          "2000": 1.2928,
+          "4000": 1.6116,
+          "6000": 1.5269,
+          "8000": 1.5055,
+          "10000": 1.4382,
+          "12000": 1.4216,
+          "16000": 1.4235,
+          "20000": 1.5498
+        }
+      },
+      "d12_w256_s137": {
+        "depth": 12,
+        "width": 256,
+        "seed": 137,
+        "params_M": 35.2,
+        "final_r_ex0": 1.3177,
+        "final_hg": false,
+        "crossing_step": null,
+        "trajectory": {
+          "500": 1.0502,
+          "1000": 1.1408,
+          "2000": 1.3968,
+          "4000": 1.3662,
+          "6000": 1.3594,
+          "8000": 1.3752,
+          "10000": 1.4001,
+          "12000": 1.3257,
+          "16000": 1.4416,
+          "20000": 1.3177
+        }
+      },
+      "d12_w512_s42": {
+        "depth": 12,
+        "width": 512,
+        "seed": 42,
+        "params_M": 89.4,
+        "final_r_ex0": 1.0094,
+        "final_hg": false,
+        "crossing_step": null,
+        "trajectory": {
+          "500": 0.9595,
+          "1000": 0.9091,
+          "2000": 0.9419,
+          "4000": 0.9907,
+          "6000": 0.9718,
+          "8000": 1.0101,
+          "10000": 1.0067,
+          "12000": 0.9685,
+          "16000": 1.0086,
+          "20000": 1.0094
+        }
+      },
+      "d12_w512_s137": {
+        "depth": 12,
+        "width": 512,
+        "seed": 137,
+        "params_M": 89.4,
+        "final_r_ex0": 1.1158,
+        "final_hg": false,
+        "crossing_step": null,
+        "trajectory": {
+          "500": 0.9678,
+          "1000": 0.9961,
+          "2000": 1.0602,
+          "4000": 1.0662,
+          "6000": 1.0931,
+          "8000": 1.1954,
+          "10000": 1.0837,
+          "12000": 1.0511,
+          "16000": 0.9525,
+          "20000": 1.1158
+        }
+      },
+      "d12_w1024_s42": {
+        "depth": 12,
+        "width": 1024,
+        "seed": 42,
+        "params_M": 254.2,
+        "final_r_ex0": 0.584,
+        "final_hg": true,
+        "crossing_step": 500,
+        "trajectory": {
+          "500": 0.5783,
+          "1000": 0.4536,
+          "2000": 0.3819,
+          "4000": 0.3803,
+          "6000": 0.393,
+          "8000": 0.4214,
+          "10000": 0.5599,
+          "12000": 0.4751,
+          "16000": 0.5476,
+          "20000": 0.584
+        }
+      },
+      "d12_w1024_s137": {
+        "depth": 12,
+        "width": 1024,
+        "seed": 137,
+        "params_M": 254.2,
+        "final_r_ex0": 0.5748,
+        "final_hg": true,
+        "crossing_step": 500,
+        "trajectory": {
+          "500": 0.5985,
+          "1000": 0.4371,
+          "2000": 0.4363,
+          "4000": 0.4506,
+          "6000": 0.4509,
+          "8000": 0.3753,
+          "10000": 0.4812,
+          "12000": 0.4518,
+          "16000": 0.6015,
+          "20000": 0.5748
+        }
+      },
+      "d24_w256_s42": {
+        "depth": 24,
+        "width": 256,
+        "seed": 42,
+        "params_M": 44.7,
+        "final_r_ex0": 0.9402,
+        "final_hg": false,
+        "crossing_step": null,
+        "trajectory": {
+          "500": 0.9749,
+          "1000": 0.9739,
+          "2000": 0.9501,
+          "4000": 0.9078,
+          "6000": 0.9411,
+          "8000": 0.9391,
+          "10000": 0.9759,
+          "12000": 0.9578,
+          "16000": 0.9852,
+          "20000": 0.9402
+        }
+      },
+      "d24_w256_s137": {
+        "depth": 24,
+        "width": 256,
+        "seed": 137,
+        "params_M": 44.7,
+        "final_r_ex0": 0.8907,
+        "final_hg": false,
+        "crossing_step": null,
+        "trajectory": {
+          "500": 0.9471,
+          "1000": 0.9388,
+          "2000": 0.931,
+          "4000": 0.8907,
+          "6000": 0.9099,
+          "8000": 0.9147,
+          "10000": 0.8848,
+          "12000": 0.8847,
+          "16000": 0.8436,
+          "20000": 0.8907
+        }
+      },
+      "d24_w512_s42": {
+        "depth": 24,
+        "width": 512,
+        "seed": 42,
+        "params_M": 127.2,
+        "final_r_ex0": 0.8077,
+        "final_hg": false,
+        "crossing_step": 2000,
+        "trajectory": {
+          "500": 0.819,
+          "1000": 0.8255,
+          "2000": 0.7574,
+          "4000": 0.7109,
+          "6000": 0.7127,
+          "8000": 0.7596,
+          "10000": 0.7311,
+          "12000": 0.7592,
+          "16000": 0.8103,
+          "20000": 0.8077
+        }
+      },
+      "d24_w512_s137": {
+        "depth": 24,
+        "width": 512,
+        "seed": 137,
+        "params_M": 127.2,
+        "final_r_ex0": 0.8215,
+        "final_hg": false,
+        "crossing_step": 1000,
+        "trajectory": {
+          "500": 0.8298,
+          "1000": 0.779,
+          "2000": 0.7175,
+          "4000": 0.6985,
+          "6000": 0.747,
+          "8000": 0.7685,
+          "10000": 0.7963,
+          "12000": 0.8025,
+          "16000": 0.7664,
+          "20000": 0.8215
+        }
+      },
+      "d24_w1024_s42": {
+        "depth": 24,
+        "width": 1024,
+        "seed": 42,
+        "params_M": 405.4,
+        "final_r_ex0": 0.4214,
+        "final_hg": true,
+        "crossing_step": 500,
+        "trajectory": {
+          "500": 0.6424,
+          "1000": 0.5909,
+          "2000": 0.4897,
+          "4000": 0.4566,
+          "6000": 0.5705,
+          "8000": 0.218,
+          "10000": 0.4234,
+          "12000": 0.5833,
+          "16000": 0.544,
+          "20000": 0.4214
+        },
+        "notes": "DIVERGING: loss rose from 5.0 at 6K to 6.2 at 20K. Stable HG but training unstable at 24L x 1024d."
+      },
+      "d24_w1024_s137": {
+        "depth": 24,
+        "width": 1024,
+        "seed": 137,
+        "params_M": 405.4,
+        "final_r_ex0": 0.4711,
+        "final_hg": true,
+        "crossing_step": 500,
+        "trajectory": {
+          "500": 0.628,
+          "1000": 0.5543,
+          "2000": 0.4085,
+          "4000": 0.3793,
+          "6000": 0.4454,
+          "8000": 0.3883,
+          "10000": 0.3676,
+          "12000": 0.43,
+          "16000": 0.4833,
+          "20000": 0.4711
+        },
+        "notes": "DIVERGING: loss rose from 5.5 at 4K to 6.0 at 20K. Stable HG but training unstable at 24L x 1024d."
+      }
+    },
+    "final_observations": "18/18 complete. Width is the primary gate: only w=1024 produces stable HG (d12 and d24 both 2/2). w=256 never HG at any depth. w=512 transiently HG at d24 only (crossing at 1-2K, recovery by 16-20K). d24xw1024 both seeds strongly HG (R_ex0 0.42-0.47) but DIVERGING \u2014 loss rose from ~5.5 to ~6.0-6.2, indicating training instability at 405M with current LR/schedule. d12xw1024 is the cleanest stable-HG cell: both seeds R_ex0 ~0.58 with converged loss ~4.1. Summary table: w256 avg R_ex0 [1.28, 1.43, 0.92] for d[6,12,24]; w512 [1.15, 1.06, 0.81]; w1024 [0.91, 0.58, 0.45]."
+  },
+  "e11_qwen_layerskip": {
+    "description": "E11: Matched Qwen2.5-7B (HG+) vs Qwen2.5-3B (HG-) layer-skip importance",
+    "protocol": {
+      "n_sequences": 100,
+      "seq_len": 256,
+      "dataset": "WikiText-2",
+      "method": "forward hook copying input[0] to output, bypassing layer computation",
+      "interior_partition": "layers 1..L-2, thirds",
+      "sigma1_source": "census power-iteration profiles"
+    },
+    "results": {
+      "Qwen/Qwen2.5-7B": {
+        "hourglass": true,
+        "R_ex0": 0.676,
+        "n_layers": 28,
+        "baseline_ppl": 9.72,
+        "interior_mid_edge_ratio": 0.48,
+        "spearman_rho_all": 0.521,
+        "spearman_p_all": 0.0045,
+        "spearman_rho_interior": 0.401,
+        "spearman_p_interior": 0.0423,
+        "per_layer_delta_ppl": [
+          59103.19,
+          1.53,
+          2.1,
+          4.07,
+          6.52,
+          1.15,
+          1.76,
+          1.42,
+          1.28,
+          2.63,
+          1.18,
+          1.19,
+          0.92,
+          0.8,
+          0.87,
+          0.82,
+          0.76,
+          0.73,
+          0.89,
+          1.49,
+          1.46,
+          1.88,
+          2.43,
+          3.68,
+          2.91,
+          3.08,
+          4.59,
+          21.94
+        ]
+      },
+      "Qwen/Qwen2.5-3B": {
+        "hourglass": false,
+        "R_ex0": 0.881,
+        "n_layers": 36,
+        "baseline_ppl": 12.06,
+        "interior_mid_edge_ratio": 0.011,
+        "spearman_rho_all": -0.094,
+        "spearman_p_all": 0.5857,
+        "spearman_rho_interior": -0.275,
+        "spearman_p_interior": 0.1157,
+        "per_layer_delta_ppl": [
+          12694.81,
+          1857.68,
+          1.52,
+          1.19,
+          1.42,
+          1.42,
+          1.41,
+          1.1,
+          1.11,
+          1.01,
+          1.06,
+          0.94,
+          2.02,
+          1.13,
+          1.19,
+          0.78,
+          1.1,
+          0.46,
+          0.82,
+          0.66,
+          0.72,
+          0.67,
+          0.88,
+          1.02,
+          0.9,
+          1.53,
+          1.29,
+          2.46,
+          1.46,
+          1.65,
+          2.55,
+          4.93,
+          5.13,
+          4.94,
+          7.64,
+          16.28
+        ]
+      }
+    },
+    "comparison": {
+      "mid_edge_ratio_HG_plus": 0.48,
+      "mid_edge_ratio_HG_minus": 0.011,
+      "prediction_confirmed": true,
+      "note": "HG+ model (7B) distributes interior importance more uniformly (ratio 0.48) than HG- model (3B, ratio 0.01). Replicates Pythia pattern in a different architecture family."
+    }
+  },
+  "e14_profile_control_layerskip": {
+    "description": "E14: Profile-Control \u00d7 Layer-Skip causal test. Train C1Transformer under 4 profile conditions (natural, flat, inverted, deepened) then measure layer-skip \u0394PPL importance. Tests whether manipulating hourglass gain shape causally changes functional importance distribution.",
+    "date": "2026-03-31",
+    "architecture": "C1Transformer (pre-norm, nn.MultiheadAttention, GELU MLP, weight-tied head, learned pos_emb)",
+    "small_scale": {
+      "config": {
+        "n_layers": 12,
+        "d_model": 512,
+        "n_heads": 8,
+        "d_ff": 2048,
+        "seq_len": 128,
+        "batch_size": 16,
+        "n_steps": 10000
+      },
+      "params_M": 63,
+      "status": "12/12 complete \u2014 NULL RESULT",
+      "condition_summaries": {
+        "natural": {
+          "R_ex0_mean": 0.976,
+          "R_ex0_std": 0.018,
+          "mid_edge_mean": 0.78,
+          "mid_edge_std": 0.05
+        },
+        "flat": {
+          "R_ex0_mean": 0.991,
+          "R_ex0_std": 0.008,
+          "mid_edge_mean": 0.78,
+          "mid_edge_std": 0.04
+        },
+        "inverted": {
+          "R_ex0_mean": 1.11,
+          "R_ex0_std": 0.03,
+          "mid_edge_mean": 0.78,
+          "mid_edge_std": 0.06
+        },
+        "deepened": {
+          "R_ex0_mean": 0.87,
+          "R_ex0_std": 0.02,
+          "mid_edge_mean": 0.78,
+          "mid_edge_std": 0.05
+        }
+      },
+      "dose_response": {
+        "r_squared": 0.05,
+        "p_value": 0.47
+      },
+      "interpretation": "NULL. Natural never formed hourglass at small scale (R_ex0 ~0.98). Gain manipulation worked (R_ex0 range 0.55-1.70 across individual runs) but importance distribution was invariant \u2014 mid/edge ~0.78 in all conditions. Experiment meaningless at this scale."
+    },
+    "base_scale": {
+      "config": {
+        "n_layers": 12,
+        "d_model": 768,
+        "n_heads": 12,
+        "d_ff": 3072,
+        "seq_len": 128,
+        "batch_size": 8,
+        "n_steps": 10000
+      },
+      "params_M": 124,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition (102 GB)",
+      "status": "12/12 complete \u2014 NULL RESULT",
+      "condition_summaries": {
+        "natural": {
+          "R_ex0_mean": 0.984,
+          "R_ex0_std": 0.016,
+          "mid_edge_mean": 0.835,
+          "mid_edge_std": 0.155
+        },
+        "flat": {
+          "R_ex0_mean": 1.001,
+          "R_ex0_std": 0.003,
+          "mid_edge_mean": 0.861,
+          "mid_edge_std": 0.212
+        },
+        "inverted": {
+          "R_ex0_mean": 1.376,
+          "R_ex0_std": 0.043,
+          "mid_edge_mean": 0.833,
+          "mid_edge_std": 0.19
+        },
+        "deepened": {
+          "R_ex0_mean": 0.781,
+          "R_ex0_std": 0.034,
+          "mid_edge_mean": 0.854,
+          "mid_edge_std": 0.213
+        }
+      },
+      "dose_response": {
+        "mid_edge_vs_R_ex0": {
+          "slope": -0.042,
+          "r_squared": 0.0022,
+          "p_value": 0.885
+        },
+        "gini_vs_R_ex0": {
+          "slope": -0.0064,
+          "r_squared": 0.001,
+          "p_value": 0.921
+        },
+        "entropy_vs_R_ex0": {
+          "slope": 0.0047,
+          "r_squared": 0.0009,
+          "p_value": 0.927
+        },
+        "spearman_dose_response": {
+          "rho": 0.133,
+          "p": 0.681
+        }
+      },
+      "interpretation": "NULL. Natural did NOT form hourglass at base scale (R_ex0 ~0.98), contradicting C1 results where natural reached ~0.63. Without natural forming HG spontaneously, the experiment cannot test the causal chain. Penalty conditions worked (deepened ~0.78, inverted ~1.38) but importance distribution was invariant across all conditions. Mid/edge ratio ~0.83-0.86 everywhere. Dose-response completely flat (r\u00b2=0.002, p=0.88). E14 is a dead experiment \u2014 the C1 natural hourglass at base scale was not reproducible."
+    }
+  },
+  "e12_vision_objective_swap": {
+    "description": "E12: ViT-Small (12L, d=384, patch16, ~22M) trained on CIFAR-100 with supervised (cross-entropy) vs MAE (75% mask, reconstruct patches). 3 seeds x 2 conditions, 50 epochs. \u03c3\u2081 profiled at epochs 10, 25, 50.",
+    "date": "2026-03-31",
+    "results": {
+      "supervised": {
+        "seed_42": {
+          "R_ex0_e10": 0.989,
+          "R_ex0_e25": 0.92,
+          "R_ex0_e50": 0.865,
+          "test_acc": 0.509
+        },
+        "seed_137": {
+          "R_ex0_e10": 0.979,
+          "R_ex0_e25": 0.836,
+          "R_ex0_e50": 0.83,
+          "test_acc": 0.509
+        },
+        "seed_2042": {
+          "R_ex0_e10": 0.992,
+          "R_ex0_e25": 0.897,
+          "R_ex0_e50": 0.879,
+          "test_acc": 0.524
+        },
+        "mean_R_ex0_e50": 0.858,
+        "hourglass_count": "0/3",
+        "notes": "All non-HG but trending toward threshold. R_ex0 drops monotonically: ~0.99 at e10 \u2192 ~0.86 at e50. Directional objective pushes profile toward hourglass."
+      },
+      "mae": {
+        "seed_42": {
+          "R_ex0_e10": 0.973,
+          "R_ex0_e25": 0.987,
+          "R_ex0_e50": 0.984
+        },
+        "seed_137": {
+          "R_ex0_e10": 0.988,
+          "R_ex0_e25": 0.993,
+          "R_ex0_e50": 0.993
+        },
+        "seed_2042": {
+          "R_ex0_e10": 0.984,
+          "R_ex0_e25": 0.991,
+          "R_ex0_e50": 0.994
+        },
+        "mean_R_ex0_e50": 0.99,
+        "hourglass_count": "0/3",
+        "notes": "CRITICAL: MAE loss never decreased \u2014 stayed at ~1.003 for all 50 epochs. Model did not learn. Profile stayed flat (~0.99) because model is effectively untrained. This is NOT a valid comparison of 'trained supervised vs trained MAE' \u2014 it's 'trained vs untrained'."
+      },
+      "statistical_test": {
+        "t_statistic": -8.754,
+        "p_value": 0.0009,
+        "cohens_d": -8.75,
+        "note": "Large effect but interpretation limited by MAE training failure."
+      }
+    },
+    "interpretation": "The supervised vs MAE separation is real (p<0.001) but the MAE condition didn't train. The loss was stuck at ~1.003 across all 50 epochs \u2014 the model never learned to reconstruct patches. This means the experiment compared a trained model to an untrained model, not two different training objectives. The supervised result is still informative on its own: directional objective (classification) drives R_ex0 from ~0.99 toward ~0.86 over 50 epochs at ViT-Small scale. But the MAE comparison is invalid as designed."
+  },
+  "e12v5_dataset_sweep": {
+    "description": "E12v5 dataset sweep: ViT-Tiny (6L, d=192, 3 heads, ~2.8M params) supervised on 8 datasets + Food-101 sanity. 128x128 images, 20 epochs per dataset (50 for Food-101 sanity). Tests whether any dataset produces HG at this model scale.",
+    "date": "2026-04-01",
+    "architecture": "ViT-Tiny (6L, d=192, 3 heads, patch16, ~2.8M params)",
+    "img_size": 128,
+    "gpu": "NVIDIA A100-SXM4-80GB (sweep) + NVIDIA A100-SXM4-40GB (Food-101 sanity)",
+    "conclusion": "NULL RESULT. No dataset produced R_ex0 < 0.85. Model too small (d=192 below width threshold from B1 grid). Dataset choice irrelevant at this scale.",
+    "sweep_results": {
+      "CIFAR-10": {
+        "train_size": 50000,
+        "n_classes": 10,
+        "epochs": 20,
+        "final_R_ex0": 1.067,
+        "hourglass": false
+      },
+      "SVHN": {
+        "train_size": 73257,
+        "n_classes": 10,
+        "epochs": 20,
+        "final_R_ex0": 1.025,
+        "hourglass": false
+      },
+      "GTSRB": {
+        "train_size": 26640,
+        "n_classes": 43,
+        "epochs": 20,
+        "final_R_ex0": 0.993,
+        "hourglass": false
+      },
+      "STL-10": {
+        "train_size": 5000,
+        "n_classes": 10,
+        "epochs": 20,
+        "final_R_ex0": 1.051,
+        "hourglass": false
+      },
+      "EuroSAT": {
+        "train_size": 21600,
+        "n_classes": 10,
+        "epochs": 20,
+        "final_R_ex0": 1.028,
+        "hourglass": false
+      },
+      "Flowers-102": {
+        "train_size": 2040,
+        "n_classes": 102,
+        "epochs": 20,
+        "final_R_ex0": 0.971,
+        "hourglass": false
+      },
+      "DTD": {
+        "train_size": 3760,
+        "n_classes": 47,
+        "epochs": 20,
+        "final_R_ex0": 1.027,
+        "hourglass": false
+      },
+      "Pets": {
+        "train_size": 3680,
+        "n_classes": 37,
+        "epochs": 20,
+        "final_R_ex0": 0.987,
+        "hourglass": false
+      }
+    },
+    "food101_sanity": {
+      "dataset": "Food-101",
+      "train_size": 75750,
+      "n_classes": 101,
+      "epochs": 50,
+      "seed": 42,
+      "trajectory": {
+        "5": {
+          "R_ex0": 0.964,
+          "train_acc": 0.045,
+          "test_acc": 0.115
+        },
+        "10": {
+          "R_ex0": 0.975,
+          "train_acc": 0.071,
+          "test_acc": 0.196
+        },
+        "20": {
+          "R_ex0": 0.953,
+          "train_acc": 0.099,
+          "test_acc": 0.28
+        },
+        "30": {
+          "R_ex0": 0.954,
+          "train_acc": 0.123,
+          "test_acc": 0.34
+        },
+        "40": {
+          "R_ex0": 0.946,
+          "train_acc": 0.147,
+          "test_acc": 0.406
+        },
+        "50": {
+          "R_ex0": 0.973,
+          "train_acc": 0.158,
+          "test_acc": 0.426
+        }
+      },
+      "final_R_ex0": 0.973,
+      "hourglass": false,
+      "elapsed_sec": 8295
+    }
+  },
+  "b1_grid_followup": {
+    "description": "B1 Grid Follow-Up: expanded width/depth/seed grid, 20K steps AR on WikiText-103. Hook-based sigma1 profiling.",
+    "device": "NVIDIA H200",
+    "total_runs": 14,
+    "completed_runs": 14,
+    "runs": {
+      "run_1": {
+        "key": "d6_w768_s42",
+        "depth": 6,
+        "width": 768,
+        "params": "119.8M",
+        "seed": 42,
+        "group": "w768",
+        "final_R_ex0": 1.0684,
+        "final_HG": false,
+        "final_loss": 3.8529
+      },
+      "run_2": {
+        "key": "d6_w768_s137",
+        "depth": 6,
+        "width": 768,
+        "params": "119.8M",
+        "seed": 137,
+        "group": "w768",
+        "final_R_ex0": 0.8943,
+        "final_HG": false,
+        "final_loss": 4.3617
+      },
+      "run_3": {
+        "key": "d12_w768_s42",
+        "depth": 12,
+        "width": 768,
+        "params": "162.3M",
+        "seed": 42,
+        "group": "w768",
+        "final_R_ex0": 0.8415,
+        "final_HG": false,
+        "final_loss": 3.9836,
+        "notes": "Transient HG at steps 500-8000 (R=0.62-0.78), lost by 16K (0.89). Unstable."
+      },
+      "run_4": {
+        "key": "d12_w768_s137",
+        "depth": 12,
+        "width": 768,
+        "params": "162.3M",
+        "seed": 137,
+        "group": "w768",
+        "final_R_ex0": 0.7003,
+        "final_HG": true,
+        "final_loss": 3.9751,
+        "notes": "Stable HG throughout. R=0.59-0.78 from step 2K onwards."
+      },
+      "run_5": {
+        "key": "d24_w768_s42",
+        "depth": 24,
+        "width": 768,
+        "params": "247.4M",
+        "seed": 42,
+        "group": "w768",
+        "final_R_ex0": 0.7417,
+        "final_HG": true,
+        "final_loss": 4.0612,
+        "notes": "Mostly HG, brief excursion above threshold at step 8K (0.81). Stable HG at end."
+      },
+      "run_6": {
+        "key": "d24_w768_s137",
+        "depth": 24,
+        "width": 768,
+        "params": "247.4M",
+        "seed": 137,
+        "group": "w768",
+        "final_R_ex0": 0.6967,
+        "final_HG": true,
+        "final_loss": 4.068,
+        "notes": "Stable HG throughout. Deepest R=0.63 at step 6K."
+      },
+      "run_7": {
+        "key": "d6_w1024_s2042",
+        "depth": 6,
+        "width": 1024,
+        "params": "178.6M",
+        "seed": 2042,
+        "group": "extra_seed",
+        "final_R_ex0": 1.168,
+        "final_HG": false,
+        "final_loss": 4.279
+      },
+      "run_8": {
+        "key": "d6_w1024_s7",
+        "depth": 6,
+        "width": 1024,
+        "params": "178.6M",
+        "seed": 7,
+        "group": "extra_seed",
+        "final_R_ex0": 0.813,
+        "final_HG": false,
+        "final_loss": 4.0738,
+        "notes": "Transient HG at steps 2K-4K (R=0.66-0.73), lost by 6K."
+      },
+      "run_9": {
+        "key": "d6_w1024_s999",
+        "depth": 6,
+        "width": 1024,
+        "params": "178.6M",
+        "seed": 999,
+        "group": "extra_seed",
+        "final_R_ex0": 1.1009,
+        "final_HG": false,
+        "final_loss": 3.8354,
+        "notes": "Transient HG at steps 1K-2K (R=0.79-0.79), lost by 4K."
+      },
+      "run_10": {
+        "key": "d24_w512_s2042",
+        "depth": 24,
+        "width": 512,
+        "params": "127.2M",
+        "seed": 2042,
+        "group": "extra_seed",
+        "final_R_ex0": 0.7951,
+        "final_HG": true,
+        "final_loss": 4.4816,
+        "notes": "Borderline HG, fluctuates 0.70-0.80 throughout."
+      },
+      "run_11": {
+        "key": "d24_w512_s7",
+        "depth": 24,
+        "width": 512,
+        "params": "127.2M",
+        "seed": 7,
+        "group": "extra_seed",
+        "final_R_ex0": 0.7928,
+        "final_HG": true,
+        "final_loss": 3.778,
+        "notes": "Borderline HG, fluctuates 0.75-0.80."
+      },
+      "run_12": {
+        "key": "d24_w512_s999",
+        "depth": 24,
+        "width": 512,
+        "params": "127.2M",
+        "seed": 999,
+        "group": "extra_seed",
+        "final_R_ex0": 0.7997,
+        "final_HG": true,
+        "final_loss": 3.9872,
+        "notes": "Borderline HG, fluctuates 0.73-0.80."
+      },
+      "run_13": {
+        "key": "d24_w1024_s42_lr0.0001",
+        "depth": 24,
+        "width": 1024,
+        "params": "405.4M",
+        "seed": 42,
+        "group": "low_lr",
+        "lr": 0.0001,
+        "final_R_ex0": 0.9717,
+        "final_HG": false,
+        "final_loss": 4.1718,
+        "notes": "Low LR (0.0001 vs 0.0003). Non-HG throughout. R steady 0.93-0.97. Never approaches threshold."
+      },
+      "run_14": {
+        "key": "d24_w1024_s137_lr0.0001",
+        "depth": 24,
+        "width": 1024,
+        "params": "405.4M",
+        "seed": 137,
+        "group": "low_lr",
+        "lr": 0.0001,
+        "final_R_ex0": 0.9621,
+        "final_HG": false,
+        "final_loss": 3.826,
+        "notes": "Low LR (0.0001 vs 0.0003). Non-HG throughout. R steady 0.92-0.98. Same pattern as s42."
+      }
+    },
+    "summary": {
+      "d6_w768": "0/2 HG (R=0.89-1.07). Never HG at d=6.",
+      "d12_w768": "1/2 HG (s137 stable R=0.70, s42 transient then lost R=0.84). Seed-dependent.",
+      "d24_w768": "2/2 HG (R=0.70-0.74). Stable.",
+      "d6_w1024_extra": "0/3 HG (R=0.81-1.17). Transient dips only at d=6.",
+      "d24_w512_extra": "3/3 HG (R=0.79-0.80). All borderline but stable.",
+      "d24_w1024_low_lr": "0/2 HG (R=0.96-0.97). Low LR prevents HG even at d=24 w=1024.",
+      "key_findings": [
+        "Depth is the primary gate: d=24 is HG at w=512 (3/3), w=768 (2/2). d=6 is never stable HG at any width.",
+        "d=12 is intermediate: HG at w=768 in 1/2 seeds, was HG at w=1024 in original grid (2/2).",
+        "Width w=768 fills the gap between w=512 and w=1024 cleanly.",
+        "Low LR (0.0001) prevents HG at d=24 w=1024 \u2014 LR matters, not just scale.",
+        "Original grid claim that \"width is primary gate\" needs revision: depth is at least as important."
+      ]
+    }
+  },
+  "e_sub_sublayer_decomposition": {
+    "description": "E-SUB: Per-layer sublayer \u03c3\u2081 decomposition (attention branch vs MLP branch vs full block). Hook-based JVP/VJP power iteration.",
+    "config": "N_INPUTS=5, N_TOKENS=16, N_PROBES=4, N_ITERS=50, SEQ_LEN=128",
+    "device": "NVIDIA H200",
+    "models": {
+      "gpt2-124m": {
+        "arch": "gpt2 (pre-norm sequential)",
+        "n_layers": 12,
+        "d_model": 768,
+        "parallel_residual": false,
+        "status": "complete",
+        "summary_layers": {
+          "L0": {
+            "attn": 22.41,
+            "mlp": 27.05,
+            "full": 34.46
+          },
+          "L4": {
+            "attn": 3.96,
+            "mlp": 4.24,
+            "full": 5.01
+          },
+          "L8": {
+            "attn": 4.53,
+            "mlp": 3.22,
+            "full": 5.11
+          },
+          "L11": {
+            "attn": 9.05,
+            "mlp": 7.66,
+            "full": 9.27
+          }
+        },
+        "finding": "Both sublayers show the valley. Distributed mechanism, not MLP-only or attn-only."
+      },
+      "pythia-410m": {
+        "arch": "pythia (pre-norm parallel residual)",
+        "n_layers": 24,
+        "d_model": 1024,
+        "parallel_residual": true,
+        "status": "complete",
+        "full_table": {
+          "0": {
+            "attn": 28.93,
+            "mlp": 52.62,
+            "full": 53.21
+          },
+          "1": {
+            "attn": 3.56,
+            "mlp": 3.43,
+            "full": 4.42
+          },
+          "2": {
+            "attn": 1.56,
+            "mlp": 3.73,
+            "full": 3.86
+          },
+          "3": {
+            "attn": 2.54,
+            "mlp": 3.23,
+            "full": 3.47
+          },
+          "4": {
+            "attn": 1.64,
+            "mlp": 3.22,
+            "full": 3.36
+          },
+          "5": {
+            "attn": 2.18,
+            "mlp": 2.88,
+            "full": 2.9
+          },
+          "6": {
+            "attn": 2.92,
+            "mlp": 2.92,
+            "full": 3.66
+          },
+          "7": {
+            "attn": 4.07,
+            "mlp": 2.51,
+            "full": 4.31
+          },
+          "8": {
+            "attn": 4.34,
+            "mlp": 2.56,
+            "full": 4.63
+          },
+          "9": {
+            "attn": 2.72,
+            "mlp": 2.4,
+            "full": 3.2
+          },
+          "10": {
+            "attn": 3.18,
+            "mlp": 2.27,
+            "full": 3.47
+          },
+          "11": {
+            "attn": 4.29,
+            "mlp": 2.21,
+            "full": 4.51
+          },
+          "12": {
+            "attn": 2.56,
+            "mlp": 2.29,
+            "full": 3.02
+          },
+          "13": {
+            "attn": 2.48,
+            "mlp": 3.01,
+            "full": 3.73
+          },
+          "14": {
+            "attn": 2.13,
+            "mlp": 2.33,
+            "full": 2.91
+          },
+          "15": {
+            "attn": 2.14,
+            "mlp": 2.4,
+            "full": 2.87
+          },
+          "16": {
+            "attn": 3.52,
+            "mlp": 2.67,
+            "full": 4.52
+          },
+          "17": {
+            "attn": 2.36,
+            "mlp": 3.11,
+            "full": 3.63
+          },
+          "18": {
+            "attn": 2.22,
+            "mlp": 2.71,
+            "full": 3.43
+          },
+          "19": {
+            "attn": 2.38,
+            "mlp": 3.36,
+            "full": 4.59
+          },
+          "20": {
+            "attn": 5.72,
+            "mlp": 2.99,
+            "full": 6.63
+          },
+          "21": {
+            "attn": 3.87,
+            "mlp": 3.33,
+            "full": 5.52
+          },
+          "22": {
+            "attn": 1.8,
+            "mlp": 3.47,
+            "full": 3.78
+          },
+          "23": {
+            "attn": 1.67,
+            "mlp": 4.88,
+            "full": 5.05
+          }
+        },
+        "finding": "Both sublayers show depth-dependent structure. MLP dominates early (L0-L4), crossover at L7-L11 where attn > mlp, then MLP rises again at output. Parallel residual means both see same input \u2014 gain structure is intrinsic to each branch."
+      },
+      "bert-base": {
+        "arch": "bert (post-norm sequential)",
+        "n_layers": 12,
+        "d_model": 768,
+        "parallel_residual": false,
+        "status": "complete",
+        "full_table": {
+          "0": {
+            "attn": 2.09,
+            "mlp": 4.02,
+            "full": 2.45
+          },
+          "1": {
+            "attn": 4.99,
+            "mlp": 3.5,
+            "full": 4.36
+          },
+          "2": {
+            "attn": 2.66,
+            "mlp": 3.64,
+            "full": 2.48
+          },
+          "3": {
+            "attn": 3.56,
+            "mlp": 3.46,
+            "full": 3.27
+          },
+          "4": {
+            "attn": 4.53,
+            "mlp": 3.42,
+            "full": 3.64
+          },
+          "5": {
+            "attn": 4.36,
+            "mlp": 3.33,
+            "full": 3.71
+          },
+          "6": {
+            "attn": 4.2,
+            "mlp": 3.24,
+            "full": 3.51
+          },
+          "7": {
+            "attn": 3.97,
+            "mlp": 3.28,
+            "full": 3.3
+          },
+          "8": {
+            "attn": 4.03,
+            "mlp": 3.62,
+            "full": 3.74
+          },
+          "9": {
+            "attn": 3.92,
+            "mlp": 6.1,
+            "full": 3.64
+          },
+          "10": {
+            "attn": 4.36,
+            "mlp": 4.41,
+            "full": 3.86
+          },
+          "11": {
+            "attn": 3.97,
+            "mlp": 3.18,
+            "full": 3.23
+          }
+        },
+        "finding": "BERT shows flat profiles for both sublayers \u2014 no valley. Attn \u03c3\u2081 range 2.1-5.0, MLP range 3.2-6.1 (L9 spike). Full block range 2.4-4.4. No hourglass in either branch. Clean negative control."
+      }
+    },
+    "cross_model_findings": [
+      "Valley is distributed across both sublayers in AR models (GPT-2 and Pythia)",
+      "MLP dominates \u03c3\u2081 at L0 in both AR models (27/34 in GPT-2, 53/53 in Pythia)",
+      "Pythia parallel residual shows attention-MLP crossover: attn dominates mid-layers (L7-L11), MLP dominates early and late",
+      "BERT is the negative control: flat profiles in both branches, no depth-dependent structure",
+      "The hourglass is not an MLP phenomenon or an attention phenomenon \u2014 it is a property of how both learned transformations vary with depth"
+    ]
+  },
+  "e_topo_conv": {
+    "description": "ConvNeXt topology intervention: tests whether inter-stage skip connections weaken the hourglass",
+    "date": "2026-04-02",
+    "architecture": "ConvNeXt-tiny (4 stages, [3,3,9,3] blocks, dims [96,192,384,768])",
+    "dataset": "CIFAR-100",
+    "training": "200 epochs, AdamW lr=1e-3, weight_decay=0.05, cosine schedule, warmup=10 epochs, label_smoothing=0.1",
+    "profiling": "hook-based JVP/VJP, 50 PI iters, 8 probes, 5 random CIFAR inputs",
+    "conditions": {
+      "baseline": {
+        "description": "Standard ConvNeXt-tiny, no inter-stage skip connections",
+        "n_runs": 3,
+        "runs": [
+          {
+            "seed": 42,
+            "val_acc": 62.8,
+            "R_ex0": 0.5592,
+            "late_uptick": 1.571,
+            "hourglass": true,
+            "profile": [
+              1.1,
+              5.26,
+              3.07,
+              1.64,
+              1.72,
+              1.47,
+              1.38,
+              1.33,
+              1.33,
+              1.3,
+              1.16,
+              1.2,
+              1.4,
+              1.23,
+              1.14,
+              2.81,
+              1.42,
+              4.1
+            ]
+          },
+          {
+            "seed": 137,
+            "val_acc": 60.6,
+            "R_ex0": 0.6219,
+            "late_uptick": 1.4092,
+            "hourglass": true,
+            "profile": [
+              2.13,
+              2.85,
+              3.19,
+              2.5,
+              1.83,
+              1.34,
+              1.21,
+              1.35,
+              1.23,
+              1.2,
+              1.2,
+              1.43,
+              1.79,
+              1.25,
+              1.36,
+              1.65,
+              2.27,
+              2.4
+            ]
+          },
+          {
+            "seed": 2024,
+            "val_acc": 62.2,
+            "R_ex0": 0.5276,
+            "late_uptick": 1.5977,
+            "hourglass": true,
+            "profile": [
+              1.86,
+              2.04,
+              6.64,
+              1.67,
+              2.11,
+              1.81,
+              1.22,
+              1.2,
+              1.45,
+              1.3,
+              1.22,
+              1.2,
+              1.12,
+              1.21,
+              1.24,
+              3.48,
+              1.61,
+              3.49
+            ]
+          }
+        ],
+        "R_ex0_mean": 0.5696,
+        "R_ex0_std": 0.039,
+        "val_acc_mean": 61.9,
+        "hourglass_count": "3/3"
+      },
+      "long_skip": {
+        "description": "One residual skip from stage 0 output to stage 2 input (bypasses middle)",
+        "n_runs": 3,
+        "runs": [
+          {
+            "seed": 42,
+            "val_acc": 62.1,
+            "R_ex0": 0.5142,
+            "late_uptick": 1.7469,
+            "hourglass": true,
+            "profile": [
+              1.06,
+              4.13,
+              4.75,
+              1.65,
+              1.72,
+              1.73,
+              1.44,
+              1.26,
+              1.29,
+              1.19,
+              1.23,
+              1.27,
+              1.45,
+              1.18,
+              1.18,
+              3.27,
+              1.57,
+              4.78
+            ]
+          },
+          {
+            "seed": 137,
+            "val_acc": 60.3,
+            "R_ex0": 0.5907,
+            "late_uptick": 1.7057,
+            "hourglass": true,
+            "profile": [
+              2.6,
+              2.46,
+              2.64,
+              2.07,
+              1.93,
+              1.47,
+              1.21,
+              1.31,
+              1.32,
+              1.15,
+              1.16,
+              1.41,
+              1.53,
+              1.22,
+              1.22,
+              1.65,
+              2.7,
+              4.55
+            ]
+          },
+          {
+            "seed": 2024,
+            "val_acc": 62.2,
+            "R_ex0": 0.5306,
+            "late_uptick": 1.7361,
+            "hourglass": true,
+            "profile": [
+              1.71,
+              2.04,
+              4.96,
+              1.52,
+              2.66,
+              2.0,
+              1.29,
+              1.22,
+              1.44,
+              1.26,
+              1.25,
+              1.21,
+              1.13,
+              1.14,
+              1.3,
+              3.93,
+              1.77,
+              4.03
+            ]
+          }
+        ],
+        "R_ex0_mean": 0.5452,
+        "R_ex0_std": 0.033,
+        "val_acc_mean": 61.5,
+        "hourglass_count": "3/3"
+      },
+      "dense_skips": {
+        "description": "Dense inter-stage skips: stage 0\u21922, stage 0\u21923, stage 1\u21923 (maximum bypass)",
+        "n_runs": 3,
+        "runs": [
+          {
+            "seed": 42,
+            "val_acc": 63.1,
+            "R_ex0": 0.6366,
+            "late_uptick": 1.5369,
+            "hourglass": true,
+            "profile": [
+              3.7,
+              1.45,
+              3.36,
+              1.99,
+              2.03,
+              1.61,
+              1.5,
+              1.3,
+              1.18,
+              1.23,
+              1.17,
+              1.38,
+              1.44,
+              1.22,
+              1.21,
+              2.68,
+              1.44,
+              3.95
+            ]
+          },
+          {
+            "seed": 137,
+            "val_acc": 61.7,
+            "R_ex0": 0.6893,
+            "late_uptick": 1.4271,
+            "hourglass": true,
+            "profile": [
+              2.84,
+              1.64,
+              2.76,
+              1.86,
+              1.88,
+              1.36,
+              1.22,
+              1.44,
+              1.37,
+              1.15,
+              1.18,
+              1.35,
+              1.72,
+              1.2,
+              1.18,
+              1.79,
+              2.42,
+              2.69
+            ]
+          },
+          {
+            "seed": 2024,
+            "val_acc": 61.7,
+            "R_ex0": 0.6115,
+            "late_uptick": 1.4741,
+            "hourglass": true,
+            "profile": [
+              1.46,
+              2.14,
+              4.47,
+              1.43,
+              2.32,
+              1.73,
+              1.32,
+              1.3,
+              1.44,
+              1.37,
+              1.25,
+              1.24,
+              1.13,
+              1.17,
+              1.41,
+              2.73,
+              1.89,
+              3.36
+            ]
+          }
+        ],
+        "R_ex0_mean": 0.6458,
+        "R_ex0_std": 0.032,
+        "val_acc_mean": 62.2,
+        "hourglass_count": "3/3"
+      }
+    },
+    "summary": "All 9 runs are hourglass-positive. Dense skips weaken the hourglass (R_ex0 0.646 vs baseline 0.570) but do NOT eliminate it. The effect is modest (~0.08 R_ex0 increase). Skip connections also slightly improve accuracy (62.2% vs 61.9%). The hourglass in ConvNeXt is more resistant to bypass topology than in transformers.",
+    "interpretation": "The ConvNeXt hourglass persists even with maximum inter-stage bypass. This contrasts with the transformer topology experiment where bypass routing substantially weakened the profile. The ConvNeXt hourglass may have a different proximate cause than the transformer one, or the within-stage sequential processing (18 blocks without inter-block bypass) is sufficient to produce it regardless of inter-stage connections.",
+    "status": "stored_not_used",
+    "reason": "Inter-stage skips do not bypass the 9-block middle stage responsible for the compression. Meaningless null."
+  },
+  "e_topo_conv_v2": {
+    "description": "ConvNeXt topology v2: targets the 9-block core with mid-stage bypass, intra-stage skips, and architectural redistribution",
+    "date": "2026-04-03",
+    "architecture": "ConvNeXt-tiny variants (modified stage layouts)",
+    "dataset": "CIFAR-100",
+    "training": "200 epochs, AdamW lr=1e-3, weight_decay=0.05, cosine schedule, warmup=10 epochs, label_smoothing=0.1",
+    "profiling": "hook-based JVP/VJP, 50 PI iters, 8 probes, 5 random CIFAR inputs",
+    "conditions": {
+      "baseline": {
+        "description": "Standard ConvNeXt-tiny [3,3,9,3] \u2014 control",
+        "layout": "[3,3,9,3]",
+        "dims": "[96,192,384,768]",
+        "n_runs": 3,
+        "runs": [
+          {
+            "seed": 42,
+            "val_acc": 62.3,
+            "R_ex0": 0.5724,
+            "late_uptick": 1.4615,
+            "hourglass": true,
+            "profile": [
+              1.08,
+              5.49,
+              3.29,
+              1.65,
+              1.69,
+              1.46,
+              1.45,
+              1.31,
+              1.37,
+              1.26,
+              1.19,
+              1.22,
+              1.32,
+              1.21,
+              1.16,
+              2.78,
+              1.39,
+              3.53
+            ]
+          },
+          {
+            "seed": 137,
+            "val_acc": 60.2,
+            "R_ex0": 0.606,
+            "late_uptick": 1.5151,
+            "hourglass": true,
+            "profile": [
+              2.14,
+              3.18,
+              3.33,
+              2.21,
+              1.61,
+              1.31,
+              1.2,
+              1.42,
+              1.26,
+              1.19,
+              1.22,
+              1.43,
+              1.51,
+              1.26,
+              1.52,
+              1.73,
+              2.33,
+              3.34
+            ]
+          },
+          {
+            "seed": 2024,
+            "val_acc": 61.6,
+            "R_ex0": 0.5313,
+            "late_uptick": 1.4973,
+            "hourglass": true,
+            "profile": [
+              1.8,
+              1.97,
+              7.27,
+              1.7,
+              2.25,
+              1.79,
+              1.25,
+              1.22,
+              1.44,
+              1.33,
+              1.2,
+              1.24,
+              1.09,
+              1.23,
+              1.24,
+              3.56,
+              1.55,
+              2.81
+            ]
+          }
+        ],
+        "R_ex0_mean": 0.57,
+        "R_ex0_std": 0.031,
+        "val_acc_mean": 61.4,
+        "hourglass_count": "3/3"
+      },
+      "mid_bypass": {
+        "description": "Learnable highway gate bypassing stage 2: output = stage2(x) + gate*x, gate init 0",
+        "layout": "[3,3,9,3]",
+        "dims": "[96,192,384,768]",
+        "n_runs": 3,
+        "runs": [
+          {
+            "seed": 42,
+            "val_acc": 62.6,
+            "R_ex0": 0.5269,
+            "late_uptick": 1.5979,
+            "hourglass": true,
+            "profile": [
+              1.3,
+              5.03,
+              3.51,
+              1.96,
+              1.63,
+              1.54,
+              1.32,
+              1.37,
+              1.22,
+              1.16,
+              1.08,
+              1.12,
+              1.24,
+              1.14,
+              1.13,
+              2.48,
+              1.45,
+              4.17
+            ]
+          },
+          {
+            "seed": 137,
+            "val_acc": 61.5,
+            "R_ex0": 0.5532,
+            "late_uptick": 1.6146,
+            "hourglass": true,
+            "profile": [
+              1.82,
+              3.62,
+              3.18,
+              2.11,
+              1.91,
+              1.31,
+              1.1,
+              1.24,
+              1.21,
+              1.12,
+              1.13,
+              1.33,
+              1.41,
+              1.16,
+              1.13,
+              1.79,
+              2.47,
+              3.56
+            ]
+          },
+          {
+            "seed": 2024,
+            "val_acc": 61.9,
+            "R_ex0": 0.4997,
+            "late_uptick": 1.5979,
+            "hourglass": true,
+            "profile": [
+              1.81,
+              2.01,
+              7.19,
+              1.74,
+              2.27,
+              1.84,
+              1.16,
+              1.19,
+              1.32,
+              1.24,
+              1.2,
+              1.15,
+              1.08,
+              1.11,
+              1.1,
+              2.8,
+              1.55,
+              3.98
+            ]
+          }
+        ],
+        "R_ex0_mean": 0.527,
+        "R_ex0_std": 0.022,
+        "val_acc_mean": 62.0,
+        "hourglass_count": "3/3"
+      },
+      "intra_skips": {
+        "description": "U-Net skips within stage 2: block 0->8, 1->7, 2->6 with learnable gates init 0",
+        "layout": "[3,3,9,3]",
+        "dims": "[96,192,384,768]",
+        "n_runs": 3,
+        "runs": [
+          {
+            "seed": 42,
+            "val_acc": 63.7,
+            "R_ex0": 0.5085,
+            "late_uptick": 1.7165,
+            "hourglass": true,
+            "profile": [
+              1.27,
+              5.22,
+              3.11,
+              2.0,
+              1.96,
+              2.26,
+              1.37,
+              1.66,
+              1.18,
+              1.18,
+              1.13,
+              1.17,
+              1.08,
+              1.2,
+              1.35,
+              2.51,
+              1.4,
+              5.66
+            ]
+          },
+          {
+            "seed": 137,
+            "val_acc": 62.2,
+            "R_ex0": 0.6088,
+            "late_uptick": 1.5161,
+            "hourglass": true,
+            "profile": [
+              1.66,
+              2.65,
+              3.23,
+              2.09,
+              2.04,
+              1.32,
+              1.52,
+              1.3,
+              1.21,
+              1.18,
+              1.22,
+              1.15,
+              1.34,
+              1.15,
+              1.18,
+              1.7,
+              1.86,
+              4.26
+            ]
+          },
+          {
+            "seed": 2024,
+            "val_acc": 63.0,
+            "R_ex0": 0.5189,
+            "late_uptick": 1.798,
+            "hourglass": true,
+            "profile": [
+              1.93,
+              2.72,
+              4.66,
+              1.73,
+              1.95,
+              2.03,
+              1.42,
+              1.24,
+              1.34,
+              1.24,
+              1.15,
+              1.16,
+              1.12,
+              1.12,
+              1.38,
+              2.8,
+              1.66,
+              5.49
+            ]
+          }
+        ],
+        "R_ex0_mean": 0.545,
+        "R_ex0_std": 0.045,
+        "val_acc_mean": 62.9,
+        "hourglass_count": "3/3"
+      },
+      "flat_depth": {
+        "description": "Redistribute blocks to [3,3,3,3,3,3] across 6 stages, geometric dim progression (96->768). Eliminates the 9-block bottleneck entirely.",
+        "layout": "[3,3,3,3,3,3]",
+        "dims": "[96,144,216,324,486,768]",
+        "n_runs": 3,
+        "runs": [
+          {
+            "seed": 42,
+            "val_acc": 58.8,
+            "R_ex0": 0.3108,
+            "late_uptick": 4.4738,
+            "hourglass": true,
+            "profile": [
+              1.97,
+              3.18,
+              2.54,
+              1.92,
+              1.59,
+              1.77,
+              1.23,
+              1.14,
+              1.21,
+              1.26,
+              1.19,
+              1.69,
+              2.71,
+              1.73,
+              1.75,
+              4.83,
+              7.06,
+              16.5
+            ]
+          },
+          {
+            "seed": 137,
+            "val_acc": 58.6,
+            "R_ex0": 0.3015,
+            "late_uptick": 4.8695,
+            "hourglass": true,
+            "profile": [
+              4.15,
+              3.23,
+              2.33,
+              1.48,
+              1.32,
+              1.87,
+              1.48,
+              1.44,
+              1.5,
+              1.19,
+              1.26,
+              1.57,
+              2.45,
+              1.7,
+              1.4,
+              3.87,
+              6.02,
+              25.71
+            ]
+          },
+          {
+            "seed": 2024,
+            "val_acc": 59.6,
+            "R_ex0": 0.2776,
+            "late_uptick": 5.1063,
+            "hourglass": true,
+            "profile": [
+              3.12,
+              4.43,
+              3.54,
+              1.34,
+              1.35,
+              1.37,
+              1.2,
+              1.25,
+              1.22,
+              1.27,
+              1.39,
+              1.7,
+              2.22,
+              3.93,
+              2.12,
+              6.7,
+              4.93,
+              21.08
+            ]
+          }
+        ],
+        "R_ex0_mean": 0.297,
+        "R_ex0_std": 0.014,
+        "val_acc_mean": 59.0,
+        "hourglass_count": "3/3"
+      },
+      "split_middle": {
+        "description": "Split 9-block stage into two: [3,3,5,4,3] with dims (96,192,384,512,768). Max sequential depth drops from 9 to 5.",
+        "layout": "[3,3,5,4,3]",
+        "dims": "[96,192,384,512,768]",
+        "n_runs": 3,
+        "runs": [
+          {
+            "seed": 42,
+            "val_acc": 62.6,
+            "R_ex0": 0.4409,
+            "late_uptick": 3.1192,
+            "hourglass": true,
+            "profile": [
+              2.51,
+              1.92,
+              2.36,
+              2.28,
+              1.11,
+              1.75,
+              1.52,
+              1.6,
+              1.39,
+              1.32,
+              1.32,
+              1.92,
+              1.58,
+              2.14,
+              2.85,
+              4.01,
+              2.93,
+              14.76
+            ]
+          },
+          {
+            "seed": 137,
+            "val_acc": 62.8,
+            "R_ex0": 0.3761,
+            "late_uptick": 3.6646,
+            "hourglass": true,
+            "profile": [
+              2.92,
+              2.63,
+              2.7,
+              1.65,
+              1.75,
+              1.75,
+              1.3,
+              1.77,
+              1.52,
+              1.36,
+              1.36,
+              1.35,
+              1.85,
+              2.29,
+              2.96,
+              2.38,
+              3.59,
+              18.64
+            ]
+          },
+          {
+            "seed": 2024,
+            "val_acc": 61.6,
+            "R_ex0": 0.3743,
+            "late_uptick": 3.4822,
+            "hourglass": true,
+            "profile": [
+              1.69,
+              2.46,
+              5.41,
+              1.52,
+              1.62,
+              1.47,
+              1.83,
+              1.48,
+              1.23,
+              1.37,
+              1.28,
+              1.63,
+              1.73,
+              2.42,
+              2.18,
+              3.76,
+              2.16,
+              18.48
+            ]
+          }
+        ],
+        "R_ex0_mean": 0.397,
+        "R_ex0_std": 0.031,
+        "val_acc_mean": 62.3,
+        "hourglass_count": "3/3"
+      }
+    },
+    "summary": "All 15/15 runs hourglass-positive. Skip-based interventions (mid_bypass, intra_skips) do not weaken the hourglass \u2014 R_ex0 stays at ~0.53-0.55 vs baseline 0.57. Architectural redistribution (flat_depth, split_middle) makes the hourglass STRONGER: flat R=0.30, split R=0.40 vs baseline 0.57. flat_depth costs ~2.4% accuracy; split_middle preserves it. The late-layer \u03c3\u2081 explosion in flat/split (uptick 3-5x vs baseline 1.5x) shows that removing the deep middle stage concentrates gain amplification into the final blocks.",
+    "interpretation": "The hourglass in ConvNeXt is not caused by the 9-block bottleneck topology. Bypassing it has no effect. Eliminating it by redistributing blocks makes the hourglass more extreme, not less. The gain structure is a property of what depth-varying blocks learn to do, not an artifact of how many blocks are stacked in a single stage. This is consistent with the transformer branch decomposition result: the hourglass lives in the learned transformations."
+  },
+  "e_cross_token_matched": {
+    "experiment": "Cross-token decomposition on matched Pythia pair",
+    "script": "e_cross_token_matched.py",
+    "description": "Decomposes per-layer Jacobian into within-token (J_tt: perturb pos t, read pos t) and cross-token (J_st: perturb pos s, read pos t) components using JVP/VJP power iteration matching census protocol",
+    "protocol": {
+      "method": "JVP+VJP power iteration",
+      "PI_ITERS": 50,
+      "PI_RESTARTS": 3,
+      "N_INPUTS": 5,
+      "SEQ_LEN": 128,
+      "K_CROSS": 8,
+      "target_pos": 64,
+      "data": "wikitext-2-raw-v1 test split"
+    },
+    "design": "Matched pair: same data, tokenizer, architecture family. Only scale differs.",
+    "models": {
+      "pythia-160m": {
+        "hf_id": "EleutherAI/pythia-160m",
+        "n_layers": 12,
+        "d_model": 768,
+        "census_R_ex0": 0.602,
+        "is_hg": true,
+        "self_profile": [
+          76.065,
+          88.5847,
+          89.9143,
+          116.5438,
+          166.0905,
+          120.0277,
+          149.6184,
+          166.5368,
+          221.1383,
+          264.849,
+          199.2622,
+          220.7473
+        ],
+        "cross_profile": [
+          20.2564,
+          33.7834,
+          16.8545,
+          5.5858,
+          52.2394,
+          57.9068,
+          94.5047,
+          109.0135,
+          174.2572,
+          148.551,
+          100.7626,
+          30.6551
+        ],
+        "cross_self_ratio": [
+          0.2663,
+          0.3814,
+          0.1875,
+          0.0479,
+          0.3145,
+          0.4824,
+          0.6316,
+          0.6546,
+          0.788,
+          0.5609,
+          0.5057,
+          0.1389
+        ],
+        "R_ex0_self": 0.7989,
+        "R_ex0_cross": 1.1589,
+        "notes": "Self-token shows hourglass (R=0.80). Cross-token is flat/inverse (R=1.16). Cross-token \u03c3\u2081 is 5-65% of self-token \u2014 negligible. Hourglass is a within-token phenomenon in this model."
+      },
+      "pythia-410m": {
+        "hf_id": "EleutherAI/pythia-410m",
+        "n_layers": 24,
+        "d_model": 1024,
+        "census_R_ex0": 0.883,
+        "is_hg": false,
+        "self_profile": [
+          54.4549,
+          18.2738,
+          13.505,
+          12.2704,
+          10.1982,
+          9.2766,
+          7.8853,
+          8.1932,
+          8.3858,
+          7.5497,
+          7.1723,
+          5.8649,
+          6.9649,
+          6.3489,
+          5.766,
+          7.3032,
+          7.3174,
+          5.8855,
+          5.1758,
+          6.0619,
+          5.6577,
+          5.2543,
+          6.4756,
+          9.5076
+        ],
+        "cross_profile": [
+          2.2027,
+          2.2524,
+          1.0757,
+          0.8549,
+          0.8497,
+          0.8052,
+          0.8,
+          0.7858,
+          0.6943,
+          0.678,
+          0.6175,
+          0.6081,
+          0.5878,
+          0.5615,
+          0.6017,
+          0.5834,
+          0.5541,
+          0.5133,
+          0.497,
+          0.4972,
+          0.4743,
+          0.4671,
+          0.4757,
+          0.7207
+        ],
+        "cross_self_ratio": [
+          0.0404,
+          0.1233,
+          0.0797,
+          0.0697,
+          0.0833,
+          0.0868,
+          0.1015,
+          0.0959,
+          0.0828,
+          0.0898,
+          0.0861,
+          0.1037,
+          0.0844,
+          0.0884,
+          0.1043,
+          0.0799,
+          0.0757,
+          0.0872,
+          0.096,
+          0.082,
+          0.0838,
+          0.0889,
+          0.0734,
+          0.0758
+        ],
+        "R_ex0_self": 0.8783,
+        "R_ex0_cross": 0.8547,
+        "notes": "Non-HG control. Self-token R=0.88, cross R=0.85 \u2014 both near-flat. Cross/self ratio ~4-12% everywhere."
+      }
+    },
+    "key_finding": "In the hourglass-positive model (Pythia-160m), the hourglass appears only in the self-token (within-token) channel: self R_ex0=0.80 vs cross R_ex0=1.16. Cross-token transport is flat or inverse \u2014 no compression in middle layers. In the matched non-HG control (Pythia-410m), both channels are flat (self=0.88, cross=0.85). Cross-token \u03c3\u2081 is everywhere a small fraction of self-token \u03c3\u2081 (2-7% for 410m, 5-65% for 160m but with middle suppression). The hourglass is a within-token phenomenon.",
+    "status": "complete"
+  },
+  "e_cross_token_vit": {
+    "experiment": "Cross-token decomposition on ViT-base / DINOv2-base pair",
+    "script": "e_cross_token_vit.py",
+    "description": "Same JVP/VJP cross-token protocol as e_cross_token_matched, applied to vision transformers. Tests whether the within-token localisation of the hourglass generalises from autoregressive decoders to supervised vision transformers.",
+    "protocol": {
+      "method": "JVP+VJP power iteration",
+      "PI_ITERS": 50,
+      "PI_RESTARTS": 3,
+      "N_INPUTS": 5,
+      "K_CROSS": 8,
+      "target_pos": 99,
+      "data": "CIFAR-10 test split (resized to 224x224). ImageNet unavailable (gated)."
+    },
+    "design": "Matched architecture pair: both ViT-B/16, 12 layers, d=768. Different training objective (supervised cross-entropy vs self-distillation). Opposite hourglass status.",
+    "models": {
+      "vit-base": {
+        "hf_id": "google/vit-base-patch16-224",
+        "n_layers": 12,
+        "d_model": 768,
+        "census_R_ex0": 0.7,
+        "is_hg": true,
+        "self_profile": [
+          8.1291,
+          3.7382,
+          3.3412,
+          3.2647,
+          3.446,
+          3.9305,
+          4.3706,
+          4.1887,
+          3.6658,
+          5.0243,
+          11.6633,
+          5.0453
+        ],
+        "cross_profile": [
+          0.1324,
+          0.0829,
+          0.1252,
+          0.151,
+          0.1461,
+          0.1356,
+          0.1196,
+          0.1452,
+          0.1098,
+          0.1689,
+          0.2537,
+          0.2103
+        ],
+        "cross_self_ratio": [
+          0.0163,
+          0.0222,
+          0.0375,
+          0.0463,
+          0.0424,
+          0.0345,
+          0.0274,
+          0.0347,
+          0.0299,
+          0.0336,
+          0.0218,
+          0.0417
+        ],
+        "R_ex0_self": 0.7333,
+        "R_ex0_cross": 0.7939,
+        "notes": "Self-token shows hourglass (R=0.73, matching census). Cross-token also shows hourglass (R=0.79) but \u03c3\u2081 is 2-5% of self-token \u2014 negligible in absolute terms. Hourglass carried by self-token channel."
+      },
+      "dinov2-base": {
+        "hf_id": "facebook/dinov2-base",
+        "n_layers": 12,
+        "d_model": 768,
+        "census_R_ex0": 1.04,
+        "is_hg": false,
+        "actual_seq_len": 257,
+        "self_profile": [
+          9.3884,
+          7.1826,
+          3.9967,
+          7.9198,
+          6.6314,
+          4.3929,
+          8.5637,
+          6.2029,
+          6.9797,
+          7.7778,
+          9.3841,
+          10.5203
+        ],
+        "cross_profile": [
+          0.1167,
+          0.3573,
+          0.0821,
+          0.3737,
+          0.746,
+          0.3156,
+          0.2395,
+          0.482,
+          0.2433,
+          0.3579,
+          0.3192,
+          0.481
+        ],
+        "cross_self_ratio": [
+          0.0124,
+          0.0498,
+          0.0205,
+          0.0472,
+          0.1125,
+          0.0718,
+          0.028,
+          0.0777,
+          0.0349,
+          0.046,
+          0.034,
+          0.0457
+        ],
+        "R_ex0_self": 0.8406,
+        "R_ex0_cross": 1.2335,
+        "notes": "Non-HG control. Self-token R=0.84, cross R=1.23. Both flat/inverse. DINOv2 has 257 tokens (196 patches + CLS + register tokens). Cross/self ratio 1-11%."
+      }
+    },
+    "key_finding": "The within-token localisation of the hourglass replicates on vision transformers. ViT-base (HG+) shows self-token R_ex0=0.73 (hourglass, matching census R=0.70) with cross-token negligible (2-5% of self). DINOv2-base (non-HG) shows both channels flat (self=0.84, cross=1.23). Same qualitative pattern as the Pythia pair: hourglass lives in self-token, cross-token is uninformative.",
+    "status": "complete"
+  },
+  "e_mechanistic_vit": {
+    "experiment": "E-MECH-VIT",
+    "script": "e_mechanistic_vit.py",
+    "description": "Sublayer + branch decomposition for vision transformer pair (ViT-base vs DINOv2-base). Tests whether the branch-localisation and sublayer findings from autoregressive decoders replicate on supervised vision transformers.",
+    "protocol": {
+      "method": "JVP/VJP power iteration",
+      "PI_ITERS": 50,
+      "RESTARTS": 3,
+      "N_INPUTS": 5,
+      "N_POSITIONS": 16,
+      "inputs": "CIFAR-10 (ImageNet gated), resized to 224x224",
+      "alpha_values": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "gpu": "NVIDIA H200 NVL (150.1 GB)"
+    },
+    "results": {
+      "vit-base": {
+        "model_id": "google/vit-base-patch16-224",
+        "census_R_ex0": 0.7,
+        "hourglass": true,
+        "n_layers": 12,
+        "d_model": 768,
+        "e_sub": {
+          "attn_R_ex0": 0.784,
+          "mlp_R_ex0": 0.755,
+          "full_R_ex0": 0.81,
+          "attn_sigma1": [
+            3.44,
+            1.9,
+            1.83,
+            1.82,
+            1.83,
+            1.94,
+            1.87,
+            1.98,
+            2.28,
+            2.44,
+            2.79,
+            3.98
+          ],
+          "mlp_sigma1": [
+            5.13,
+            4.43,
+            3.52,
+            3.66,
+            4.59,
+            4.56,
+            3.94,
+            3.6,
+            4.21,
+            5.93,
+            13.02,
+            3.91
+          ],
+          "full_sigma1": [
+            8.57,
+            3.82,
+            3.39,
+            3.8,
+            4.75,
+            4.6,
+            3.75,
+            3.59,
+            3.79,
+            5.15,
+            10.87,
+            5.23
+          ],
+          "notes": "Both sublayers carry the valley. MLP has massive L10 spike (13.0) that dominates full-layer L10 (10.9). Attention is flatter but still shows hourglass (R=0.78). MLP R=0.76 slightly deeper than attn R=0.78."
+        },
+        "e_branch": {
+          "branch_R_ex0": 0.79,
+          "branch_uptick": 1.525,
+          "alpha_sweep_R_ex0": {
+            "0.00": 1.0,
+            "0.25": 0.902,
+            "0.50": 0.847,
+            "0.75": 0.822,
+            "1.00": 0.81,
+            "1.50": 0.8,
+            "2.00": 0.796
+          },
+          "notes": "Branch carries the hourglass (R=0.79). \u03b1=0 gives perfectly flat (R=1.00). Monotonic decrease toward deeper hourglass as \u03b1 increases \u2014 same pattern as Pythia-160m but weaker gradient (ViT branch R=0.79 vs Pythia branch R=0.27)."
+        },
+        "elapsed_min": 88.7
+      },
+      "dinov2-base": {
+        "model_id": "facebook/dinov2-base",
+        "census_R_ex0": 1.04,
+        "hourglass": false,
+        "n_layers": 12,
+        "d_model": 768,
+        "e_sub": {
+          "attn_R_ex0": 0.594,
+          "mlp_R_ex0": 0.83,
+          "full_R_ex0": 0.78,
+          "attn_sigma1": [
+            22.8,
+            28.37,
+            16.5,
+            35.85,
+            15.29,
+            6.12,
+            4.51,
+            3.57,
+            2.51,
+            1.78,
+            1.13,
+            0.75
+          ],
+          "mlp_sigma1": [
+            25.65,
+            14.35,
+            26.8,
+            13.38,
+            10.19,
+            7.3,
+            7.61,
+            3.88,
+            2.91,
+            1.66,
+            1.29,
+            0.67
+          ],
+          "full_sigma1": [
+            9.1,
+            6.91,
+            4.58,
+            7.82,
+            5.17,
+            4.81,
+            7.92,
+            6.17,
+            7.87,
+            7.78,
+            10.12,
+            8.93
+          ],
+          "notes": "Sublayers show extreme monotonic DECLINE (attn 22.8\u21920.75, MLP 25.6\u21920.67) but full-layer profile is flat (5-10 range). Identity shortcut completely dominates. Attn R_ex0=0.59 looks like hourglass but is actually a pure decay \u2014 no late uptick. Both sublayers sub-1.0 by L11."
+        },
+        "e_branch": {
+          "branch_R_ex0": 0.78,
+          "branch_uptick": 1.435,
+          "alpha_sweep_R_ex0": {
+            "0.00": 1.0,
+            "0.25": 0.835,
+            "0.50": 0.794,
+            "0.75": 0.784,
+            "1.00": 0.78,
+            "1.50": 0.778,
+            "2.00": 0.778
+          },
+          "notes": "CORRECTED (re-run with layer.mlp fix). Branch R=0.78 \u2014 not flat as first estimated, but the \u03b1-sweep saturates immediately: \u03b1=0.50\u21920.79, \u03b1=1.0\u21920.78, \u03b1=2.0\u21920.78. The branch already carries the full R shape; adding more branch influence doesn't deepen it. This is qualitatively different from HG+ models where \u03b1 deepening is monotonic and steep."
+        },
+        "elapsed_min": 93.5
+      }
+    },
+    "key_finding": "CORRECTED after MLP fix re-run. ViT-base (HG+): branch R=0.79, both sublayers show valley, MLP drives L10 spike (\u03c3\u2081=13.0), \u03b1-sweep monotonically deepens. DINOv2 (non-HG): sublayers show extreme monotonic decay (attn 22.8\u21920.75, MLP 25.6\u21920.67). Branch R=0.78 (revised up from 0.92 after fix). KEY DIFFERENCE: DINOv2 \u03b1-sweep saturates instantly (\u03b1=0.50\u21920.79, \u03b1=2.0\u21920.78) while ViT \u03b1-sweep keeps deepening. DINOv2's branch structure is already fully expressed at low \u03b1 \u2014 there is no latent deeper hourglass being moderated by the identity. Census R=1.04 vs mechanistic full R=0.78 discrepancy likely due to different measurement protocol (census uses full-model Jacobian, mechanistic uses per-layer).",
+    "status": "complete"
+  },
+  "e_mechanistic_hg_positive": {
+    "experiment": "E-MECH-HG",
+    "script": "e_mechanistic_hg_positive.py",
+    "description": "Sublayer + branch decomposition on HG-positive autoregressive decoders. Replicates Pythia-160m mechanistic findings at larger scale (Phi-2 2.8B) and tests non-HG control (Pythia-410m, GPT-2).",
+    "protocol": {
+      "method": "JVP/VJP power iteration",
+      "PI_ITERS": 50,
+      "RESTARTS": 3,
+      "N_INPUTS": 5,
+      "N_POSITIONS": 16,
+      "inputs": "WikiText-2, 128 tokens per input",
+      "alpha_values": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "gpu": "NVIDIA A100-SXM4-40GB (42.4 GB)"
+    },
+    "results": {
+      "phi-2": {
+        "model_id": "microsoft/phi-2",
+        "census_R_ex0": 0.4,
+        "hourglass": true,
+        "n_layers": 32,
+        "d_model": 2560,
+        "parallel_attn": true,
+        "e_sub": {
+          "attn_sigma1": [
+            50.3,
+            2.2,
+            1.98,
+            2.16,
+            2.05,
+            1.59,
+            2.01,
+            2.27,
+            2.01,
+            1.57,
+            1.93,
+            2.08,
+            2.12,
+            1.84,
+            1.94,
+            1.7,
+            1.72,
+            1.83,
+            1.88,
+            1.77,
+            1.55,
+            1.59,
+            1.51,
+            1.51,
+            1.61,
+            1.57,
+            1.61,
+            1.52,
+            2.14,
+            2.09,
+            2.05,
+            1.83
+          ],
+          "mlp_sigma1": [
+            97.9,
+            3.82,
+            3.24,
+            3.75,
+            3.72,
+            3.3,
+            3.31,
+            3.25,
+            3.02,
+            2.88,
+            2.76,
+            2.47,
+            2.44,
+            2.36,
+            2.29,
+            2.12,
+            2.13,
+            2.02,
+            2.01,
+            2.15,
+            2.0,
+            2.15,
+            2.12,
+            2.1,
+            2.1,
+            2.13,
+            2.15,
+            2.36,
+            2.77,
+            3.27,
+            3.2,
+            4.87
+          ],
+          "full_sigma1": [
+            106.51,
+            4.1,
+            3.62,
+            4.02,
+            4.1,
+            3.48,
+            3.64,
+            3.73,
+            3.48,
+            3.25,
+            3.2,
+            3.07,
+            3.05,
+            2.91,
+            2.92,
+            2.55,
+            2.71,
+            2.54,
+            2.59,
+            2.72,
+            2.48,
+            2.68,
+            2.64,
+            2.62,
+            2.76,
+            2.69,
+            2.66,
+            2.92,
+            4.23,
+            4.2,
+            4.15,
+            5.31
+          ],
+          "notes": "MLP dominates throughout. MLP shows clear valley (3.82\u21922.00\u21924.87). Attn flatter (2.20\u21921.51\u21922.14) but also U-shaped. MLP drives late uptick: L31 MLP=4.87 vs attn=1.83. Parallel attention (Phi-2 runs attn+MLP in parallel, not sequential)."
+        },
+        "e_branch": {
+          "branch_R_ex0": 0.189,
+          "branch_uptick": 8.73,
+          "branch_sigma1": [
+            9.67,
+            2.29,
+            1.65,
+            1.32,
+            1.38,
+            1.27,
+            1.26,
+            1.12,
+            1.08,
+            1.14,
+            1.02,
+            1.0,
+            0.98,
+            0.89,
+            0.92,
+            0.93,
+            0.9,
+            0.89,
+            0.83,
+            0.8,
+            0.82,
+            0.8,
+            0.94,
+            0.67,
+            0.67,
+            0.85,
+            2.5,
+            0.99,
+            1.44,
+            40.83,
+            24.71,
+            11.63
+          ],
+          "alpha_sweep_R_ex0": {
+            "0.00": 1.0,
+            "0.25": 0.547,
+            "0.50": 0.413,
+            "0.75": 0.337,
+            "1.00": 0.26,
+            "1.50": 0.204,
+            "2.00": 0.191
+          },
+          "notes": "Extreme branch hourglass (R=0.19). Middle layers contractive (\u03c3\u2081<1.0 from L11-L25). Late spike massive: L29=40.8, L30=24.7, L31=11.6. \u03b1=0 perfectly flat. Monotonic deepening with \u03b1. Branch R=0.19 is the deepest of any model tested."
+        },
+        "elapsed_min": 557.5
+      },
+      "pythia-410m": {
+        "model_id": "EleutherAI/pythia-410m",
+        "census_R_ex0": 0.88,
+        "hourglass": false,
+        "n_layers": 24,
+        "d_model": 1024,
+        "parallel_attn": true,
+        "e_sub": {
+          "attn_sigma1": [
+            28.93,
+            3.56,
+            1.56,
+            2.54,
+            1.64,
+            2.18,
+            2.92,
+            4.07,
+            4.34,
+            2.72,
+            3.18,
+            4.29,
+            2.56,
+            2.48,
+            2.13,
+            2.14,
+            3.52,
+            2.36,
+            2.22,
+            2.38,
+            5.72,
+            3.87,
+            1.8,
+            1.67
+          ],
+          "mlp_sigma1": [
+            52.62,
+            3.43,
+            3.73,
+            3.23,
+            3.22,
+            2.88,
+            2.92,
+            2.51,
+            2.56,
+            2.4,
+            2.27,
+            2.21,
+            2.29,
+            3.01,
+            2.33,
+            2.4,
+            2.67,
+            3.11,
+            2.71,
+            3.36,
+            2.99,
+            3.33,
+            3.47,
+            4.88
+          ],
+          "full_sigma1": [
+            53.21,
+            4.42,
+            3.86,
+            3.47,
+            3.36,
+            2.9,
+            3.66,
+            4.31,
+            4.63,
+            3.2,
+            3.47,
+            4.51,
+            3.02,
+            3.73,
+            2.91,
+            2.87,
+            4.52,
+            3.63,
+            3.43,
+            4.59,
+            6.63,
+            5.52,
+            3.78,
+            5.05
+          ],
+          "notes": "Attention shows RISING mid-depth profile (L7=4.07, L8=4.34, L11=4.29, L20=5.72) \u2014 opposite of HG+ models. MLP shows gentle valley (3.43\u21922.21\u21924.88). Full profile has no clean valley \u2014 attention's rising contribution flattens the MLP valley. Attention dominates full-layer \u03c3\u2081 at L20 (attn=5.72 > mlp=2.99)."
+        },
+        "e_branch": {
+          "branch_R_ex0": 0.293,
+          "branch_uptick": 5.459,
+          "branch_sigma1": [
+            27.12,
+            1.22,
+            1.16,
+            1.26,
+            1.34,
+            1.33,
+            1.43,
+            1.12,
+            1.22,
+            1.12,
+            1.06,
+            1.1,
+            0.93,
+            1.35,
+            1.49,
+            1.12,
+            0.91,
+            3.33,
+            5.31,
+            7.76,
+            6.88,
+            10.05,
+            9.77,
+            7.26
+          ],
+          "alpha_sweep_R_ex0": {
+            "0.00": 1.0,
+            "0.25": 0.665,
+            "0.50": 0.499,
+            "0.75": 0.403,
+            "1.00": 0.383,
+            "1.50": 0.299,
+            "2.00": 0.287
+          },
+          "notes": "SURPRISE: branch has deep hourglass (R=0.29) despite full-layer being non-HG (R=0.88). Identity moderates 3.0x (0.29\u21920.88). Late branch surge L17-L22 (3.3\u219210.1). \u03b1-sweep shows steep monotonic deepening. The wider model (d=1024 vs Pythia-160m d=768) has stronger identity moderation that suppresses the branch hourglass."
+        },
+        "elapsed_min": 268.6
+      },
+      "gpt-2": {
+        "model_id": "openai-community/gpt2",
+        "census_R_ex0": 1.08,
+        "hourglass": false,
+        "n_layers": 12,
+        "d_model": 768,
+        "parallel_attn": false,
+        "e_sub": {
+          "attn_sigma1": [
+            22.41,
+            3.71,
+            6.42,
+            5.63,
+            3.96,
+            4.35,
+            3.78,
+            4.92,
+            4.53,
+            5.03,
+            4.75,
+            9.05
+          ],
+          "mlp_sigma1": [
+            27.05,
+            3.56,
+            4.45,
+            4.79,
+            4.24,
+            4.33,
+            3.94,
+            3.74,
+            3.22,
+            3.39,
+            6.07,
+            7.66
+          ],
+          "full_sigma1": [
+            34.46,
+            3.45,
+            8.71,
+            7.47,
+            5.01,
+            5.36,
+            4.68,
+            5.6,
+            5.11,
+            5.25,
+            6.27,
+            9.27
+          ],
+          "notes": "Both sublayers show a rising profile rather than valley. Attention rises from 3.7 to 9.1 at L11. MLP rises from 3.6 to 7.7. Full-layer profile is monotonically rising after L1 \u2014 no valley at all. Strong late uptick in both sublayers. This is the opposite of the HG pattern."
+        },
+        "e_branch": {
+          "branch_R_ex0": 0.914,
+          "branch_uptick": 0.954,
+          "branch_sigma1": [
+            5.87,
+            1.53,
+            1.66,
+            1.32,
+            1.32,
+            1.27,
+            1.12,
+            1.0,
+            0.9,
+            0.94,
+            0.89,
+            1.75
+          ],
+          "alpha_sweep_R_ex0": {
+            "0.00": 1.0,
+            "0.25": 0.961,
+            "0.50": 0.93,
+            "0.75": 0.899,
+            "1.00": 0.891,
+            "1.50": 0.848,
+            "2.00": 0.81
+          },
+          "notes": "Branch is genuinely flat (R=0.91). \u03b1-sweep barely deepens: \u03b1=2.0 only reaches 0.81, still above threshold. This is qualitatively different from Pythia-410m (non-HG but hidden branch hourglass). GPT-2 has no latent hourglass at any level \u2014 the flatness is real, not masked by identity moderation."
+        },
+        "elapsed_min": 112.1
+      }
+    },
+    "key_finding": "Three-way mechanistic contrast reveals two distinct paths to non-HG status. (1) Phi-2 (HG+): deep branch hourglass R=0.19, identity moderates 2.1x to full R=0.40. (2) Pythia-410m (non-HG): deep branch hourglass R=0.29, but identity moderates 3.0x to full R=0.88 \u2014 the hourglass exists but is suppressed by the wider residual stream. (3) GPT-2 (non-HG): genuinely flat branch R=0.91, no latent hourglass at any decomposition level. Two ways to be non-HG: strong identity moderation of a real branch hourglass (Pythia-410m), or genuine absence of branch-level structure (GPT-2). The width\u2192identity moderation link explains the controlled-grid finding that width weakens the hourglass.",
+    "status": "complete"
+  }
+}

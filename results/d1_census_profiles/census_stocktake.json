@@ -1,0 +1,297 @@
+{
+  "description": "D1 Census Stocktake — all σ₁ profiling results collected across runs",
+  "last_updated": "2026-03-28",
+  "total_models": 33,
+  "results": [
+    {
+      "hf_id": "EleutherAI/pythia-70m",
+      "family": "decoder", "subfamily": "pythia", "params_M": 70, "n_layers": 6,
+      "status": "DONE",
+      "source": "H200 d1_pythia_small.py",
+      "R_ex0": 0.384, "hourglass": true,
+      "notes": "Confirmed hourglass. Agrees with old measure (old ρ=0.34)."
+    },
+    {
+      "hf_id": "EleutherAI/pythia-160m",
+      "family": "decoder", "subfamily": "pythia", "params_M": 160, "n_layers": 12,
+      "status": "DONE",
+      "source": "H200 d1_pythia_small.py",
+      "R_ex0": 0.602, "hourglass": true,
+      "mean_profile": [69.43, 6.51, 3.69, 2.93, 3.21, 4.56, 4.26, 4.83, 6.38, 5.91, 5.50, 18.12],
+      "elapsed_seconds": 2586,
+      "notes": "Hourglass. Agrees with old measure (old ρ=0.47)."
+    },
+    {
+      "hf_id": "EleutherAI/pythia-410m",
+      "family": "decoder", "subfamily": "pythia", "params_M": 410, "n_layers": 24,
+      "status": "DONE",
+      "source": "H200 d1_pythia_small.py",
+      "R_ex0": 0.857, "hourglass": false,
+      "mean_profile": [59.54, 5.72, 3.42, 3.35, 3.54, 3.23, 3.83, 4.11, 3.91, 2.94, 3.08, 2.78, 3.61, 3.67, 2.91, 3.02, 4.22, 3.23, 3.05, 3.15, 3.02, 4.11, 3.73, 4.96],
+      "notes": "NOT hourglass. Flipped from old measure (old ρ=0.71, WAS HG). Flat profile, no bottleneck."
+    },
+    {
+      "hf_id": "EleutherAI/pythia-1b",
+      "family": "decoder", "subfamily": "pythia", "params_M": 1000, "n_layers": 16,
+      "status": "DONE",
+      "source": "H200 d1_pythia_small.py",
+      "R_ex0": 0.810, "hourglass": false,
+      "mean_profile": [110.55, 7.95, 4.32, 4.22, 5.61, 5.93, 4.56, 4.00, 4.69, 4.65, 4.23, 6.22, 4.41, 3.80, 5.29, 6.86],
+      "elapsed_seconds": 3544,
+      "notes": "NOT hourglass. Flipped from old measure (old ρ=0.76, WAS HG). Flat profile with slight uptick at edges."
+    },
+    {
+      "hf_id": "EleutherAI/pythia-2.8b",
+      "family": "decoder", "subfamily": "pythia", "params_M": 2800, "n_layers": 32,
+      "status": "DONE",
+      "source": "RTX PRO 6000 Blackwell main run",
+      "R_ex0": 0.837, "hourglass": false, "R": 0.398,
+      "mean_profile": [90.03, 3.97, 4.48, 4.63, 4.26, 4.99, 4.79, 4.43, 3.79, 3.69, 3.29, 3.27, 3.38, 3.65, 3.12, 3.06, 2.76, 2.98, 3.20, 2.70, 2.84, 2.97, 2.88, 2.93, 3.16, 2.72, 2.75, 2.14, 3.01, 2.61, 5.33, 4.91],
+      "elapsed_seconds": 3259
+    },
+    {
+      "hf_id": "EleutherAI/pythia-6.9b",
+      "family": "decoder", "subfamily": "pythia", "params_M": 6900, "n_layers": 32,
+      "status": "DONE",
+      "source": "RTX PRO 6000 Blackwell main run",
+      "R_ex0": 0.724, "hourglass": true, "R": 0.296,
+      "mean_profile": [153.77, 5.27, 4.36, 4.67, 5.44, 5.22, 4.87, 5.89, 4.79, 4.42, 4.17, 3.93, 3.87, 3.41, 3.19, 3.35, 3.14, 3.60, 3.44, 3.43, 3.16, 4.53, 4.16, 2.98, 3.57, 3.68, 4.38, 3.88, 4.85, 4.30, 4.30, 10.44],
+      "elapsed_seconds": 3335
+    },
+    {
+      "hf_id": "EleutherAI/pythia-12b",
+      "family": "decoder", "subfamily": "pythia", "params_M": 12000, "n_layers": 36,
+      "status": "DONE",
+      "source": "A100 d1_census_a100.py",
+      "R_ex0": 0.871, "hourglass": false,
+      "notes": "NOT hourglass. Flipped from old measure (old ρ=0.59, WAS HG). Largest Pythia, not HG."
+    },
+    {
+      "hf_id": "EleutherAI/pythia-1.4b",
+      "family": "decoder", "subfamily": "pythia", "params_M": 1400, "n_layers": 24,
+      "status": "DONE",
+      "source": "RTX PRO 6000 Blackwell main run",
+      "R_ex0": 0.776, "hourglass": true, "R": 0.400,
+      "mean_profile": [76.82, 4.98, 3.88, 3.78, 4.69, 5.29, 3.88, 4.89, 3.35, 3.55, 5.39, 3.98, 3.04, 3.45, 3.54, 3.42, 3.35, 3.65, 2.85, 3.46, 5.25, 4.65, 6.85, 10.43],
+      "elapsed_seconds": 2465
+    },
+    {
+      "hf_id": "gpt2",
+      "family": "decoder", "subfamily": "gpt2", "params_M": 124, "n_layers": 12,
+      "status": "DONE",
+      "source": "RTX PRO 6000 Blackwell main run",
+      "R_ex0": 1.082, "hourglass": false, "R": 0.646,
+      "mean_profile": [29.66, 3.41, 4.08, 4.48, 5.64, 5.72, 4.17, 4.49, 3.41, 3.36, 5.77, 7.87],
+      "elapsed_seconds": 1114
+    },
+    {
+      "hf_id": "meta-llama/Llama-2-7b-hf",
+      "family": "decoder", "subfamily": "llama", "params_M": 7000, "n_layers": 32,
+      "status": "BLOCKED",
+      "error": "403 Forbidden — fine-grained token needs gated repo access enabled",
+      "notes": "Tried on A100 with HF token, got 403. Token needs 'Read access to contents of all public gated repos' permission."
+    },
+    {
+      "hf_id": "meta-llama/Llama-2-7b-chat-hf",
+      "family": "decoder", "subfamily": "llama", "params_M": 7000, "n_layers": 32,
+      "status": "BLOCKED",
+      "error": "403 Forbidden — same token issue as base model",
+      "notes": "Same permission issue. Consider dropping chat variant from census — base model sufficient."
+    },
+    {
+      "hf_id": "mistralai/Mistral-7B-v0.1",
+      "family": "decoder", "subfamily": "mistral", "params_M": 7000, "n_layers": 32,
+      "status": "DONE",
+      "source": "RTX PRO 6000 Blackwell main run",
+      "R_ex0": 0.910, "hourglass": false, "R": 0.883,
+      "mean_profile": [5.64, 5.57, 7.92, 6.74, 8.16, 6.73, 6.61, 5.19, 4.78, 4.33, 3.76, 3.67, 5.83, 3.97, 3.55, 4.25, 3.89, 4.23, 4.25, 5.47, 4.06, 3.86, 3.29, 3.32, 3.10, 3.16, 3.03, 3.31, 3.09, 3.38, 3.53, 6.67],
+      "elapsed_seconds": 3789
+    },
+    {
+      "hf_id": "mistralai/Mistral-7B-Instruct-v0.2",
+      "family": "decoder", "subfamily": "mistral", "params_M": 7000, "n_layers": 32,
+      "status": "DONE",
+      "source": "RTX PRO 6000 Blackwell main run",
+      "R_ex0": 1.004, "hourglass": false, "R": 0.962,
+      "mean_profile": [6.08, 6.41, 7.84, 6.78, 7.04, 7.03, 7.16, 7.04, 4.75, 4.74, 3.80, 4.52, 8.75, 3.96, 3.74, 5.08, 3.93, 4.33, 4.71, 5.51, 4.19, 3.89, 3.33, 3.15, 3.23, 3.18, 3.11, 3.32, 3.12, 3.47, 3.58, 5.95],
+      "elapsed_seconds": 3764
+    },
+    {
+      "hf_id": "tiiuae/falcon-7b",
+      "family": "decoder", "subfamily": "falcon", "params_M": 7000, "n_layers": 32,
+      "status": "FAILED",
+      "error": "FalconDecoderLayer.forward() missing positional argument 'alibi' — ALiBi attention incompatible with layer-wise JVP profiling",
+      "notes": "Suggest dropping from census. ALiBi positional encoding passes alibi tensor through every layer, breaking our layer-isolation approach."
+    },
+    {
+      "hf_id": "Qwen/Qwen2-0.5B",
+      "family": "decoder", "subfamily": "qwen", "params_M": 500, "n_layers": 24,
+      "status": "DONE",
+      "source": "RTX PRO 6000 Blackwell main run",
+      "R_ex0": 0.901, "hourglass": false, "R": 0.517,
+      "mean_profile": [52.34, 5.35, 4.57, 5.08, 4.16, 4.66, 3.55, 4.70, 3.69, 4.20, 4.81, 4.52, 3.27, 3.14, 2.84, 2.80, 3.52, 3.94, 3.00, 2.62, 2.74, 2.86, 3.48, 6.69],
+      "elapsed_seconds": 2951
+    },
+    {
+      "hf_id": "Qwen/Qwen2.5-0.5B",
+      "family": "decoder", "subfamily": "qwen", "params_M": 500, "n_layers": 24,
+      "status": "DONE",
+      "source": "RTX PRO 6000 Blackwell main run",
+      "R_ex0": 0.865, "hourglass": false, "R": 0.482,
+      "mean_profile": [59.13, 5.40, 4.62, 6.13, 5.22, 5.09, 3.84, 3.77, 4.37, 4.68, 3.50, 3.61, 3.60, 3.33, 3.69, 3.02, 4.53, 2.98, 2.79, 2.79, 3.57, 3.34, 2.90, 7.60],
+      "elapsed_seconds": 2932
+    },
+    {
+      "hf_id": "google-bert/bert-base-uncased",
+      "family": "encoder", "subfamily": "bert", "params_M": 110, "n_layers": 12,
+      "status": "DONE",
+      "source": "RTX PRO 6000 Blackwell main run",
+      "R_ex0": 1.082, "hourglass": false, "R": 1.126,
+      "mean_profile": [2.38, 3.69, 2.81, 3.58, 3.76, 4.13, 3.55, 3.56, 3.21, 3.91, 3.96, 3.10],
+      "elapsed_seconds": 1017
+    },
+    {
+      "hf_id": "google-bert/bert-large-uncased",
+      "family": "encoder", "subfamily": "bert", "params_M": 340, "n_layers": 24,
+      "status": "DONE",
+      "source": "RTX PRO 6000 Blackwell main run",
+      "R_ex0": 1.016, "hourglass": false, "R": 1.024,
+      "mean_profile": [2.57, 2.48, 3.10, 2.66, 2.72, 3.17, 3.36, 2.51, 2.85, 2.44, 2.94, 3.15, 2.86, 3.10, 3.28, 3.08, 2.83, 3.20, 2.94, 3.24, 2.99, 3.05, 2.99, 2.47],
+      "elapsed_seconds": 2003
+    },
+    {
+      "hf_id": "FacebookAI/roberta-base",
+      "family": "encoder", "subfamily": "roberta", "params_M": 125, "n_layers": 12,
+      "status": "DONE",
+      "source": "RTX PRO 6000 Blackwell main run",
+      "R_ex0": 1.385, "hourglass": false, "R": 1.426,
+      "mean_profile": [4.24, 6.77, 4.94, 6.90, 9.98, 11.64, 4.90, 3.89, 4.71, 5.05, 6.10, 3.97],
+      "elapsed_seconds": 1018
+    },
+    {
+      "hf_id": "FacebookAI/roberta-large",
+      "family": "encoder", "subfamily": "roberta", "params_M": 355, "n_layers": 24,
+      "status": "DONE",
+      "source": "RTX PRO 6000 Blackwell main run",
+      "R_ex0": 1.503, "hourglass": false, "R": 1.563,
+      "mean_profile": [2.11, 4.03, 3.87, 5.37, 5.39, 9.84, 12.67, 8.50, 7.89, 9.51, 4.88, 4.61, 8.81, 9.67, 14.96, 4.87, 3.69, 3.28, 3.44, 3.61, 3.45, 3.57, 4.07, 6.53],
+      "elapsed_seconds": 2014
+    },
+    {
+      "hf_id": "google-t5/t5-small",
+      "family": "enc_dec", "subfamily": "t5", "params_M": 60, "n_layers": 6,
+      "status": "DONE",
+      "source": "RTX PRO 6000 d1_census_remaining.py",
+      "R_ex0": 1.118, "hourglass": false,
+      "mean_profile": [11.02, 5.40, 5.80, 4.79, 4.21, 4.60],
+      "notes": "Encoder-only profiling. Not hourglass — flat/slightly rising profile."
+    },
+    {
+      "hf_id": "google-t5/t5-base",
+      "family": "enc_dec", "subfamily": "t5", "params_M": 220, "n_layers": 12,
+      "status": "DONE",
+      "source": "RTX PRO 6000 d1_census_remaining.py",
+      "R_ex0": 1.011, "hourglass": false,
+      "mean_profile": [6.10, 4.62, 4.18, 4.47, 4.02, 4.83, 3.87, 4.64, 4.28, 4.70, 3.93, 3.88],
+      "notes": "Encoder-only profiling. Essentially flat."
+    },
+    {
+      "hf_id": "google-t5/t5-large",
+      "family": "enc_dec", "subfamily": "t5", "params_M": 770, "n_layers": 24,
+      "status": "DONE",
+      "source": "RTX PRO 6000 d1_census_remaining.py",
+      "R_ex0": 0.885, "hourglass": false,
+      "mean_profile": [3.71, 3.73, 3.72, 3.81, 3.62, 3.95, 3.89, 3.55, 3.78, 3.55, 3.63, 3.83, 4.09, 4.18, 3.97, 4.91, 4.07, 4.52, 4.89, 5.78, 8.61, 5.75, 4.07, 3.73],
+      "notes": "Encoder-only profiling. Late spike at L20 (σ₁=8.61). Not hourglass."
+    },
+    {
+      "hf_id": "google/flan-t5-large",
+      "family": "enc_dec", "subfamily": "t5", "params_M": 770, "n_layers": 24,
+      "status": "DONE",
+      "source": "RTX PRO 6000 d1_census_remaining.py",
+      "R_ex0": 0.848, "hourglass": false,
+      "mean_profile": [18.37, 4.50, 4.08, 3.76, 22.27, 3.95, 4.28, 3.88, 3.59, 3.71, 4.55, 4.08, 4.68, 3.78, 5.49, 4.67, 3.74, 3.93, 4.09, 3.77, 3.51, 3.40, 3.46, 3.79],
+      "notes": "Encoder-only profiling. Anomalous spike L4 (σ₁=22.27). Not hourglass."
+    },
+    {
+      "hf_id": "google/vit-base-patch16-224",
+      "family": "vision", "subfamily": "vit", "params_M": 86, "n_layers": 12,
+      "status": "DONE",
+      "source": "A100 d1_census_a100.py",
+      "R_ex0": 0.703, "hourglass": true, "R": 0.698,
+      "mean_profile": [5.34, 2.46, 2.71, 3.46, 3.36, 3.62, 3.69, 3.54, 3.98, 6.44, 10.91, 5.42],
+      "elapsed_seconds": 1160,
+      "notes": "HOURGLASS. Flipped from old measure (old ρ=1.30, NOT HG). Supervised classification objective."
+    },
+    {
+      "hf_id": "facebook/dinov2-base",
+      "family": "vision", "subfamily": "dinov2", "params_M": 86, "n_layers": 12,
+      "status": "DONE",
+      "source": "A100 d1_census_a100.py",
+      "R_ex0": 1.036, "hourglass": false, "R": 1.081,
+      "mean_profile": [3.83, 2.16, 2.35, 4.83, 5.62, 4.83, 7.41, 5.95, 6.99, 6.65, 9.54, 7.70],
+      "elapsed_seconds": 1288,
+      "notes": "NOT hourglass. Flipped from old measure (old ρ=0.62, WAS HG). Self-supervised objective."
+    },
+    {
+      "hf_id": "facebook/wav2vec2-base-960h",
+      "family": "audio", "subfamily": "wav2vec2", "params_M": 95, "n_layers": 12,
+      "status": "DONE",
+      "source": "RTX PRO 6000 d1_census_remaining.py",
+      "R_ex0": 0.878, "hourglass": false,
+      "notes": "Not hourglass by σ₁ measure."
+    },
+    {
+      "hf_id": "openai/whisper-small",
+      "family": "audio", "subfamily": "whisper", "params_M": 244, "n_layers": 12,
+      "status": "DONE",
+      "source": "RTX PRO 6000 d1_census_remaining.py",
+      "R_ex0": 0.742, "hourglass": true,
+      "notes": "Hourglass. Flipped from old measure (old ρ=1.96, NOT HG)."
+    },
+    {
+      "hf_id": "state-spaces/mamba-370m-hf",
+      "family": "ssm", "subfamily": "mamba", "params_M": 370, "n_layers": 48,
+      "status": "DONE",
+      "source": "RTX PRO 6000 Blackwell d1_census_mamba.py",
+      "R_ex0": 0.854, "hourglass": false, "R": 0.826,
+      "mean_profile": [7.25, 2.48, 3.79, 4.55, 3.21, 3.69, 3.60, 2.66, 1.99, 3.62, 2.32, 3.09, 2.57, 3.89, 2.61, 3.08, 3.07, 5.53, 3.33, 2.68, 2.41, 3.90, 3.17, 3.45, 3.40, 2.24, 2.90, 3.06, 1.93, 2.35, 2.27, 2.25, 2.22, 3.15, 1.85, 2.84, 2.71, 2.55, 2.88, 2.71, 3.32, 2.77, 2.18, 2.21, 2.15, 7.08, 6.57, 14.44],
+      "elapsed_seconds": 2278,
+      "notes": "NOT hourglass. Flat middle, spike at final layer only. Pure-torch sequential path (no CUDA kernels)."
+    },
+    {
+      "hf_id": "state-spaces/mamba-1.4b-hf",
+      "family": "ssm", "subfamily": "mamba", "params_M": 1400, "n_layers": 48,
+      "status": "DONE",
+      "source": "RTX PRO 6000 Blackwell d1_census_mamba.py",
+      "R_ex0": 0.956, "hourglass": false, "R": 0.961,
+      "mean_profile": [3.21, 2.16, 3.27, 2.71, 3.14, 2.33, 2.26, 2.35, 4.52, 4.63, 4.61, 8.77, 2.98, 3.15, 3.16, 3.40, 3.11, 5.51, 3.40, 7.70, 3.66, 3.79, 2.76, 3.52, 3.07, 3.42, 3.26, 1.90, 2.69, 2.74, 3.55, 3.03, 4.49, 3.57, 3.90, 3.24, 3.04, 3.26, 2.56, 2.75, 3.28, 3.16, 2.65, 2.73, 2.56, 3.83, 4.70, 12.51],
+      "elapsed_seconds": 2335,
+      "notes": "NOT hourglass. Scattered spikes (L11=8.77, L19=7.70) but no systematic bottleneck. Pure-torch sequential path."
+    },
+    {
+      "hf_id": "state-spaces/mamba-2.8b-hf",
+      "family": "ssm", "subfamily": "mamba", "params_M": 2800, "n_layers": 64,
+      "status": "RUNNING",
+      "source": "RTX PRO 6000 Blackwell d1_census_mamba.py",
+      "R_ex0_partial": 0.993, "n_inputs_done": 2,
+      "notes": "Running — 2/5 inputs complete, partial R_ex0=0.993 (NOT HG). ~40 min remaining."
+    },
+    {
+      "hf_id": "timm/mixer_b16_224.goog_in21k_ft_in1k",
+      "family": "mixer", "subfamily": "mlp_mixer", "params_M": 59, "n_layers": 12,
+      "status": "DONE",
+      "source": "RTX PRO 6000 d1_census_remaining.py",
+      "R_ex0": 0.427, "hourglass": true,
+      "notes": "Hourglass. Agrees with old measure (old ρ=0.34)."
+    },
+    {
+      "hf_id": "timm/mixer_l16_224.goog_in21k_ft_in1k",
+      "family": "mixer", "subfamily": "mlp_mixer", "params_M": 207, "n_layers": 24,
+      "status": "DONE",
+      "source": "RTX PRO 6000 d1_census_remaining.py",
+      "R_ex0": 1.059, "hourglass": false,
+      "notes": "NOT hourglass. Flipped from old measure (old ρ=0.59, WAS HG)."
+    }
+  ]
+}

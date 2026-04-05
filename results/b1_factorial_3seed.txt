@@ -1,0 +1,31 @@
+B1 Factorial — 3-Seed Replication Results
+==========================================
+
+R_ex0 at convergence (step 10K):
+
+Condition      Seed 0   Seed 1   Seed 2   Mean ± s.d.
+AR             0.7746   0.6109   0.7103   0.6986 ± 0.0825
+Causal_MLM     0.7653   0.6447   0.7179   0.7093 ± 0.0608
+MLM            0.9345   0.8601   0.8490   0.8812 ± 0.0465
+Prefix_LM      0.9638   0.8440   1.1067   0.9715 ± 0.1315
+
+Validation loss at convergence:
+AR             5.3667   5.3925   5.3804   5.3798 ± 0.0129
+Causal_MLM     6.0693   6.0406   6.0616   6.0572 ± 0.0148
+MLM            5.4246   5.4484   5.4366   5.4365 ± 0.0119
+Prefix_LM      0.4642   0.6015   0.5415   0.5357 ± 0.0688
+
+Factorial decomposition:
+  Total AR → MLM:  +0.183
+  Mask effect:     +0.172 (94%)   d = 3.2
+  Loss effect:     +0.011 (6%)    d = 0.1
+
+Hourglass classification (R_ex0 < 0.80):
+  AR:          3/3 seeds hourglass
+  Causal_MLM:  3/3 seeds hourglass
+  MLM:         0/3 seeds hourglass
+  Prefix_LM:   0/3 seeds hourglass
+
+Key finding: Single-seed (seed 0) suggested 56/44 loss/mask split.
+Three seeds show 6/94 — the causal mask is the dominant driver.
+AR and Causal_MLM are essentially identical (d = 0.1).

@@ -1,0 +1,25 @@
+{
+  "model": "google-bert/bert-base-uncased",
+  "variant": "trained",
+  "n_layers": 12,
+  "per_layer": {
+    "0":  {"input": 0.903, "shuffled": 0.028, "PR": 140.9},
+    "1":  {"input": 0.903, "shuffled": 0.031, "PR": 158.3},
+    "2":  {"input": 0.899, "shuffled": 0.029, "PR": 164.7},
+    "3":  {"input": 0.886, "shuffled": 0.026, "PR": 152.4},
+    "4":  {"input": 0.871, "shuffled": 0.032, "PR": 149.0},
+    "5":  {"input": 0.852, "shuffled": 0.029, "PR": 159.0},
+    "6":  {"input": 0.843, "shuffled": 0.031, "PR": 163.4},
+    "7":  {"input": 0.831, "shuffled": 0.032, "PR": 145.5},
+    "8":  {"input": 0.818, "shuffled": 0.029, "PR": 146.1},
+    "9":  {"input": 0.803, "shuffled": 0.030, "PR": 123.6},
+    "10": {"input": 0.806, "shuffled": 0.027, "PR": 103.6},
+    "11": {"input": 0.820, "shuffled": 0.046, "PR": 92.5}
+  },
+  "summary": {
+    "R_ex0_input": 1.002,
+    "R_ex0_PR": 1.147,
+    "R_ex0_margin": 1.002,
+    "verdict": "inconclusive"
+  }
+}

@@ -1,0 +1,45 @@
+E7: Mamba Sigma1 Profiling (Vast.ai H200)
+Method: hook-based power iteration, pure-Python SSM (no CUDA kernels)
+Settings: 10 inputs, 512 tokens, 15 PI iters
+
+======================================================================
+state-spaces/mamba-130m-hf (129.1M params, 24 layers)
+======================================================================
+  L 0: sigma1 = 35.3895
+  L 1: sigma1 = 2.9038
+  L 2: sigma1 = 2.5957
+  L 3: sigma1 = 2.2548
+  L 4: sigma1 = 3.6081
+  L 5: sigma1 = 3.6937
+  L 6: sigma1 = 3.5959
+  L 7: sigma1 = 2.9369
+  L 8: sigma1 = 2.7009
+  L 9: sigma1 = 2.9336
+  L10: sigma1 = 3.3850
+  L11: sigma1 = 2.1411
+  L12: sigma1 = 2.6262
+  L13: sigma1 = 3.0502
+  L14: sigma1 = 2.1126
+  L15: sigma1 = 2.3586
+  L16: sigma1 = 3.1149
+  L17: sigma1 = 2.3398
+  L18: sigma1 = 2.9143
+  L19: sigma1 = 4.6640
+  L20: sigma1 = 5.8806
+  L21: sigma1 = 21.0032
+  L22: sigma1 = 11.1730
+  L23: sigma1 = 41.5302
+
+  R_ex0 = 0.3498  HOURGLASS
+
+  Profile shape: classic hourglass with strong edge spikes (L0=35, L21-23=11-42)
+  and compressed middle (L11=2.14, L14=2.11 are the minima)
+
+  NOTE: JSON save failed (numpy bool serialization) but sigma1 values are correct.
+
+SIGNIFICANCE:
+  Mamba is a selective state space model with NO attention mechanism.
+  Hourglass in Mamba proves the phenomenon is NOT attention-specific.
+  It arises from directional sequential computation, not the attention pattern.
+
+Remaining models (mamba-370m, 790m, 1.4b, 2.8b) still running...

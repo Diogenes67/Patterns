@@ -1,0 +1,27 @@
+{
+  "model": "EleutherAI/pythia-160m",
+  "variant": "untrained",
+  "n_layers": 12,
+  "per_layer": {
+    "0":  {"input": 0.874, "next": 0.161, "shuffled": 0.042, "PR": 97.2},
+    "1":  {"input": 0.874, "next": 0.143, "shuffled": 0.040, "PR": 92.3},
+    "2":  {"input": 0.873, "next": 0.142, "shuffled": 0.034, "PR": 91.4},
+    "3":  {"input": 0.874, "next": 0.133, "shuffled": 0.026, "PR": 88.0},
+    "4":  {"input": 0.873, "next": 0.136, "shuffled": 0.031, "PR": 85.5},
+    "5":  {"input": 0.873, "next": 0.143, "shuffled": 0.029, "PR": 89.5},
+    "6":  {"input": 0.872, "next": 0.124, "shuffled": 0.020, "PR": 90.3},
+    "7":  {"input": 0.870, "next": 0.118, "shuffled": 0.022, "PR": 91.1},
+    "8":  {"input": 0.870, "next": 0.132, "shuffled": 0.017, "PR": 92.0},
+    "9":  {"input": 0.870, "next": 0.125, "shuffled": 0.027, "PR": 90.9},
+    "10": {"input": 0.870, "next": 0.124, "shuffled": 0.025, "PR": 90.4},
+    "11": {"input": 0.869, "next": 0.120, "shuffled": 0.031, "PR": 89.0}
+  },
+  "summary": {
+    "R_ex0_input": 1.001,
+    "R_ex0_next": 0.992,
+    "R_ex0_PR": 0.984,
+    "R_ex0_selectivity": 0.991,
+    "R_ex0_margin": 1.004,
+    "verdict": "consistent_with_feature_abstraction"
+  }
+}

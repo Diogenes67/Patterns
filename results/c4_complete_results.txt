@@ -1,0 +1,44 @@
+C4 Mediation/Rescue — COMPLETE (21/21 runs)
+============================================
+Colab A100, 12L d=512 63.6M, 10K steps, WikiText-103
+3 topologies × 2 profiles × 3 seeds + 3 baseline_inverted controls
+
+Condition                R_ex0 mean    ± sd    HG n/3   Val mean    ± sd
+------------------------------------------------------------------------
+baseline_natural           0.6305   0.0412     3/3     5.3840   0.0053
+baseline_inverted          1.0726   0.0715     0/3     5.4211   0.0061
+baseline_deepened          0.5572   0.0184     3/3     5.4217   0.0095
+mhwy_natural               0.8211   0.0573     1/3     5.3590   0.0035
+mhwy_deepened              0.4597   0.1253     3/3     5.3978   0.0072
+unet_natural               0.7464   0.0244     3/3     5.3638   0.0095
+unet_deepened              0.6006   0.0119     3/3     5.4077   0.0062
+
+Per-seed raw data:
+------------------
+baseline_deepened_seed0:  R_ex0=0.5313  val=5.4107  HG=True
+baseline_deepened_seed1:  R_ex0=0.5680  val=5.4338  HG=True
+baseline_deepened_seed2:  R_ex0=0.5722  val=5.4206  HG=True
+baseline_inverted_seed0:  R_ex0=1.1695  val=5.4133  HG=False
+baseline_inverted_seed1:  R_ex0=1.0494  val=5.4281  HG=False
+baseline_inverted_seed2:  R_ex0=0.9990  val=5.4220  HG=False
+baseline_natural_seed0:   R_ex0=0.5740  val=5.3772  HG=True
+baseline_natural_seed1:   R_ex0=0.6463  val=5.3902  HG=True
+baseline_natural_seed2:   R_ex0=0.6712  val=5.3846  HG=True
+mhwy_deepened_seed0:      R_ex0=0.3367  val=5.3937  HG=True
+mhwy_deepened_seed1:      R_ex0=0.4107  val=5.3919  HG=True
+mhwy_deepened_seed2:      R_ex0=0.6317  val=5.4079  HG=True
+mhwy_natural_seed0:       R_ex0=0.8743  val=5.3583  HG=False
+mhwy_natural_seed1:       R_ex0=0.7415  val=5.3550  HG=True
+mhwy_natural_seed2:       R_ex0=0.8475  val=5.3636  HG=False
+unet_deepened_seed0:      R_ex0=0.5954  val=5.4069  HG=True
+unet_deepened_seed1:      R_ex0=0.5893  val=5.4006  HG=True
+unet_deepened_seed2:      R_ex0=0.6170  val=5.4157  HG=True
+unet_natural_seed0:       R_ex0=0.7797  val=5.3573  HG=True
+unet_natural_seed1:       R_ex0=0.7218  val=5.3569  HG=True
+unet_natural_seed2:       R_ex0=0.7377  val=5.3772  HG=True
+
+Key comparisons:
+----------------
+Bypass vs baseline (natural): mhwy -0.0250 nats, unet -0.0202 nats
+Deepened penalty cost:        baseline +0.0377, mhwy +0.0389, unet +0.0439
+Rescue magnitude (R delta):   mhwy -0.3614, unet -0.1458

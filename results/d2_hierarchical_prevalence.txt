@@ -1,0 +1,75 @@
+D2 HIERARCHICAL PREVALENCE MODEL
+=================================
+15 verified float32 models across 7 architectural families.
+Two complementary models: (A) continuous R_ex0, (B) binary P(hourglass).
+
+MODEL A: Family-level R_ex0 estimates (hierarchical Normal)
+===========================================================
+Family          R_ex0 mean ± sd   P(HG)    95% HDI
+ar_decoder      0.533 ± 0.119     98.1%    [0.307, 0.790]
+vision_ssl      0.724 ± 0.204     64.7%    [0.319, 1.129]
+enc_dec         0.834 ± 0.211     43.0%    [0.423, 1.255]
+masked_enc      0.839 ± 0.153     39.4%    [0.540, 1.151]
+cnn             0.865 ± 0.246     39.3%    [0.382, 1.364]
+audio           1.125 ± 0.222      6.6%    [0.695, 1.572]
+vision_sup      1.272 ± 0.158      0.6%    [0.917, 1.552]
+
+Fixed effects:
+  β_logparams = -0.027 [-0.473, 0.428]  (scale: no significant effect)
+  β_depth     =  0.163 [-0.165, 0.480]  (depth: no significant effect)
+  σ_family    =  0.349 [0.134, 0.703]   (substantial family-level variance)
+  σ_obs       =  0.239 [0.130, 0.368]   (observation noise)
+  ICC         ≈  0.639                   (64% of variance is between-family)
+
+MODEL B: Family-level P(hourglass) (hierarchical logistic)
+==========================================================
+Family          P(HG)      95% CI
+ar_decoder      91.2%      [60.0%, 100.0%]
+vision_ssl      73.7%      [13.3%, 100.0%]
+enc_dec         71.4%      [ 9.7%, 100.0%]
+masked_enc      49.9%      [ 5.3%,  94.7%]
+cnn             30.3%      [ 0.1%,  91.0%]
+audio           29.6%      [ 0.0%,  90.0%]
+vision_sup      15.7%      [ 0.0%,  60.7%]
+
+Population-level (new random family):
+  P(HG) = 51.6% [0.2%, 99.9%]
+
+KEY CONTRASTS
+=============
+P(HG|AR decoder) - P(HG|supervised vision) = 75.5% [23.0%, 99.6%]
+  P(AR > sup_vision) = 99.7%  ← strong evidence
+
+WITHIN-FAMILY SCALE (Pythia series, 5 models)
+=============================================
+R_ex0 vs log10(params): slope = 0.171 ± 0.039, r² = 0.87, p = 0.022
+R_ex0 vs log2(depth):   slope = 0.090 ± 0.049, r² = 0.53, p = 0.164
+
+Multiple regression:
+  β_params = +0.241 (R_ex0 increases with scale)
+  β_depth  = -0.054 (depth slightly offsets this)
+  residual σ = 0.032
+
+The simple within-Pythia regression shows R_ex0 increases with log-params
+(r² = 0.87, p = 0.02), but the cross-family hierarchical model finds NO
+significant overall scale effect (β = -0.03, CI includes zero). This is
+because between-family variance dominates: a small supervised ViT (86M)
+has R_ex0 = 1.30 while a large Pythia (2.8B) has R_ex0 = 0.58.
+
+Family membership explains 64% of variance (ICC = 0.64).
+Scale explains variance WITHIN a family but not ACROSS families.
+
+INTERPRETATION FOR PAPER
+========================
+Replace "31 of 41 models show hourglass" with:
+
+"The hourglass gain profile is strongly family-dependent (ICC = 0.64).
+Autoregressive decoders show hourglass structure with high probability
+(P = 91%, 95% CI [60%, 100%]), while supervised vision transformers
+rarely do (P = 16%, 95% CI [0%, 61%]). The difference is robust
+(P(AR > sup_vision) = 99.7%). Self-supervised vision models and
+encoder-decoder architectures show intermediate prevalence (~71-74%),
+with wide credible intervals reflecting limited sample sizes. Within
+the Pythia family, R_ex0 increases with log-scale (r² = 0.87, p = 0.02),
+but this within-family trend does not generalise across families, where
+architecture and training objective dominate."

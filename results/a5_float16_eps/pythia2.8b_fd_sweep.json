@@ -1,0 +1,23 @@
+{
+  "experiment": "A5_float16_eps_sensitivity",
+  "model": "Pythia-2.8B",
+  "hf_id": "EleutherAI/pythia-2.8b",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "method": "finite-difference power iteration",
+  "settings": {"N_INPUTS": 3, "PROBE_DIM": 16, "N_ITERS": 10},
+  "results": {
+    "float32": {
+      "eps_0.1":    {"R_ex0": 0.9592, "mean_sigma1": 1.75, "max_sigma1": 22.32, "hourglass": false},
+      "eps_0.01":   {"R_ex0": 0.8667, "mean_sigma1": 1.90, "max_sigma1": 22.27, "hourglass": false},
+      "eps_0.001":  {"R_ex0": 0.4387, "mean_sigma1": 3.63, "max_sigma1": 22.21, "hourglass": true},
+      "eps_0.0001": {"R_ex0": 0.3041, "mean_sigma1": 16.54, "max_sigma1": 54.86, "hourglass": true}
+    },
+    "float16": {
+      "eps_0.1":    {"R_ex0": "inf", "mean_sigma1": "nan", "max_sigma1": "nan", "hourglass": false, "note": "σ₁ range 2.35-69.00, profile numerically unstable"},
+      "eps_0.01":   {"R_ex0": "inf", "mean_sigma1": "nan", "max_sigma1": "nan", "hourglass": false, "note": "σ₁ range 9.27-232.72"},
+      "eps_0.001":  {"R_ex0": "inf", "mean_sigma1": "nan", "max_sigma1": "nan", "hourglass": false, "note": "σ₁ range 41.17-1335.39"},
+      "eps_0.0001": {"R_ex0": "inf", "mean_sigma1": "nan", "max_sigma1": "nan", "hourglass": false, "note": "σ₁ range 73.70-651.89, incomplete"}
+    }
+  },
+  "conclusion": "Float16 inflates σ₁ at all ε values including ε=0.1 where float16 precision comfortably resolves perturbations. Inflation is not an FD artefact."
+}

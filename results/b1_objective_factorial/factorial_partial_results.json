@@ -1,0 +1,76 @@
+{
+  "experiment": "B1_objective_factorial",
+  "description": "Factorial experiment: 4 training objectives x 3 seeds, same architecture (12L, d=512, 63.6M params)",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "architecture": {"n_layers": 12, "d_model": 512, "params_M": 63.6, "steps": 10000},
+  "conditions": {
+    "AR": {
+      "mask": "causal",
+      "loss": "next-token prediction",
+      "description": "Autoregressive: causal mask + next-token loss",
+      "results": [
+        {"seed": 0, "R_ex0": 0.7517, "hourglass": true, "val_loss": 5.3746,
+         "trajectory": {"steps": [0,2000,4000,6000,8000,10000], "R_ex0": [0.9193,1.0506,0.7713,0.7610,0.6694,0.7517]},
+         "final_profile": [15.48,1.73,1.74,1.92,2.19,2.47,2.12,3.45,2.69,4.33,4.07,7.34]},
+        {"seed": 1, "R_ex0": 0.7197, "hourglass": true, "val_loss": 5.3850,
+         "trajectory": {"steps": [0,2000,4000,6000,8000,10000], "R_ex0": [0.9180,0.9720,0.7598,0.7415,0.6936,0.7197]},
+         "final_profile": [33.06,1.41,1.38,1.69,1.85,2.41,2.57,2.66,2.71,4.79,4.34,6.74]},
+        {"seed": 2, "R_ex0": 0.7418, "hourglass": true, "val_loss": 5.3687,
+         "trajectory": {"steps": [0,2000,4000,6000,8000,10000], "R_ex0": [0.9074,0.9836,0.8832,0.6815,0.7460,0.7418]},
+         "final_profile": [15.75,1.55,1.56,1.64,1.61,2.19,2.19,2.67,2.22,3.75,2.96,6.77]}
+      ],
+      "summary": {"mean_R_ex0": 0.738, "std_R_ex0": 0.016, "hourglass_count": "3/3", "mean_val_loss": 5.376}
+    },
+    "MLM": {
+      "mask": "bidirectional",
+      "loss": "masked-token prediction",
+      "description": "Masked LM: bidirectional + masked-token loss",
+      "results": [
+        {"seed": 0, "R_ex0": 0.7564, "hourglass": true, "val_loss": 5.4310,
+         "trajectory": {"steps": [0,2000,4000,6000,8000,10000], "R_ex0": [0.9193,0.9715,0.9348,0.8485,0.7867,0.7564]},
+         "final_profile": [18.64,2.01,1.58,1.54,1.49,1.42,1.42,1.50,1.67,1.91,1.91,2.88]},
+        {"seed": 1, "R_ex0": 0.9240, "hourglass": false, "val_loss": 5.4934,
+         "trajectory": {"steps": [0,2000,4000,6000,8000,10000], "R_ex0": [0.9180,1.0057,0.9682,0.9382,0.8557,0.9240]},
+         "final_profile": [13.83,1.38,1.47,1.69,1.89,1.72,1.67,1.39,1.53,1.92,1.53,3.10]},
+        {"seed": 2, "R_ex0": 0.7419, "hourglass": true, "val_loss": 5.3896,
+         "trajectory": {"steps": [0,2000,4000,6000,8000,10000], "R_ex0": [0.9074,0.9674,0.8862,0.9000,0.7784,0.7419]},
+         "final_profile": [12.02,1.71,2.14,1.58,1.48,1.57,1.78,1.63,2.07,2.13,2.11,3.51]}
+      ],
+      "summary": {"mean_R_ex0": 0.807, "std_R_ex0": 0.102, "hourglass_count": "2/3", "mean_val_loss": 5.438}
+    },
+    "Causal_MLM": {
+      "mask": "causal",
+      "loss": "masked-token prediction",
+      "description": "Causal MLM: causal mask + masked-token loss",
+      "results": [
+        {"seed": 0, "R_ex0": 0.7132, "hourglass": true, "val_loss": 6.0292,
+         "trajectory": {"steps": [0,2000,4000,6000,8000,10000], "R_ex0": [0.9193,1.0047,0.9543,0.7519,0.7146,0.7132]},
+         "final_profile": [51.93,1.19,1.26,1.21,1.23,1.26,1.41,1.99,1.70,2.10,2.37,4.59]},
+        {"seed": 1, "R_ex0": 0.6270, "hourglass": true, "val_loss": 6.0461,
+         "trajectory": {"steps": [0,2000,4000,6000,8000,10000], "R_ex0": [0.9180,1.0463,0.8766,0.7183,0.6104,0.6270]},
+         "final_profile": [41.63,1.33,1.51,1.21,1.28,1.31,1.65,2.25,2.41,3.18,2.89,5.58]},
+        {"seed": 2, "R_ex0": 0.7756, "hourglass": true, "val_loss": 6.0296,
+         "trajectory": {"steps": [0,2000,4000,6000,8000,10000], "R_ex0": [0.9074,1.0121,0.8691,0.7629,0.8151,0.7756]},
+         "final_profile": [46.40,1.27,1.26,1.29,1.34,1.83,1.75,1.69,1.91,2.23,2.08,4.88]}
+      ],
+      "summary": {"mean_R_ex0": 0.705, "std_R_ex0": 0.075, "hourglass_count": "3/3", "mean_val_loss": 6.035}
+    },
+    "Prefix_LM": {
+      "mask": "prefix bidirectional + suffix causal",
+      "loss": "next-token prediction on suffix only",
+      "description": "Prefix LM: mixed mask + next-token loss on suffix",
+      "results": [
+        {"seed": 0, "R_ex0": 1.1363, "hourglass": false, "val_loss": 0.4182,
+         "trajectory": {"steps": [0,2000,4000,6000,8000,10000], "R_ex0": [0.9193,0.8620,1.0331,1.0595,1.1638,1.1363]},
+         "final_profile": [73.32,4.02,4.32,2.83,4.22,3.30,3.40,3.68,3.44,2.70,2.70,2.47]},
+        {"seed": 1, "R_ex0": 1.0294, "hourglass": false, "val_loss": 0.4530,
+         "trajectory": {"steps": [0,2000,4000,6000,8000,10000], "R_ex0": [0.9180,0.6988,1.0162,0.9687,1.0028,1.0294]},
+         "final_profile": [72.77,3.09,3.61,3.46,3.62,3.49,3.04,2.84,2.72,2.55,3.47,3.18]},
+        {"seed": 2, "R_ex0": 0.9733, "hourglass": false, "val_loss": 0.5758,
+         "trajectory": {"steps": [0,2000,4000,6000,8000,10000], "R_ex0": [0.9074,0.8615,1.0070,0.8844,1.0088,0.9733]},
+         "final_profile": [61.98,3.27,4.02,2.98,2.88,2.77,4.16,3.70,3.05,3.19,3.87,3.93]}
+      ],
+      "summary": {"mean_R_ex0": 1.046, "std_R_ex0": 0.082, "hourglass_count": "0/3", "mean_val_loss": 0.482, "notes": "Consistently NOT hourglass. All 3 seeds anti-hourglass (R_ex0 > 0.97). Val loss ~0.5 vs ~5.4 for other objectives — near-memorization."}
+    }
+  }
+}

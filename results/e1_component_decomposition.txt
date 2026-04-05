@@ -1,0 +1,103 @@
+E1 Component Decomposition Results
+====================================
+Measurement: σ₁ per sub-block via JVP power iteration
+Settings: N_INPUTS=50, PROBE_DIM=128, PI_ITERS=15, float32
+Math SDP backend forced (flash/efficient don't support forward-mode AD)
+
+GPT2-small (124M, 12 layers)
+─────────────────────────────
+Component    R       R_ex0   HG?  Corr w/ full (ex L0)
+full         0.479   0.655   Y    —
+attn         0.334   0.400   Y    r = 0.9939
+mlp          0.090   0.666   Y    r = 0.9681
+ln1          0.698   1.023   N    r = -0.5461
+ln2          0.406   1.679   N    r = -0.4115
+
+Profiles (mean σ₁ per layer, L0–L11):
+  full:  [13.62, 1.85, 2.78, 2.62, 2.71, 2.09, 2.04, 2.22, 2.32, 2.18, 2.12, 10.34]
+  attn:  [7.32, 1.37, 2.07, 1.05, 1.55, 1.19, 0.94, 0.88, 0.80, 1.00, 0.73, 12.98]
+  mlp:   [106.35, 1.97, 1.87, 1.54, 1.49, 1.30, 1.28, 1.36, 1.36, 1.46, 1.55, 4.52]
+  ln1:   [1.42, 0.36, 0.48, 0.37, 0.31, 0.32, 0.31, 0.29, 0.29, 0.26, 0.20, 0.15]
+  ln2:   [8.31, 0.25, 0.37, 0.57, 0.53, 0.61, 0.53, 0.47, 0.34, 0.26, 0.25, 0.19]
+
+KEY FINDING (small): Attention correlates r=0.994 with full-block hourglass.
+Both attn and MLP independently show hourglass (R_ex0 < 0.80).
+Attention has the deeper hourglass (0.400 vs 0.666).
+LayerNorm does NOT drive the hourglass (R_ex0 > 1.0, negative correlation).
+The attention sub-block shows compressive middle layers (σ₁ < 1.0),
+last layer spikes to 12.98.
+
+Time: 450s on A100 80GB
+
+GPT2-medium (355M, 24 layers)
+──────────────────────────────
+Component    R       R_ex0   HG?  Corr w/ full (ex L0)
+full         0.566   1.059   N    —
+attn         0.914   0.915   N    r = 0.1365
+mlp          0.334   0.761   Y    r = 0.2421
+ln1          0.617   0.892   N    r = 0.2862
+ln2          0.576   1.376   N    r = 0.5452
+
+Profiles (mean σ₁ per layer, L0–L23):
+  full:  [27.92, 1.83, 1.80, 2.13, 2.12, 1.95, 2.16, 2.05, 2.62, 2.24, 1.95, 1.80, 1.90, 1.78, 1.77, 1.79, 1.78, 1.77, 1.66, 2.22, 1.61, 1.58, 1.57, 1.85]
+  attn:  [0.99, 1.93, 1.35, 0.95, 1.05, 0.97, 1.21, 1.07, 0.90, 0.92, 0.97, 0.85, 0.93, 0.99, 0.91, 0.73, 0.68, 0.52, 0.48, 0.48, 0.43, 0.48, 0.64, 2.51]
+  mlp:   [30.20, 2.53, 1.80, 1.80, 1.52, 1.57, 1.40, 1.35, 1.24, 1.16, 1.20, 1.07, 1.05, 0.99, 0.94, 0.94, 0.99, 0.92, 0.96, 1.40, 0.84, 0.93, 1.28, 1.88]
+  ln1:   [0.95, 0.24, 0.16, 0.19, 0.14, 0.14, 0.14, 0.13, 0.11, 0.12, 0.11, 0.10, 0.11, 0.12, 0.08, 0.09, 0.11, 0.08, 0.07, 0.08, 0.08, 0.08, 0.08, 0.06]
+  ln2:   [3.84, 0.20, 0.15, 0.15, 0.30, 0.31, 0.31, 0.32, 0.24, 0.28, 0.25, 0.24, 0.24, 0.20, 0.20, 0.17, 0.14, 0.12, 0.10, 0.09, 0.07, 0.07, 0.07, 0.07]
+
+KEY FINDING (medium): The full-block profile does NOT show hourglass by
+R_ex0 (1.059). This contrasts with D1 survey measurement (R=0.57) which
+uses hook-based FD on the actual forward pass. The E1 reconstructed
+full-block function may differ from the actual block Jacobian.
+
+Only MLP shows hourglass (R_ex0=0.761). Attention shows monotonic decline
+from L1 (1.93) to L20 (0.43), then spikes at L23 (2.51) — NOT an
+hourglass but a declining trend with terminal spike.
+
+No component strongly correlates with full-block profile (best: ln2 r=0.55).
+This is a qualitative shift from GPT-2 small where attention dominated
+(r=0.994).
+
+INTERPRETATION: The component structure of the hourglass changes with
+scale. At 124M, attention is the clear driver. At 355M, the hourglass
+(as measured by D1) may arise from interaction effects between components
+rather than any single sub-block. The MLP retains a mild hourglass, but
+attention shifts to a monotonic decline pattern.
+
+NOTE: GPT-2 medium's full-block R discrepancy with D1 (E1: 1.06 vs D1: 0.57)
+needs investigation. Possible causes:
+1. E1 full_block_fn includes residual (I + J_block), D1 measures J_block
+2. E1 uses random token inputs, D1 uses WikiText
+3. Interaction between attn and MLP residual paths not captured by
+   summing sub-block Jacobians
+
+Time: 1352s on A100 80GB
+
+Pythia-70m, Pythia-160m
+────────────────────────
+Full-block and attention decomposition IMPOSSIBLE via JVP: GPT-NeoX
+rotary embeddings incompatible with torch.func.jvp (forward-mode AD).
+Three attempts failed:
+  1. block.layer_norm → AttributeError (wrong attr name, fixed to input_layernorm)
+  2. attn(ln(x), attention_mask=mask) → "missing attention_mask" (positional arg)
+  3. block(x, attention_mask=mask) → "cannot unpack NoneType" (rotary kills JVP)
+
+MLP and LN sub-blocks CAN be measured (no rotary involvement).
+Running MLP+LN only cell. Full-block profiles from D1 FD measurements:
+  Pythia-70m:  R_ex0=0.34 (D1, 50 inputs, float32)
+  Pythia-160m: R_ex0=0.39 (D1, 50 inputs, float32)
+Awaiting MLP+LN results...
+
+CROSS-MODEL SUMMARY
+═══════════════════════════
+Model           Comp    R_ex0   HG?  Corr w/ full
+GPT2-small      full    0.655   Y    —
+GPT2-small      attn    0.400   Y    0.994
+GPT2-small      mlp     0.666   Y    0.968
+GPT2-small      ln1     1.023   N    -0.546
+GPT2-small      ln2     1.679   N    -0.412
+GPT2-medium     full    1.059   N    —
+GPT2-medium     attn    0.915   N    0.137
+GPT2-medium     mlp     0.761   Y    0.242
+GPT2-medium     ln1     0.892   N    0.286
+GPT2-medium     ln2     1.376   N    0.545

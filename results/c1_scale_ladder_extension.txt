@@ -1,0 +1,105 @@
+C1 SCALE LADDER EXTENSION — COMPLETE (24/24)
+=============================================
+Extends original C1 (small 63M + medium 354M) to 4 scale points
+4 profiles × 2 new scales × 3 seeds = 24 runs
+GPU: NVIDIA H100 80GB HBM3
+
+═══════════════════════════════════════════════════════════
+TINY SCALE (6L, d=384, 30.0M params, 10K steps)
+═══════════════════════════════════════════════════════════
+
+Per-seed data:
+  natural   seed0: R_ex0=0.7228  val=5.2063  (from earlier run, skipped)
+  natural   seed1: R_ex0=0.6688  val=5.1915  (from earlier run, skipped)
+  natural   seed2: R_ex0=0.8231  val=5.1787
+  flat      seed0: R_ex0=0.7159  val=5.2311
+  flat      seed1: R_ex0=0.6664  val=5.2258
+  flat      seed2: R_ex0=0.7942  val=5.2328
+  inverted  seed0: R_ex0=0.8993  val=5.2306
+  inverted  seed1: R_ex0=0.8072  val=5.2273
+  inverted  seed2: R_ex0=0.9727  val=5.2337
+  deepened  seed0: R_ex0=0.5295  val=5.2291
+  deepened  seed1: R_ex0=0.5441  val=5.2265
+  deepened  seed2: R_ex0=0.7693  val=5.2324
+
+Condition summaries (tiny):
+  Condition    R_ex0 mean±std     Val mean±std       HG rate
+  natural      0.738 ± 0.078      5.192 ± 0.014      2/3
+  flat         0.726 ± 0.064      5.230 ± 0.004      2/3
+  inverted     0.893 ± 0.083      5.231 ± 0.003      0/3
+  deepened     0.614 ± 0.132      5.229 ± 0.003      3/3
+
+
+═══════════════════════════════════════════════════════════
+BASE SCALE (12L, d=768, 123.8M params, 15K steps) — COMPLETE
+═══════════════════════════════════════════════════════════
+
+Per-seed data:
+  natural   seed0: R_ex0=0.6989  val=5.5633
+  natural   seed1: R_ex0=0.7613  val=5.5827
+  natural   seed2: R_ex0=0.8883  val=5.5943
+  flat      seed0: R_ex0=0.7101  val=5.5849
+  flat      seed1: R_ex0=0.7057  val=5.6094
+  flat      seed2: R_ex0=0.8791  val=5.5952
+  inverted  seed0: R_ex0=1.9620  val=5.5823
+  inverted  seed1: R_ex0=0.9676  val=5.6031
+  inverted  seed2: R_ex0=1.1063  val=5.6059
+  deepened  seed0: R_ex0=0.6973  val=5.5814
+  deepened  seed1: R_ex0=0.5518  val=5.6094
+  deepened  seed2: R_ex0=0.6680  val=5.6115
+
+Condition summaries (base):
+  Condition    R_ex0 mean±std     Val mean±std       HG rate  Δval vs natural
+  natural      0.783 ± 0.098      5.580 ± 0.016      2/3      —
+  flat         0.765 ± 0.099      5.597 ± 0.012      2/3      +0.017
+  inverted     1.345 ± 0.527      5.597 ± 0.013      0/3      +0.017
+  deepened     0.639 ± 0.077      5.601 ± 0.017      3/3      +0.021
+
+Key observations (base):
+  - Natural still achieves best val loss (5.580 vs 5.597-5.601)
+  - Performance cost is SMALLER than tiny (~0.017-0.021 vs ~0.038) — surprising
+  - Flat penalty fails at base scale: 2/3 seeds hourglass, same as natural
+  - Inverted penalty holds strongly: all 3 seeds non-HG, seed0 extreme (R=1.96)
+  - Deepened works: all 3 seeds HG with R=0.639 vs natural 0.783
+  - High variance in inverted (std=0.527) due to seed0 outlier (R=1.96)
+  - Natural seed2 misses HG (R=0.888) — more variable than larger scales
+
+
+═══════════════════════════════════════════════════════════
+4-SCALE COMPARISON — ALL COMPLETE
+═══════════════════════════════════════════════════════════
+
+Scale     Params   Layers  Natural R_ex0     Flat HG rate  Inverted HG rate  Δval (flat)
+tiny      30M      6       0.738 ± 0.078     2/3 HG        0/3 HG            +0.038
+small     63M      12      0.630 ± 0.049     2/3 HG        0/3 HG            +0.038
+base      123.8M   12      0.783 ± 0.098     2/3 HG        0/3 HG            +0.017
+medium    354M     24      0.685 ± 0.034     3/3 HG        1/3 HG            +0.053
+
+ATTRACTOR STRENGTH ANALYSIS:
+  - Flat suppression: NEVER works reliably at ANY scale (2/3, 2/3, 2/3, 3/3 HG)
+  - Inverted holding: holds at tiny/small/base, starts collapsing at medium (1/3 HG)
+  - The story is cleaner than the original 2-scale: flat penalty is ALWAYS ineffective
+  - Inverted collapse only appears at the largest scale (354M)
+
+NATURAL HOURGLASS DEPTH:
+  tiny:   0.738 (weak, 2/3 HG)
+  small:  0.630 (moderate, 3/3 HG)
+  base:   0.783 (weak, 2/3 HG)  ← weaker than small despite 2× params
+  medium: 0.685 (moderate, 3/3 HG)
+
+NOTE: base (123.8M, 12L) has SAME depth as small (63M, 12L) but 2× width.
+The hourglass is WEAKER at base than small (0.783 vs 0.630), suggesting
+depth matters more than width for hourglass formation. This is consistent
+with the sequential-routing account: more layers = more sequential
+compression opportunity.
+
+PERFORMANCE COST:
+  tiny:   ~0.038 nats (uniform across forced conditions)
+  small:  ~0.038 nats (uniform)
+  base:   ~0.017-0.021 nats (SMALLER — surprising)
+  medium: ~0.047-0.060 nats (largest, directional separation)
+
+The base scale cost is unexpectedly low. Possible explanation: base has
+more capacity per layer (d=768 vs d=512) so absorbing the penalty is
+easier, but still same 12-layer depth as small. The large cost at medium
+may be driven by depth (24L) rather than parameters.

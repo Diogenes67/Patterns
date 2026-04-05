@@ -1,0 +1,19 @@
+{
+  "experiment": "E8",
+  "model": "EleutherAI/pythia-6.9b",
+  "layers": 32,
+  "checkpoints": [
+    {"step": 0, "R_ex0": 0.774, "hourglass": true},
+    {"step": 1, "R_ex0": 0.774, "hourglass": true},
+    {"step": 8, "R_ex0": 0.770, "hourglass": true},
+    {"step": 64, "R_ex0": 0.689, "hourglass": true},
+    {"step": 512, "R_ex0": 0.708, "hourglass": true},
+    {"step": 2000, "R_ex0": 0.964, "hourglass": false},
+    {"step": 8000, "R_ex0": 1.056, "hourglass": false},
+    {"step": 32000, "R_ex0": 0.851, "hourglass": false},
+    {"step": 64000, "R_ex0": 0.867, "hourglass": false},
+    {"step": 143000, "R_ex0": 0.772, "hourglass": true}
+  ],
+  "pattern": "three_phase",
+  "notes": "Phase 1 (init, 0-512): hourglass from architecture. Phase 2 (2K-8K): training disrupts HG (R_ex0>1). Phase 3 (32K-143K): partial recovery to 0.772"
+}

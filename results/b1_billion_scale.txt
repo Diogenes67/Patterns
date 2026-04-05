@@ -1,0 +1,144 @@
+======================================================================
+B1-1B: AR vs MLM at Billion Scale
+======================================================================
+GPU: NVIDIA B200, 191.5 GB
+Date: 2026-03-15
+Design: 2 conditions (AR, MLM) × 2 scales (354M, 1B) × 3 seeds = 12 runs
+Data: C4 (en, streaming), 30K train seqs × 256 tokens, val = wikitext-2
+Training: AdamW, cosine LR, 8K steps
+1B uses mixed-precision training, profiling in fp32
+
+======================================================================
+SUMMARY TABLE
+======================================================================
+
+354M (24L, d=1024):
+  Condition  Seeds  R_ex0 mean  ± std   Uptick  HG    Val Loss
+  AR           3      0.8889   0.0039    1.02   0/3    6.9954
+  MLM          3      0.9574   0.0098    1.04   0/3    7.8233
+
+  AR vs MLM: Δ = +0.069, Cohen's d = 9.2
+  AR hourglass: 0/3, MLM hourglass: 0/3
+
+1B (24L, d=2048, 1312M params):
+  Condition  Seeds  R_ex0 mean  ± std   Uptick  HG    Val Loss
+  AR           3      1.0154   0.0164    1.01   0/3    7.5587
+  MLM          3      0.9532   0.0831    1.07   0/3    7.9996
+
+  AR vs MLM: Δ = -0.062, Cohen's d = 1.0
+  AR hourglass: 0/3, MLM hourglass: 0/3
+
+======================================================================
+ALL INDIVIDUAL RUNS
+======================================================================
+
+Scale  Cond  Seed  R_ex0   Uptick  HG?  Val Loss  Time
+354M   AR      0   0.8922   1.03    N    6.9898    976s
+354M   AR      1   0.8901   1.02    N    7.0044    975s
+354M   AR      2   0.8846   1.02    N    6.9919    977s
+354M   MLM     0   0.9686   1.02    N    7.8203    969s
+354M   MLM     1   0.9505   1.04    N    7.8233    964s
+354M   MLM     2   0.9532   1.04    N    7.8263    964s
+1B     AR      0   1.0327   0.98    N    7.5524    636s
+1B     AR      1   1.0134   1.02    N    7.5801    635s
+1B     AR      2   1.0001   1.02    N    7.5435    635s
+1B     MLM     0   0.8576   1.17    N    7.9996    644s
+1B     MLM     1   1.0079   1.05    N    8.0366    647s
+1B     MLM     2   0.9941   0.98    N    7.9625    647s
+
+======================================================================
+PER-LAYER PROFILES AT STEP 8000 (final)
+======================================================================
+
+354M AR seed 0:  [516.9, 1.3, 1.5, 2.3, 1.7, 1.3, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.3, 1.3]
+354M AR seed 1:  [486.5, 1.2, 2.1, 2.4, 1.4, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.3, 1.3, 1.3]
+354M AR seed 2:  [397.2, 1.3, 1.9, 1.6, 2.1, 1.4, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.3, 1.2, 1.2, 1.2, 1.2, 1.2, 1.3, 1.3]
+354M MLM seed 0: [1730.5, 1.8, 1.5, 1.5, 1.4, 1.4, 1.4, 1.5, 1.4, 1.5, 1.4, 1.5, 1.4, 1.4, 1.4, 1.4, 1.4, 1.5, 1.4, 1.4, 1.5, 1.5, 1.5, 1.5]
+354M MLM seed 1: [1970.9, 1.8, 1.6, 1.6, 1.5, 1.5, 1.5, 1.5, 1.4, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.6, 1.6]
+354M MLM seed 2: [1990.9, 1.8, 1.5, 1.4, 1.4, 1.5, 1.4, 1.5, 1.4, 1.4, 1.4, 1.4, 1.4, 1.4, 1.4, 1.4, 1.4, 1.4, 1.5, 1.4, 1.5, 1.5, 1.5, 1.6]
+1B AR seed 0:    [4740.7, 2.1, 2.3, 2.2, 2.1, 2.2, 2.2, 2.1, 2.3, 2.2, 2.2, 2.3, 2.3, 2.4, 2.4, 2.3, 2.4, 2.4, 2.5, 2.1, 2.1, 2.2, 2.1, 2.2]
+1B AR seed 1:    [4633.4, 2.3, 2.4, 2.3, 2.3, 2.3, 2.4, 2.2, 2.4, 2.4, 2.4, 2.5, 2.4, 2.5, 2.5, 2.4, 2.5, 2.2, 2.4, 2.3, 2.6, 2.4, 2.6, 2.7]
+1B AR seed 2:    [5513.4, 2.3, 2.3, 2.4, 2.3, 2.3, 2.3, 2.3, 2.3, 2.3, 2.3, 2.4, 2.4, 2.3, 2.4, 2.6, 2.2, 2.4, 2.5, 2.7, 2.2, 2.4, 2.3, 2.6]
+1B MLM seed 0:   [24765.4, 4.5, 3.8, 3.9, 3.9, 3.9, 3.9, 3.6, 3.7, 3.5, 3.3, 3.5, 3.2, 3.3, 3.2, 3.4, 3.3, 3.9, 3.9, 4.0, 4.1, 4.1, 4.2, 4.3]
+1B MLM seed 1:   [11910.9, 3.3, 3.1, 3.0, 3.7, 3.4, 3.3, 3.3, 3.7, 3.7, 3.6, 3.5, 3.6, 3.4, 3.7, 3.4, 3.4, 3.6, 3.8, 3.9, 3.5, 4.0, 4.0, 3.9]
+1B MLM seed 2:   [15588.6, 4.5, 4.3, 3.9, 4.1, 4.3, 4.3, 4.4, 4.2, 4.1, 4.3, 4.1, 4.1, 4.0, 4.1, 3.9, 4.1, 3.9, 3.9, 4.0, 4.2, 4.1, 4.0, 4.1]
+
+======================================================================
+PROFILE EVOLUTION (R_ex0 over training)
+======================================================================
+
+354M AR:
+  seed 0: init=0.927 → 2K=1.001 → 4K=0.939 → 6K=0.901 → 8K=0.892
+  seed 1: init=0.926 → 2K=0.954 → 4K=0.909 → 6K=0.885 → 8K=0.890
+  seed 2: init=0.921 → 2K=0.977 → 4K=0.942 → 6K=0.892 → 8K=0.885
+
+354M MLM:
+  seed 0: init=0.927 → 2K=0.990 → 4K=1.028 → 6K=0.944 → 8K=0.969
+  seed 1: init=0.926 → 2K=0.985 → 4K=0.979 → 6K=0.945 → 8K=0.951
+  seed 2: init=0.921 → 2K=0.995 → 4K=0.989 → 6K=0.951 → 8K=0.953
+
+1B AR:
+  seed 0: init=0.963 → 2K=0.994 → 4K=0.949 → 6K=1.011 → 8K=1.033
+  seed 1: init=0.963 → 2K=0.965 → 4K=0.934 → 6K=1.025 → 8K=1.013
+  seed 2: init=0.962 → 2K=0.973 → 4K=0.923 → 6K=1.096 → 8K=1.000
+
+1B MLM:
+  seed 0: init=0.963 → 2K=0.929 → 4K=0.969 → 6K=0.903 → 8K=0.858
+  seed 1: init=0.963 → 2K=0.826 → 4K=0.968 → 6K=1.018 → 8K=1.008
+  seed 2: init=0.962 → 2K=0.972 → 4K=0.987 → 6K=0.973 → 8K=0.994
+
+======================================================================
+ANALYSIS
+======================================================================
+
+CRITICAL FINDING: Neither AR nor MLM develops the hourglass at either scale.
+This is a null result for the billion-scale experiment.
+
+354M control:
+- AR R_ex0 = 0.889 ± 0.004 — just above the 0.80 threshold (0/3 hourglass)
+- MLM R_ex0 = 0.957 ± 0.010 — clearly non-hourglass
+- AR is closer to hourglass than MLM (d = 9.2), consistent with Setup 1/2
+- But neither crosses the threshold
+- Late uptick ≈ 1.02-1.03 for AR — barely above 1, no real U-shape
+- Profiles show massive L0 (400-500) then flat 1.2-1.3 across all other layers
+
+1B scale:
+- AR R_ex0 = 1.015 ± 0.016 — completely flat, no hourglass
+- MLM R_ex0 = 0.953 ± 0.083 — high variance, one seed at 0.858
+- The AR-MLM separation INVERTS at 1B: MLM is lower than AR
+- Cohen's d drops from 9.2 (354M) to 1.0 (1B)
+- Late uptick ≈ 1.0 for AR — no U-shape at all
+- Profiles are flat: all layers 2.1-2.7 for AR, 3.2-4.5 for MLM
+
+KEY OBSERVATIONS:
+1. The 354M control does NOT match the paper's 63M factorial (R=0.66 for AR).
+   At 354M/24L, AR gets R=0.889, much weaker than 63M/12L (R=0.66).
+   This is CONSISTENT with the paper's finding that width weakens the
+   hourglass (124M/12L had R=0.78 vs 63M/12L R=0.63).
+
+2. At 1B, the hourglass disappears entirely for AR (R≈1.0).
+   Width effect dominates: d=2048 vs d=512 is 4× wider.
+   Depth is the same (24L) so the depth-strengthening effect doesn't apply.
+
+3. The MLM seed 0 at 1B shows R=0.858 with uptick=1.17 — the closest
+   thing to an hourglass in the entire experiment, and it's in MLM, not AR.
+   This is likely noise given the other two MLM seeds (1.008, 0.994).
+
+4. 8K steps may be insufficient at 1B scale. Val loss is ~7.5 (AR) and
+   ~8.0 (MLM), much higher than the 354M runs (~7.0 and ~7.8).
+   The models may not have converged enough to develop structure.
+
+5. The profile evolution at 1B AR is non-monotonic: R dips at 4K then
+   rises back to ~1.0 by 8K. This could indicate the hourglass tries
+   to form but is washed out by the wide layers.
+
+IMPLICATIONS FOR THE PAPER:
+- The billion-scale result is a null: no hourglass at either condition.
+- This is actually CONSISTENT with the paper's width finding (C1 at 124M).
+- The paper already says "Width alone does not strengthen the hourglass"
+  and at 354M/24L: "the hourglass weakens (R = 0.78 ± 0.10 vs 0.63 ± 0.05)".
+- At 1B/24L (4× wider), the weakening continues to the point of disappearance.
+- The experiment does NOT test the critical question (does mask matter at
+  billion scale) because the hourglass doesn't form at all at this width.
+- To properly test billion-scale, need MORE DEPTH (e.g., 48L or 96L)
+  to counteract the width effect, or much longer training.

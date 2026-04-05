@@ -1,0 +1,15 @@
+{
+  "experiment": "E10",
+  "model": "EleutherAI/pythia-6.9b",
+  "layers": 32,
+  "baseline_ppl": 8.94,
+  "baseline_nll": 2.1907,
+  "sigma1_profile": [185.32, 5.95, 4.70, 4.65, 5.17, 5.16, 4.57, 5.20, 4.37, 4.74, 4.86, 4.23, 4.82, 4.40, 3.81, 3.79, 4.50, 4.36, 4.91, 3.92, 3.25, 5.06, 4.39, 4.12, 4.42, 4.06, 7.73, 4.73, 4.85, 5.84, 7.23, 14.80],
+  "ablation_results": {
+    "k1": {"middle": 10.29, "early": 13.76, "late": 10.06, "sigma1_low": 9.65, "random": 9.87},
+    "k2": {"middle": 23.42, "early": 22.47, "late": 11.30, "sigma1_low": 13.74, "random": 13.55},
+    "k4": {"middle": 126.10, "early": 609.09, "late": 13.89, "sigma1_low": 44.23, "random": 38.68},
+    "k6": {"middle": 963.77, "early": 23827.41, "late": 17.43, "sigma1_low": 48.50, "random": 97.19},
+    "k8": {"middle": 8581.44, "early": 70783.94, "late": 22.60, "sigma1_low": 178.81, "random": 588.93}
+  }
+}

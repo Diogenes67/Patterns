@@ -1,0 +1,60 @@
+Pythia-12B Sigma1 Profiling
+GPU: NVIDIA H100 80GB HBM3 (85.0 GB)
+Model: EleutherAI/pythia-12b (11846.1M params, 36 layers)
+Method: f16 model, per-layer cast to f32 during measurement
+Settings: 5 inputs, 256 tokens, 10 PI iters, probe pos 128
+
+Sigma1 profile:
+  L 0: 179.2648 +/- 21.4165
+  L 1: 4.7832 +/- 1.2112
+  L 2: 5.0905 +/- 0.5922
+  L 3: 6.0096 +/- 0.8811
+  L 4: 5.0996 +/- 0.8178
+  L 5: 4.6040 +/- 0.2091
+  L 6: 4.1614 +/- 0.5448
+  L 7: 3.8035 +/- 0.4713
+  L 8: 3.7681 +/- 0.4579
+  L 9: 3.5753 +/- 0.2543
+  L10: 3.7089 +/- 0.3679
+  L11: 3.6318 +/- 0.3001
+  L12: 3.4254 +/- 0.4517
+  L13: 3.2351 +/- 0.5916
+  L14: 3.1921 +/- 0.3458
+  L15: 3.0425 +/- 0.3506
+  L16: 3.3084 +/- 0.4247
+  L17: 2.9489 +/- 0.3242
+  L18: 3.0543 +/- 0.2638
+  L19: 2.9868 +/- 0.5940
+  L20: 3.3357 +/- 0.6133
+  L21: 3.1601 +/- 0.5660
+  L22: 3.3175 +/- 0.2209
+  L23: 2.9297 +/- 0.4798
+  L24: 2.8568 +/- 0.4837
+  L25: 2.6547 +/- 0.6540
+  L26: 2.9838 +/- 0.4325
+  L27: 3.0819 +/- 0.7168
+  L28: 2.9118 +/- 1.0588
+  L29: 2.8896 +/- 0.7464
+  L30: 3.7824 +/- 1.3616
+  L31: 2.8149 +/- 0.5814
+  L32: 2.3662 +/- 0.3461
+  L33: 2.6822 +/- 0.2110
+  L34: 2.7452 +/- 0.3654
+  L35: 8.2137 +/- 1.3645
+
+R_ex0: 0.2837  HOURGLASS (strongest in the Pythia series)
+
+Complete Pythia scaling ladder:
+  Model          Params   Layers  R_ex0    HG?
+  pythia-70m       70M      6     0.3438   YES
+  pythia-160m     160M     12     0.3918   YES
+  pythia-410m     410M     24     0.4633   YES
+  pythia-1b      1000M     16     0.6143   YES
+  pythia-1.4b    1400M     24     0.7637   YES
+  pythia-2.8b    2800M     32     0.5776   YES
+  pythia-6.9b    6900M     32     0.5856   YES
+  pythia-12b    12000M     36     0.2837   YES  *** NEW ***
+
+All 8 Pythia models are HOURGLASS in float32.
+12B has the strongest hourglass effect (lowest R_ex0) in the series.
+Total time: 5.6 min

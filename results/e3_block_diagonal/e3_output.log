@@ -1,0 +1,66 @@
+E3: Block-Diagonal Mask Test
+Device: cuda
+GPU: NVIDIA A100-SXM4-80GB (85.1 GB)
+Config: {'n_layers': 12, 'd_model': 512, 'n_heads': 8, 'd_ff': 2048, 'seq_len': 128, 'batch_size': 16, 'n_steps': 10000, 'lr': 0.0003, 'warmup_steps': 500}
+Conditions: ['AR', 'block_16', 'block_32', 'block_64', 'block_16_causal', 'MLM']
+
+Loading data...
+Loading wikitext-103...
+  Train: 20000 sequences of length 128
+  Skipping AR_seed0 (exists)
+  Skipping block_16_seed0 (exists)
+  Skipping block_32_seed0 (exists)
+  Skipping block_64_seed0 (exists)
+  Skipping block_16_causal_seed0 (exists)
+
+============================================================
+  MLM
+  mask=bidir, loss=masked_token
+============================================================
+  Parameters: 63.6M
+  Mask: bidirectional (no masking)
+  Context sizes: all=128 (uniform)
+  Measuring σ₁ at init...
+  Init R_ex0=0.8380
+  Measuring σ₁ at step 2000...
+  step   2000 | loss=7.2891 | R_ex0=0.9369 [125s]
+    σ₁: ['440.46', '1.47', '1.11', '1.06', '1.04', '1.03', '1.02', '1.02', '1.01', '1.01', '1.01', '1.01']
+  Measuring σ₁ at step 4000...
+  step   4000 | loss=5.6115 | R_ex0=0.9704 [274s]
+    σ₁: ['356.59', '1.15', '1.08', '1.03', '1.03', '1.04', '1.04', '1.04', '1.04', '1.07', '1.09', '1.02']
+  Measuring σ₁ at step 6000...
+  step   6000 | loss=5.6135 | R_ex0=0.9248 [422s]
+    σ₁: ['265.24', '1.10', '1.09', '1.05', '1.05', '1.04', '1.04', '1.04', '1.08', '1.10', '1.18', '1.31']
+  Measuring σ₁ at step 8000...
+  step   8000 | loss=5.8595 | R_ex0=0.9399 [571s]
+    σ₁: ['215.60', '1.13', '1.09', '1.05', '1.05', '1.04', '1.05', '1.04', '1.07', '1.09', '1.13', '1.22']
+  Measuring σ₁ at step 10000...
+  step  10000 | loss=6.1730 | R_ex0=0.8951 [718s]
+    σ₁: ['202.62', '1.10', '1.10', '1.06', '1.07', '1.05', '1.06', '1.06', '1.11', '1.08', '1.17', '1.68']
+
+  Final R_ex0: 0.8951 (FLAT)
+  Saved: results/e3_block_diagonal/MLM_seed0.json (740s)
+
+======================================================================
+RESULTS SUMMARY
+======================================================================
+
+  Condition            Mask                 R_ex0  Hourglass
+  ----------------------------------------------------------
+  MLM                  bidir               0.8951         NO
+
+  Context Size Statistics:
+  Condition              Min   Max      Std
+  ------------------------------------------
+  AR                       1   128    37.09
+  block_16                16    16     0.00
+  block_32                32    32     0.00
+  block_64                64    64     0.00
+  block_16_causal          1    16     4.63
+  MLM                    128   128     0.00
+
+  Context-Size Variance vs Hourglass Strength:
+  MLM                  std=    0.00  R_ex0=0.8951
+
+Total time: 12.7 min
+Done.

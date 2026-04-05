@@ -1,0 +1,15 @@
+{
+  "experiment": "E10",
+  "model": "openai-community/gpt2-large",
+  "layers": 36,
+  "baseline_ppl": 16.14,
+  "baseline_nll": 2.7811,
+  "sigma1_profile": [21.59, 5.41, 4.06, 3.02, 2.32, 2.54, 2.24, 2.38, 2.66, 2.86, 2.61, 2.74, 2.66, 2.73, 2.68, 2.68, 3.78, 3.29, 3.29, 2.72, 2.67, 2.17, 2.11, 2.18, 2.05, 2.12, 2.36, 2.01, 1.93, 1.96, 2.09, 2.83, 4.05, 3.85, 3.54, 3.79],
+  "ablation_results": {
+    "k1": {"middle": 16.64, "early": 16.81, "late": 16.88, "sigma1_low": 16.48, "random": 16.55},
+    "k2": {"middle": 17.45, "early": 35.96, "late": 18.03, "sigma1_low": 17.14, "random": 17.14},
+    "k4": {"middle": 20.42, "early": 5261.48, "late": 21.89, "sigma1_low": 19.57, "random": 18.43},
+    "k6": {"middle": 24.93, "early": 3888.17, "late": 26.61, "sigma1_low": 23.18, "random": 20.25},
+    "k8": {"middle": 30.77, "early": 4296.57, "late": 36.31, "sigma1_low": 31.09, "random": 23.21}
+  }
+}
